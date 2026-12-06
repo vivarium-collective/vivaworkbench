@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vivarium Workbench</title>
+<script>
+/*
+ * Pretty-path router for the hub.
+ *
+ * GitHub Pages serves this file for any path that isn't a real file. We map the
+ * clean, shareable paths
+ *
+ *     /<ws>
+ *     /<ws>/<section>
+ *     /<ws>/investigations/<slug>
+ *
+ * onto the hosted app's EXISTING deep-links at /app/ (the single always-latest
+ * frontend) and redirect. Sections are the app's own hash routes; an
+ * investigation slug opens in-place via the app's ?investigation= boot handler.
+ * Anything we can't parse falls back to the directory at /.
+ *
+ * This is a thin alias layer: it adds pretty entry URLs without a per-workspace
+ * shell and without changing the SPA. Study-detail deep-links are intentionally
+ * not mapped yet (they currently need a per-study shell); /<ws>/studies lands on
+ * the studies list.
+ */
+(function () {
+  try {
+    var parts = (window.location.pathname || "/")
+      .replace(/^\/+|\/+$/g, "")
+      .split("/")
+      .filter(Boolean);
+
+    if (!parts.length) { window.location.replace("/"); return; }
+
+    var ws = parts[0];
+    if (!/^[A-Za-z0-9._-]+$/.test(ws)) { window.location.replace("/"); return; }
+
+    // Clean section name -> the app's internal hash route.
+    var SECTION = {
+      investigations: "investigations",
+      studies: "studies",
+      simulations: "simulations",
+      visualizations: "visualizations",
+      resources: "resources",
+      references: "resources",
+      composites: "modules",
+      modules: "modules",
+      catalog: "market",
+      market: "market",
+      audit: "audit",
+      about: "about"
+    };
+
+    var base = "/app/?ws=" + encodeURIComponent(ws);
+
+    // /<ws>  -> workspace home
+    if (parts.length === 1) { window.location.replace(base); return; }
+
+    var section = parts[1];
+
+    // /<ws>/investigations/<slug>  -> open that investigation in place
+    if (section === "investigations" && parts[2]) {
+      window.location.replace(base + "&investigation=" + encodeURIComponent(parts[2]));
+      return;
+    }
+
+    // /<ws>/<section>  -> that section's list (hash route)
+    var hash = SECTION[section];
+    if (hash) { window.location.replace(base + "#" + hash); return; }
+
+    // Unknown section -> workspace home.
+    window.location.replace(base);
+  } catch (e) {
+    window.location.replace("/");
+  }
+})();
+</script>
+</head>
+<body style="font:16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;margin:3rem;color:#5b6472">
+Opening the Vivarium Workbench… If you are not redirected, go to <a href="/">the workspace directory</a>.
+</body>
+</html>
