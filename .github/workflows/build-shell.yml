@@ -1,0 +1,70 @@
+name: Build hub shell (always-latest frontend)
+
+# Rebuilds the single hosted frontend at /app/ from vivarium-workbench@main and
+# commits it to this repo (GitHub Pages serves main root at vivaworkbench.org).
+# The shell is workspace-agnostic: it renders any workspace chosen by URL param
+# (/app/?ws=<name> | ?data=<url> | ?api=<url>), so one always-latest frontend
+# serves every workspace. Running it on a schedule keeps /app/ current with
+# vivarium-workbench main without any per-workspace republish.
+
+on:
+  schedule:
+    - cron: "17 6 * * *"   # daily, ~06:17 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/build-shell.yml'
+
+concurrency:
+  group: build-shell
+  cancel-in-progress: true
+
+permissions:
+  contents: write   # commit the rebuilt app/ to main
+
+jobs:
+  build-shell:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python
+        run: uv python install 3.12.9
+
+      - name: Install vivarium-workbench @ main
+        # Isolated venv; pulls the console script vivarium-workbench-publish and
+        # all runtime deps (incl. the git deps declared in its pyproject).
+        run: |
+          uv venv
+          uv pip install "vivarium-workbench @ git+https://github.com/vivarium-collective/vivarium-workbench.git@main"
+
+      - name: Build the hub shell → ./app
+        run: |
+          set -euo pipefail
+          source .venv/bin/activate
+          rm -rf app_build
+          vivarium-workbench-publish --shell --out app_build
+          test -f app_build/index.html
+          rm -rf app
+          mv app_build app
+
+      - name: Commit the rebuilt shell (if changed)
+        run: |
+          set -euo pipefail
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A app
+          if git diff --cached --quiet; then
+            echo "hub shell unchanged — nothing to commit"
+          else
+            git commit -m "app: rebuild hub shell from vivarium-workbench@main (automated)"
+            git push origin HEAD:main
+            echo "published rebuilt hub shell to /app/"
+          fi

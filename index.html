@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vivarium Workbench</title>
 <meta name="description" content="A local, git-backed workspace for building, running, and sharing multi-scale simulations of cells and other living systems.">
+<script>
+/* Apex handoff: if a workspace is requested at the root, hand off to the single
+   hosted frontend at /app/ (vivaworkbench.org/?ws=viva-genesis → /app/?ws=viva-genesis,
+   and likewise ?data= / ?api=). Runs before paint so there is no flash. */
+(function(){try{var s=location.search||"";if(/[?&](ws|data|api)=/.test(s)){location.replace("/app/"+s+(location.hash||""));}}catch(e){}})();
+</script>
 <style>
   :root {
     --bg: #fbfaf7; --fg: #1f2430; --muted: #5b6472; --line: #e7e3da;
@@ -73,6 +79,13 @@
     </div>
   </header>
 
+  <section id="workspaces">
+    <h2>Published workspaces</h2>
+    <div class="cards" id="ws-cards">
+      <p id="ws-empty" style="color:var(--muted);margin:0">Loading…</p>
+    </div>
+  </section>
+
   <section>
     <h2>What it is</h2>
     <p class="lead">Vivarium models are built from small, self-contained <b>Processes</b> &mdash; each describing one
@@ -89,9 +102,9 @@
         <h3>Run it locally &rarr;</h3>
         <p>Install the workbench and point it at any workspace to build, run, and explore simulations interactively on your own machine.</p>
       </a>
-      <a class="card" href="https://github.com/vivarium-collective">
+      <a class="card" href="#workspaces">
         <h3>Browse published work &rarr;</h3>
-        <p>Workspaces publish read-only sites of their composites, studies, and reports &mdash; and link back here. More arriving as they come online.</p>
+        <p>Open any published workspace in the hosted workbench &mdash; its composites, studies, investigations, and reports, read-only, no install. More arriving as they come online.</p>
       </a>
     </div>
   </section>
@@ -111,5 +124,30 @@
     &middot; <a href="https://github.com/vivarium-collective/process-bigraph">process-bigraph</a>
   </footer>
 </div>
+<script>
+/* Render the published-workspaces directory from workspaces.json. Each card opens
+   the workspace in the single hosted frontend at /app/?ws=<slug>. Adding a public
+   workspace = one entry in workspaces.json; no change to this page. */
+(function () {
+  var box = document.getElementById("ws-cards");
+  var empty = document.getElementById("ws-empty");
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+  fetch("workspaces.json", { headers: { Accept: "application/json" } })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      var list = (d && d.workspaces) || [];
+      if (!list.length) { if (empty) empty.textContent = "No public workspaces yet."; return; }
+      box.innerHTML = list.map(function (w) {
+        var slug = String(w.slug || "");
+        if (!slug) return "";
+        var name = w.name || slug, desc = w.description || "";
+        return '<a class="card" href="/app/?ws=' + encodeURIComponent(slug) + '">'
+          + "<h3>" + esc(name) + " &rarr;</h3>"
+          + (desc ? "<p>" + esc(desc) + "</p>" : "") + "</a>";
+      }).join("");
+    })
+    .catch(function () { if (empty) empty.textContent = "Could not load the workspace list."; });
+})();
+</script>
 </body>
 </html>

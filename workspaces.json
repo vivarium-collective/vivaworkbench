@@ -1,0 +1,10 @@
+{
+  "workspaces": [
+    {
+      "slug": "viva-genesis",
+      "name": "Viva Genesis",
+      "description": "From chemistry to cells — process-bigraph investigations into the origin and early evolution of cellular life.",
+      "subdomain": "viva-genesis.vivaworkbench.org"
+    }
+  ]
+}
