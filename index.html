@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vivarium Workbench</title>
+<meta name="description" content="A local, git-backed workspace for building, running, and sharing multi-scale simulations of cells and other living systems.">
+<style>
+  :root {
+    --bg: #fbfaf7; --fg: #1f2430; --muted: #5b6472; --line: #e7e3da;
+    --card: #ffffff; --accent: #b45309; --accent-2: #92400e; --chip: #fffbeb; --chip-line: #fcd34d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171c; --fg: #e8eaed; --muted: #9aa3b2; --line: #272b33;
+      --card: #1b1f26; --accent: #fcd34d; --accent-2: #fbbf24; --chip: rgba(245,158,11,.10); --chip-line: rgba(245,158,11,.35);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 72px 24px 96px; }
+  header { margin-bottom: 40px; }
+  .chip {
+    display: inline-block; font-size: .78em; font-weight: 600; letter-spacing: .02em;
+    color: var(--accent-2); background: var(--chip); border: 1px solid var(--chip-line);
+    border-radius: 999px; padding: 3px 12px; margin-bottom: 18px;
+  }
+  h1 { font-size: 2.5rem; line-height: 1.1; margin: 0 0 14px; letter-spacing: -.02em; }
+  .tagline { font-size: 1.22rem; color: var(--muted); margin: 0 0 28px; max-width: 42ch; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  a.btn {
+    display: inline-block; text-decoration: none; font-weight: 600; font-size: .98rem;
+    padding: 11px 18px; border-radius: 10px; border: 1px solid var(--line);
+  }
+  a.btn.primary { background: var(--accent); color: #1a1205; border-color: var(--accent); }
+  a.btn.primary:hover { filter: brightness(1.05); }
+  a.btn.ghost { color: var(--fg); background: var(--card); }
+  a.btn.ghost:hover { border-color: var(--accent); }
+  section { margin-top: 48px; }
+  h2 { font-size: 1.05rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 16px; font-weight: 700; }
+  .cards { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 560px) { .cards { grid-template-columns: 1fr; } h1 { font-size: 2rem; } }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 16px;
+    text-decoration: none; color: inherit; display: block; transition: border-color .15s ease;
+  }
+  .card:hover { border-color: var(--accent); }
+  .card h3 { margin: 0 0 6px; font-size: 1rem; }
+  .card p { margin: 0; color: var(--muted); font-size: .92rem; }
+  p.lead { font-size: 1.02rem; }
+  p.lead code, li code { background: var(--chip); border: 1px solid var(--chip-line); border-radius: 5px; padding: 1px 5px; font-size: .88em; }
+  ul.steps { padding-left: 0; list-style: none; margin: 0; }
+  ul.steps li { padding: 10px 0; border-top: 1px solid var(--line); color: var(--muted); }
+  ul.steps li:first-child { border-top: 0; }
+  ul.steps b { color: var(--fg); }
+  footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="chip">open source · process-bigraph</span>
+    <h1>Vivarium&nbsp;Workbench</h1>
+    <p class="tagline">A local, git-backed workspace for building, running, and sharing multi-scale simulations of cells and other living systems.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/vivarium-collective/vivarium-workbench">Get it on GitHub</a>
+      <a class="btn ghost" href="https://github.com/vivarium-collective/vivarium-workbench#readme">Read the docs</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>What it is</h2>
+    <p class="lead">Vivarium models are built from small, self-contained <b>Processes</b> &mdash; each describing one
+      mechanism (metabolism, gene expression, physics, transport) &mdash; wired together into <b>Composites</b> that
+      share state through a typed bigraph. The Workbench is a web UI over a <b>workspace</b>: a directory of
+      composites, studies, investigations, and data that it reads and writes, committing every action to git for a
+      full audit trail. Built on <code>process-bigraph</code> and <code>bigraph-schema</code>.</p>
+  </section>
+
+  <section>
+    <h2>Two ways to use it</h2>
+    <div class="cards">
+      <a class="card" href="https://github.com/vivarium-collective/vivarium-workbench#readme">
+        <h3>Run it locally &rarr;</h3>
+        <p>Install the workbench and point it at any workspace to build, run, and explore simulations interactively on your own machine.</p>
+      </a>
+      <a class="card" href="https://github.com/vivarium-collective">
+        <h3>Browse published work &rarr;</h3>
+        <p>Workspaces publish read-only sites of their composites, studies, and reports &mdash; and link back here. More arriving as they come online.</p>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <h2>From a published site to your machine</h2>
+    <ul class="steps">
+      <li><b>View</b> a workspace's read-only site &mdash; every composite, study, and report, no install.</li>
+      <li><b>Sync it local</b> &mdash; <code>vwb sync &lt;site&gt;/manifest.json</code> clones the exact pinned commit and environment.</li>
+      <li><b>Run &amp; coordinate</b> &mdash; work in the full interactive workbench, then collaborate through GitHub pull requests.</li>
+    </ul>
+  </section>
+
+  <footer>
+    A <a href="https://github.com/vivarium-collective">Vivarium Collective</a> project.
+    &middot; <a href="https://github.com/vivarium-collective/vivarium-workbench">vivarium-workbench</a>
+    &middot; <a href="https://github.com/vivarium-collective/process-bigraph">process-bigraph</a>
+  </footer>
+</div>
+</body>
+</html>
