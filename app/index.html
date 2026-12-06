@@ -10,14 +10,14 @@
 <link rel="icon" type="image/png" href="assets/vivarium-favicon.png">
 <link rel="shortcut icon" href="assets/vivarium-favicon.png">
 <link rel="apple-touch-icon" href="assets/vivarium-favicon.png">
-<link rel="stylesheet" href="/assets/style.css">
-<link rel="stylesheet" href="/assets/chat.css">
-<link rel="stylesheet" href="/assets/snapshot-readonly.css">
-<link rel="stylesheet" href="/assets/progress-track.css">
+<link rel="stylesheet" href="/app/assets/style.css">
+<link rel="stylesheet" href="/app/assets/chat.css">
+<link rel="stylesheet" href="/app/assets/snapshot-readonly.css">
+<link rel="stylesheet" href="/app/assets/progress-track.css">
 <!-- Phone/responsive layer (loaded last so its @media rules win). Ships to the
      live server and every published read-only bundle via publish.py. -->
-<link rel="stylesheet" href="/assets/responsive.css">
-<link rel="stylesheet" href="/assets/search-palette.css">
+<link rel="stylesheet" href="/app/assets/responsive.css">
+<link rel="stylesheet" href="/app/assets/search-palette.css">
 <!-- Apply the saved light/dark theme before first paint (no flash of light). -->
 <script>(function(){try{var t=localStorage.getItem('viv.theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <!-- item 41: when this tab was spawned via ?workspace=/?build= (workspace-picker.js's
@@ -43,7 +43,7 @@
     } catch (e) { /* private mode / no URL support — falls back to default workspace */ }
   })();
 </script>
-<script src="/assets/session.js"></script>
+<script src="/app/assets/session.js"></script>
 <script>
 // Per-workspace branding (rail logo, title, brand text) is resolved
 // server-side at GET / and is NOT re-applied by any client script. The
@@ -1149,6 +1149,12 @@ a.viv-bs-commit:hover { text-decoration: underline; }
               </svg>
               <span id="viv-rail-toggle-text">Expand</span>
             </button>
+          </div>
+          <div class="viv-settings-row">
+            <span class="viv-settings-row-label">Panels</span>
+            <button class="viv-settings-sidebar-btn" type="button"
+                    title="Reset all docked panels to their default layout"
+                    onclick="_vivResetPanels && _vivResetPanels()">Reset layout</button>
           </div>
         </div>
       </div>
@@ -2366,7 +2372,7 @@ vwb serve --open</code><button class="srl-copy" type="button" data-copy-from="sr
         <button class="btn-mini" onclick="_popoutLoom('composite-explore-frame')" title="Open in a separate window. If it opens as a tab, your browser's 'open new pages as tabs' preference is overriding the popup hint (Safari → Tabs → 'Open pages in tabs instead of windows' → set to 'Manually').">Pop out &#8599;</button>
       </div>
       <iframe id="composite-explore-frame"
-              src="/bigraph-loom/index.html"
+              src="/app/bigraph-loom/index.html"
               title="Composite Explorer"
               style="width:100%;height:calc(100vh - 84px - var(--viv-ai-bottom, 0px) - var(--viv-code-bottom, 0px));min-height:520px;border:1px solid #ddd;background:#fff"></iframe>
     </div>
@@ -2382,7 +2388,7 @@ vwb serve --open</code><button class="srl-copy" type="button" data-copy-from="sr
      chat into #viv-ai; the settings sheet below is what the gear opens (static/ai-login.js).
      Live-only — hidden in the read-only snapshot. -->
 <aside id="viv-ai-panel" class="viv-ai-panel" hidden aria-label="Chat">
-  <div class="vp-resize" id="viv-ai-resize" title="Drag to resize"></div>
+  <div class="vp-resize" id="viv-ai-resize" role="separator" tabindex="0" aria-label="Resize chat panel" title="Drag to resize · double-click to widen"></div>
   <div class="vp-root" id="viv-ai"></div>
   <div id="viv-ai-card" class="vp-settings" hidden>
     <div class="vp-settings-head">
@@ -2424,9 +2430,9 @@ vwb serve --open</code><button class="srl-copy" type="button" data-copy-from="sr
        and hidden until opened. -->
   <aside id="viv-code-rail" class="viv-code-rail" aria-label="Process code" hidden>
     <div class="viv-code-panel">
-      <div class="viv-code-resize-handle" id="viv-code-resize-handle"
+      <div class="vp-resize" id="viv-code-resize-handle" tabindex="0"
            role="separator" aria-orientation="vertical" aria-label="Resize code panel"
-           title="Drag to resize"></div>
+           title="Drag to resize · double-click to widen"></div>
       <!-- Header doubles as the drag handle; the icon controls mirror the chat panel's
            header (same .vp-head / .vp-icon chrome + identical pop-out / dock / close icons)
            so the two tool panels read as one system. -->
@@ -2492,9 +2498,9 @@ vwb serve --open</code><button class="srl-copy" type="button" data-copy-from="sr
        Code panels — docks left / right / bottom / top, resizes, pops out. -->
   <aside id="viv-graph-panel" class="viv-graph-panel" aria-label="Investigation graph" hidden>
     <div class="viv-graph-panel-inner">
-      <div class="viv-graph-resize-handle" id="viv-graph-resize-handle"
+      <div class="vp-resize" id="viv-graph-resize-handle" tabindex="0"
            role="separator" aria-orientation="vertical" aria-label="Resize graph panel"
-           title="Drag to resize"></div>
+           title="Drag to resize · double-click to widen"></div>
       <!-- No separate panel header: the hosted graph's own toolbar is the single
            bar, and it carries the dock controls + acts as the drag-to-dock handle. -->
       <!-- Expand handle: the only thing visible when the panel is collapsed to a
@@ -2512,9 +2518,9 @@ vwb serve --open</code><button class="srl-copy" type="button" data-copy-from="sr
        bottom/top, resizes, pops out), INDEPENDENT of the investigation graph
        above it. One reusable panel: each open retargets its iframe. -->
   <aside id="viv-study-panel" class="viv-study-panel" aria-label="Study" hidden>
-    <div class="viv-study-resize-handle" id="viv-study-resize-handle"
+    <div class="vp-resize" id="viv-study-resize-handle" tabindex="0"
          role="separator" aria-orientation="horizontal" aria-label="Resize study panel"
-         title="Drag to resize"></div>
+         title="Drag to resize · double-click to widen"></div>
     <div class="viv-study-head vp-head" title="Drag to dock left / right / bottom / top">
       <div class="viv-study-title">
         <strong id="viv-study-name">Study</strong>
@@ -2552,9 +2558,9 @@ vwb serve --open</code><button class="srl-copy" type="button" data-copy-from="sr
        default when the workspace has studies; toggled from the rail "Studies" tab. -->
   <aside id="viv-studies-panel" class="viv-studies-panel" aria-label="Studies" hidden>
     <div class="viv-studies-panel-inner">
-      <div class="viv-studies-resize-handle" id="viv-studies-resize-handle"
+      <div class="vp-resize" id="viv-studies-resize-handle" tabindex="0"
            role="separator" aria-orientation="vertical" aria-label="Resize studies panel"
-           title="Drag to resize"></div>
+           title="Drag to resize · double-click to widen"></div>
       <!-- A thin drag-to-dock strip carrying only the move / close controls (no
            "Studies" title banner — the rail tab already names it). The icon
            controls mirror the Code / Chat panel header (.vp-head / .vp-icon). -->
@@ -2584,9 +2590,9 @@ vwb serve --open</code><button class="srl-copy" type="button" data-copy-from="sr
        shape as the Studies panel. -->
   <aside id="viv-registry-panel" class="viv-registry-panel" aria-label="Registry" hidden>
     <div class="viv-registry-panel-inner">
-      <div class="viv-registry-resize-handle" id="viv-registry-resize-handle"
+      <div class="vp-resize" id="viv-registry-resize-handle" tabindex="0"
            role="separator" aria-orientation="vertical" aria-label="Resize processes panel"
-           title="Drag to resize"></div>
+           title="Drag to resize · double-click to widen"></div>
       <div class="viv-registry-head vp-head" title="Drag to dock left / right / bottom / top">
         <span class="vp-spacer"></span>
         <button class="vp-icon" type="button" data-act="dock" title="Move or pop out panel" aria-label="Move or pop out panel"
@@ -2612,9 +2618,9 @@ vwb serve --open</code><button class="srl-copy" type="button" data-copy-from="sr
        static/discovery-cycle.js (mounts into #viv-cycle-body). -->
   <aside id="viv-cycle-panel" class="viv-cycle-panel" aria-label="Discovery cycle" hidden>
     <div class="viv-cycle-panel-inner">
-      <div class="viv-cycle-resize-handle" id="viv-cycle-resize-handle"
+      <div class="vp-resize" id="viv-cycle-resize-handle" tabindex="0"
            role="separator" aria-orientation="vertical" aria-label="Resize discovery cycle panel"
-           title="Drag to resize"></div>
+           title="Drag to resize · double-click to widen"></div>
       <div class="viv-cycle-head vp-head" title="Drag to dock left / right / bottom / top">
         <span class="vp-title">Discovery cycle</span>
         <span class="vp-spacer"></span>
@@ -2996,79 +3002,79 @@ Nothing on <code id="pr-base-display-2">main</code> changes until someone presse
      SEPARATE tag after the config line publish.py rewrites, so it always reads
      the injected basePath. -->
 <script>window.__BASE_PATH__ = (window.__DASH_CONFIG__ && window.__DASH_CONFIG__.basePath) || "";</script>
-<script src="/assets/data-source.js"></script>
-<script src="/assets/backend-features.js"></script>
-<script src="/assets/render-helpers.js"></script>
-<script src="/assets/toast.js"></script>
-<script src="/assets/confirm-modal.js"></script>
-<script src="/assets/server-reload.js" onerror="/* reload watcher unavailable */"></script>
-<script src="/assets/client.js" onerror="/* live mode unavailable */"></script>
-<script src="/assets/aig-graph.js" onerror="/* aig-graph unavailable */"></script>
-<script src="/assets/audit.js" onerror="/* audit view unavailable */"></script>
-<script src="/assets/col-resize.js"></script>
+<script src="/app/assets/data-source.js"></script>
+<script src="/app/assets/backend-features.js"></script>
+<script src="/app/assets/render-helpers.js"></script>
+<script src="/app/assets/toast.js"></script>
+<script src="/app/assets/confirm-modal.js"></script>
+<script src="/app/assets/server-reload.js" onerror="/* reload watcher unavailable */"></script>
+<script src="/app/assets/client.js" onerror="/* live mode unavailable */"></script>
+<script src="/app/assets/aig-graph.js" onerror="/* aig-graph unavailable */"></script>
+<script src="/app/assets/audit.js" onerror="/* audit view unavailable */"></script>
+<script src="/app/assets/col-resize.js"></script>
 <!-- chat-core.js provides the shared dock math (VivChatCore); panel-dock.js the shared
      dockable-panel engine (VivPanelDock). Both must load BEFORE process-code.js and
      chat.js, which build their panels on them. -->
-<script src="/assets/chat-core.js" onerror="/* chat/dock core unavailable */"></script>
-<script src="/assets/panel-dock.js" onerror="/* dockable panels unavailable */"></script>
-<script src="/assets/process-code.js" onerror="/* process-code panel unavailable */"></script>
-<script src="/assets/perfetto-open.js" onerror="/* trace action unavailable */"></script>
-<script src="/assets/sim-table.js"></script>
-<script src="/assets/progress-track.js"></script>
+<script src="/app/assets/chat-core.js" onerror="/* chat/dock core unavailable */"></script>
+<script src="/app/assets/panel-dock.js" onerror="/* dockable panels unavailable */"></script>
+<script src="/app/assets/process-code.js" onerror="/* process-code panel unavailable */"></script>
+<script src="/app/assets/perfetto-open.js" onerror="/* trace action unavailable */"></script>
+<script src="/app/assets/sim-table.js"></script>
+<script src="/app/assets/progress-track.js"></script>
 <!-- composite-card.js: the shared composite-card renderer (extracted from
      walkthrough.js, study-spine-reorg Task 6) — MUST load before
      walkthrough.js, which now calls these functions as globals rather than
      defining them itself. Also loaded on study-detail.html so the Model tab
      renders the identical Full/Grid composite card. -->
-<script src="/assets/composite-card.js" onerror="/* composite-card unavailable */"></script>
+<script src="/app/assets/composite-card.js" onerror="/* composite-card unavailable */"></script>
 <!-- loom-embed.js: the single source for the loom embed glue (_openCompositeLoomInline
      + _compositeStateUrl + auto-height). MUST load before walkthrough.js, which now
      calls these as globals instead of duplicating them. -->
-<script src="/assets/loom-embed.js" onerror="/* loom-embed unavailable */"></script>
-<script src="/assets/checklist-select.js" onerror="/* checklist-select unavailable */"></script>
-<script src="/assets/walkthrough.js" onerror="/* walkthrough unavailable */"></script>
-<script src="/assets/ecosystem-map.js" onerror="/* ecosystem map unavailable */"></script>
-<script src="/assets/argument-graph.js" onerror="/* argument graph view unavailable */"></script>
-<script src="/assets/discovery-cycle.js" onerror="/* discovery cycle panel unavailable */"></script>
-<script src="/assets/tab-freshness.js" onerror="/* tab freshness unavailable */"></script>
+<script src="/app/assets/loom-embed.js" onerror="/* loom-embed unavailable */"></script>
+<script src="/app/assets/checklist-select.js" onerror="/* checklist-select unavailable */"></script>
+<script src="/app/assets/walkthrough.js" onerror="/* walkthrough unavailable */"></script>
+<script src="/app/assets/ecosystem-map.js" onerror="/* ecosystem map unavailable */"></script>
+<script src="/app/assets/argument-graph.js" onerror="/* argument graph view unavailable */"></script>
+<script src="/app/assets/discovery-cycle.js" onerror="/* discovery cycle panel unavailable */"></script>
+<script src="/app/assets/tab-freshness.js" onerror="/* tab freshness unavailable */"></script>
 <!-- graph-panel.js: the dockable investigation-graph panel (VivPanelDock). Loads
      AFTER panel-dock.js (the engine) and walkthrough.js (the DAG renderer it hosts). -->
-<script src="/assets/graph-panel.js" onerror="/* graph panel unavailable */"></script>
+<script src="/app/assets/graph-panel.js" onerror="/* graph panel unavailable */"></script>
 <!-- studies-panel.js: the dockable Studies-browser panel (VivPanelDock). Loads
      AFTER panel-dock.js (the engine) and walkthrough.js (which renders the study
      tree it hosts). -->
-<script src="/assets/studies-panel.js" onerror="/* studies panel unavailable */"></script>
-<script src="/assets/study-panel.js" onerror="/* study panel unavailable */"></script>
+<script src="/app/assets/studies-panel.js" onerror="/* studies panel unavailable */"></script>
+<script src="/app/assets/study-panel.js" onerror="/* study panel unavailable */"></script>
 <!-- registry-panel.js: the dockable "Registry" browser panel (VivPanelDock). Loads
      AFTER panel-dock.js (engine), composite-card.js + walkthrough.js (the card
      renderers + _showRegistryCard it drives), and data-source.js. -->
-<script src="/assets/registry-panel.js" onerror="/* registry panel unavailable */"></script>
-<script src="/assets/mobile-nav.js" onerror="/* mobile-nav unavailable */"></script>
+<script src="/app/assets/registry-panel.js" onerror="/* registry panel unavailable */"></script>
+<script src="/app/assets/mobile-nav.js" onerror="/* mobile-nav unavailable */"></script>
 <!-- mobile-panels.js: phone-only bottom bar that launches + switches the dockable
      panels (Studies/Chat/Code/Graph). Loads AFTER the panels it drives. -->
-<script src="/assets/mobile-panels.js" onerror="/* mobile panel switcher unavailable */"></script>
-<script src="/assets/search-palette.js" onerror="/* global search unavailable */"></script>
-<script src="/assets/github-login.js" onerror="/* github-login unavailable */"></script><div id="viv-compose-flow" role="status" aria-live="polite"
+<script src="/app/assets/mobile-panels.js" onerror="/* mobile panel switcher unavailable */"></script>
+<script src="/app/assets/search-palette.js" onerror="/* global search unavailable */"></script>
+<script src="/app/assets/github-login.js" onerror="/* github-login unavailable */"></script><div id="viv-compose-flow" role="status" aria-live="polite"
      style="display:none;position:fixed;left:16px;right:16px;bottom:16px;margin-left:auto;z-index:2000;max-width:420px;padding:10px 14px;cursor:pointer;
             border-radius:8px;background:var(--panel,#fff);color:var(--text,#1a1a1a);border:1px solid var(--border,#d0d0d4);
             box-shadow:0 6px 24px rgba(0,0,0,0.16);white-space:pre-wrap;font-size:0.85em"></div>
-<script src="/assets/compose-signin.js" onerror="/* compose-api sign-in unavailable */"></script><script src="/assets/compose-build.js" onerror="/* commit and build unavailable */"></script>
+<script src="/app/assets/compose-signin.js" onerror="/* compose-api sign-in unavailable */"></script><script src="/app/assets/compose-build.js" onerror="/* commit and build unavailable */"></script>
 <!-- chat-core.js already loaded above (shared by panel-dock.js + process-code.js). -->
-<script src="/assets/ai-models.js" onerror="/* chat unavailable */"></script>
-<script src="/assets/chat.js" onerror="/* chat unavailable */"></script>
-<script src="/assets/ai-login.js" onerror="/* ai-login unavailable */"></script>
+<script src="/app/assets/ai-models.js" onerror="/* chat unavailable */"></script>
+<script src="/app/assets/chat.js" onerror="/* chat unavailable */"></script>
+<script src="/app/assets/ai-login.js" onerror="/* ai-login unavailable */"></script>
 <!-- workspace-switcher.js is intentionally not loaded: the left-rail dropdown
      it used to drive has been repurposed into the investigation switcher
      (investigation-switcher.js). The /api/workspaces endpoints remain available
      for CLI tooling. -->
-<script src="/assets/investigation-switcher.js"></script>
-<script src="/assets/branch-source.js"></script>
+<script src="/app/assets/investigation-switcher.js"></script>
+<script src="/app/assets/branch-source.js"></script>
 <!-- Encode this tab's workspace materialization state in the favicon + title
      (session-per-tab): ready / ⏳ preparing / ⚠️ failed. -->
-<script src="/assets/session-status.js"></script>
-<script src="/assets/workspace-picker.js"></script>
+<script src="/app/assets/session-status.js"></script>
+<script src="/app/assets/workspace-picker.js"></script>
 <!-- Plugin loader: registers enabled plugins' panels/assets from /api/plugins/manifest. Generic; never edited per-plugin. -->
-<script src="/assets/plugin-loader.js" onerror="/* plugins unavailable */"></script>
+<script src="/app/assets/plugin-loader.js" onerror="/* plugins unavailable */"></script>
 <!-- Inline expert-feedback for the SPA investigation view: the shared engine
      (static/study-feedback.js) decorates the investigation brief's tab panels
      (Overview/Verdict/Background/Narrative/Decisions…) with a hover-corner 💬.
@@ -3145,8 +3151,8 @@ window.__VIVA_FB_CONFIG__ = (function () {
   };
 })();
 </script>
-<script src="/assets/study-feedback.js" onerror="/* inline feedback unavailable */"></script>
-<script src="/assets/inline-edit.js" onerror="/* inline edit unavailable */"></script>
+<script src="/app/assets/study-feedback.js" onerror="/* inline feedback unavailable */"></script>
+<script src="/app/assets/inline-edit.js" onerror="/* inline edit unavailable */"></script>
 <script>
 // Initialize drop zones once walkthrough.js is loaded.
 document.addEventListener("DOMContentLoaded", function() {
