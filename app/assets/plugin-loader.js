@@ -33,16 +33,52 @@
   //   base     static asset base  ("/plugins/<name>/")
   //   apiBase  API base           ("/api/plugins/<name>")
   //   api(path, opts) -> Promise<json>  fetch under apiBase
+  //   context  snapshot {run, study, investigation} (VivContext) at panel open
+  //   onContextChange(cb) -> unsubscribe; cb(context) on change
+  //   (api() auto-appends the current context as ?study=&run=&investigation=)
   //   host     stable host hooks, so a panel never reaches for window globals:
   //     host.dock              the shared VivPanelDock engine
   //     host.refreshViews(slug) ask the workbench to refresh its views after the
   //                            plugin changed workspace data (no-op if unavailable)
+  function ctxSnapshot() {
+    try { return global.VivContext ? global.VivContext.get() : {}; } catch (e) { return {}; }
+  }
+
+  // Current context as query params (only keys with values), appended to plugin API
+  // calls so the backend's scoped accessor sees study/run/investigation.
+  function ctxQuery(path) {
+    var c = ctxSnapshot();
+    var parts = ['study', 'run', 'investigation'].filter(function (k) { return c[k]; })
+      .map(function (k) { return k + '=' + encodeURIComponent(c[k]); });
+    if (!parts.length) return '';
+    return (String(path).indexOf('?') >= 0 ? '&' : '?') + parts.join('&');
+  }
+
+  // Published bundle (no live server): plugin endpoints resolve to baked snapshot JSON.
+  function ds() { return global.DataSource || (typeof DataSource !== 'undefined' ? DataSource : null); }
+  function offline() { var d = ds(); return !!(d && d.isOffline && d.isOffline()); }
+  function pUrl(u) { var d = ds(); return (d && d.pluginApiUrl) ? d.pluginApiUrl(u) : u; }
+
   function panelContext(name, el) {
     var apiBase = '/api/plugins/' + name;
+    var off = offline();
     return {
-      el: el, name: name, base: '/plugins/' + name + '/', apiBase: apiBase,
+      el: el, name: name, base: pUrl('/plugins/' + name + '/'), apiBase: apiBase, offline: off,
+      context: ctxSnapshot(),
+      onContextChange: function (cb) {
+        return global.VivContext && global.VivContext.onChange ? global.VivContext.onChange(cb) : function () {};
+      },
       api: function (path, opts) {
-        return fetch(apiBase + path, opts).then(function (r) {
+        if (off) {
+          // live-only actions (launch / registry:run) degrade view-only in a bundle
+          var m = String((opts && opts.method) || 'GET').toUpperCase();
+          if (m !== 'GET') return Promise.reject(new Error('offline: ' + path + ' needs a live workbench'));
+          return fetch(pUrl(apiBase + path)).then(function (r) {
+            if (!r.ok) throw new Error('plugin api ' + path + ' -> ' + r.status);
+            return r.json();
+          });
+        }
+        return fetch(apiBase + path + ctxQuery(path), opts).then(function (r) {
           if (!r.ok) throw new Error('plugin api ' + path + ' -> ' + r.status);
           return r.json();
         });
@@ -65,12 +101,20 @@
     }
   }
 
-  // Lucide-style rail icons (viewBox 0 0 24 24), matching core's rail links.
+  // Lucide-style rail icons (viewBox 0 0 24 24), matching core's rail links. A plugin
+  // dev may name any of these in its manifest; see iconMarkup for the other easy forms.
   var ICONS = {
     graph: '<circle cx="5" cy="6" r="2.4"/><circle cx="19" cy="6" r="2.4"/><circle cx="12" cy="18" r="2.4"/><path d="M7 7.2l3.6 8.6M17 7.2l-3.6 8.6"/>',
     doc: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
     board: '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/>',
     database: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>',
+    chart: '<path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7"/><rect x="12" y="6" width="3" height="11"/><rect x="17" y="13" width="3" height="4"/>',
+    flask: '<path d="M9 2h6M10 2v6l-5 10a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-10V2"/><path d="M7 15h10"/>',
+    box: '<path d="M21 8V16a2 2 0 0 1-1 1.73l-7 4a2 2 0 0 1-2 0l-7-4A2 2 0 0 1 3 16V8a2 2 0 0 1 1-1.73l7-4a2 2 0 0 1 2 0l7 4A2 2 0 0 1 21 8Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>',
+    window: '<rect width="18" height="16" x="3" y="4" rx="2"/><path d="M3 9h18"/>',
+    page: '<rect width="16" height="18" x="4" y="3" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+    play: '<path d="M6 4l14 8-14 8V4Z"/>',
+    link: '<path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',
   };
 
   function iconSvg(name) {
@@ -80,30 +124,81 @@
       + inner + '</svg>';
   }
 
-  // One dockable-panel group (its own rail well) per plugin panel group, styled like
-  // core's Studies/Chat/Code group so plugin launchers read as native rail items.
-  function railGroup(group) {
-    var rail = document.querySelector('.viv-rail') || document.getElementById('viv-rail');
-    if (!rail || !rail.appendChild) return null;
-    var id = 'viv-plugin-dockgroup-' + String(group || 'plugins').toLowerCase().replace(/[^a-z0-9]+/g, '-');
-    var nav = document.getElementById(id);
-    if (!nav) {
-      nav = document.createElement('nav');
-      nav.id = id;
-      nav.className = 'viv-rail-dock-group viv-plugin-dock-group';
-      nav.setAttribute('role', 'group');
-      if (group) nav.setAttribute('aria-label', group);
-      // Plugin groups sit ABOVE the core dockable-panels well (Studies / Chat /
-      // Code …) and below the scrolling primary nav — not after the About footer.
-      var coreDock = rail.querySelector('.viv-rail-dock-group:not(.viv-plugin-dock-group)');
-      if (coreDock && coreDock.parentNode === rail) rail.insertBefore(nav, coreDock);
-      else rail.appendChild(nav);
-    }
-    return nav;
+  function escAttr(s) {
+    return String(s).replace(/[&"'<>]/g, function (c) {
+      return { '&': '&amp;', '"': '&quot;', "'": '&#39;', '<': '&lt;', '>': '&gt;' }[c];
+    });
   }
 
-  function makeLauncher(spec) {
-    var group = railGroup(spec.group);
+  // Resolve a plugin-declared `icon` to rail-icon markup. A plugin dev may set `icon`
+  // (in its ui-manifest panel) to whichever form is easiest:
+  //   • a built-in name          "board" | "graph" | "chart" | "flask" | "window" | …
+  //   • an emoji / short glyph   "🧩" | "P"            (rendered as text)
+  //   • an asset in its own dir  "icons/parsimony.svg" (resolved against baseUrl) — or
+  //     a root-absolute / remote URL "https://…/i.png"  (rendered as <img>)
+  //   • an inline SVG string     "<svg …>…</svg>"       (used verbatim)
+  // baseUrl is the plugin's static base ("/plugins/<name>/") for a relative asset path.
+  // Never throws and never returns empty — an unknown/missing icon falls back to a dot.
+  function iconMarkup(icon, baseUrl) {
+    var s = (typeof icon === 'string' ? icon : '').trim();
+    if (!s) return iconSvg('');
+    if (/^<svg[\s>]/i.test(s)) return s;                                      // inline SVG
+    var isUrl = /^https?:\/\//i.test(s) || s.charAt(0) === '/';
+    if (isUrl || /\.(svg|png|webp|jpe?g|gif|ico)(\?.*)?$/i.test(s)) {         // asset path / URL
+      var abs = isUrl ? s : ((baseUrl || '') + s.replace(/^\.?\//, ''));
+      return '<img class="viv-rail-link-img" src="' + escAttr(abs) + '" alt="" aria-hidden="true" />';
+    }
+    if (Object.prototype.hasOwnProperty.call(ICONS, s)) return iconSvg(s);    // built-in name
+    var len = (typeof Array.from === 'function') ? Array.from(s).length : s.length;
+    if (len <= 3) return '<span class="viv-rail-link-glyph" aria-hidden="true">' + escAttr(s) + '</span>';
+    return iconSvg(s);                                                        // unknown name → default
+  }
+
+  // The EXTENSIONS (PLUGINS) rail group — one ROW per plugin (not per panel). The
+  // row carries a status dot + the plugin's panel launchers nested inside, so the
+  // rail shows plugins as a first-class list: "<plugin> ● [panels]". The group
+  // container (#viv-rail-extensions) is in the template (Task 1); it ships
+  // data-empty, which we clear once the first row lands.
+  function extensionsGroup() {
+    return document.getElementById('viv-rail-extensions')
+      || document.querySelector('[data-rail-group="extensions"]');
+  }
+
+  // Find-or-create the row for one plugin and return its launchers container. We
+  // scan the group's own children (not getElementById) so a second panel of the
+  // same plugin reuses the existing row instead of making a duplicate.
+  function pluginRow(plugin) {
+    var grp = extensionsGroup();
+    if (!grp || !grp.appendChild) return null;
+    if (grp.removeAttribute) grp.removeAttribute('data-empty');   // it has a row now
+    var name = (plugin && plugin.name) || 'plugin';
+    var kids = grp.children || [];
+    for (var i = 0; i < kids.length; i++) {
+      if (kids[i].dataset && kids[i].dataset.plugin === name) return kids[i]._panels || kids[i];
+    }
+    var row = document.createElement('div');
+    row.className = 'viv-plugin-row';
+    row.dataset.plugin = name;
+    var status = document.createElement('span');
+    status.className = 'viv-plugin-status';
+    // Only ENABLED plugins reach the client (the manifest serves enabled ones),
+    // so a present row is an active plugin — the dot states that.
+    if (status.setAttribute) status.setAttribute('title', name + ' — active');
+    var nameEl = document.createElement('span');
+    nameEl.className = 'viv-plugin-row-name';
+    nameEl.textContent = (plugin && plugin.label) || name;     // plugin text → textContent
+    var panels = document.createElement('div');
+    panels.className = 'viv-plugin-row-panels';
+    row.appendChild(status);
+    row.appendChild(nameEl);
+    row.appendChild(panels);
+    row._panels = panels;
+    grp.appendChild(row);
+    return panels;
+  }
+
+  function makeLauncher(plugin, spec) {
+    var group = pluginRow(plugin);
     if (!group) return null;
     var a = document.createElement('a');
     a.href = '#';
@@ -114,7 +209,7 @@
     a.dataset.pluginPanel = spec.id;
     var icon = document.createElement('span');
     icon.className = 'viv-rail-link-icon';
-    icon.innerHTML = iconSvg(spec.icon);        // icon markup is from our own ICONS map
+    icon.innerHTML = iconMarkup(spec.icon, pUrl('/plugins/' + plugin.name + '/'));  // name | glyph | asset | inline svg
     var label = document.createElement('span');
     label.className = 'viv-rail-link-label';
     label.textContent = spec.title || '';       // plugin-supplied text → textContent
@@ -148,7 +243,7 @@
     if (layout && layout.appendChild) layout.appendChild(panel);
 
     var ctx = panelContext(plugin.name, bodyEl);
-    var launcher = makeLauncher(spec);
+    var launcher = makeLauncher(plugin, spec);
     if (launcher && launcher.addEventListener) {
       launcher.addEventListener('click', function (e) {
         if (e && e.preventDefault) e.preventDefault();
@@ -186,8 +281,72 @@
     return ctl;
   }
 
+  // mode: "window" — the rail item opens a URL in a new browser tab instead of
+  // rendering in-app. The URL comes from a plugin API route (spec.route), called with
+  // the current context so it can be per-run/study (e.g. a v2ecoli parsimony viewer);
+  // a static spec.url is the fallback when no route is declared. No panel, no dock.
+  function makeWindowLauncher(plugin, spec) {
+    var a = makeLauncher(plugin, spec);
+    if (!a) return null;
+    a.classList.add('viv-plugin-window-link');
+    if (a.setAttribute) a.setAttribute('title', (spec.title || '') + ' — opens in a new tab');
+    a.addEventListener('click', function (e) {
+      if (e && e.preventDefault) e.preventDefault();
+      function openUrl(u) { if (u && global.open) global.open(u, '_blank', 'noopener'); }
+      if (spec.route) {
+        var ctx = panelContext(plugin.name, null);        // for ctx.api (context-aware)
+        ctx.api(spec.route).then(function (d) { openUrl(d && (d.url || d.href)); })
+          .catch(function () { /* best-effort: a failed lookup just opens nothing */ });
+      } else {
+        openUrl(spec.url);
+      }
+    });
+    return a;
+  }
+
+  // mode: "page" — the plugin owns the MAIN content area (like the core Search /
+  // Investigate pages), not a side dock. We add a real .page section to #viv-content
+  // and a .menu-link launcher so the existing hash router shows/hides it; the plugin's
+  // entry renders into the page body (re-rendering on context change).
+  function makePageView(plugin, spec) {
+    var content = document.getElementById('viv-content') || document.querySelector('.viv-content');
+    if (!content || !content.appendChild) return null;
+    var pageId = 'plugin-' + spec.id;
+
+    var section = document.createElement('section');
+    section.className = 'page viv-plugin-page';
+    section.id = 'page-' + pageId;
+    if (section.setAttribute) section.setAttribute('data-page', pageId);
+    var body = document.createElement('div');
+    body.className = 'page-fill viv-plugin-page-body';
+    section.appendChild(body);
+    content.appendChild(section);
+
+    var a = makeLauncher(plugin, spec);
+    if (a) {
+      if (a.classList) a.classList.add('menu-link');
+      a.dataset.page = pageId;
+      if (a.setAttribute) a.setAttribute('href', '#' + pageId);
+      a.addEventListener('click', function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        try { global.location.hash = '#' + pageId; } catch (x) { /* ignore */ }
+        if (typeof global._switchPage === 'function') global._switchPage(pageId);
+      });
+    }
+    // Register so the hash router treats #plugin-<id> as a valid page (walkthrough.js
+    // fromHash); otherwise an unknown hash would fall back to the investigations view.
+    (global.__vivPluginPages = global.__vivPluginPages || []).push(pageId);
+
+    var ctx = panelContext(plugin.name, body);
+    renderInto(ctx, spec.entry);
+    if (ctx.onContextChange) ctx.onContextChange(function () { renderInto(ctx, spec.entry); });
+    return section;
+  }
+
   // Load one plugin's assets + panels. Each panel is isolated so one bad panel does
-  // not stop the plugin's others; the caller isolates one plugin from the next.
+  // not stop the plugin's others; the caller isolates one plugin from the next. A
+  // panel's "mode" picks its surface: "dock" (default, a VivPanelDock inset panel),
+  // "page" (owns the main content area), or "window" (opens a URL in a new tab).
   function loadOne(p) {
     (p.css || []).forEach(function (href) { try { injectCss(href); } catch (e) { /* skip */ } });
     // sequential so a plugin's window[entry] globals exist before its panels render
@@ -195,15 +354,42 @@
       return c.then(function () { return injectJs(src); });
     }, Promise.resolve()).then(function () {
       (p.panels || []).forEach(function (spec) {
-        try { makePanel(p, spec); } catch (e) { /* one panel must not break the rest */ }
+        try {
+          var mode = (spec && spec.mode) || 'dock';
+          if (mode === 'window') makeWindowLauncher(p, spec);
+          else if (mode === 'page') makePageView(p, spec);
+          else makePanel(p, spec);
+        } catch (e) { /* one panel must not break the rest */ }
+      });
+    });
+  }
+
+  // Snapshot manifest asset paths are root-absolute ("/plugins/<n>/x"); prefix the bundle base.
+  function rebase(m) {
+    if (!Array.isArray(m)) return m;
+    return m.map(function (p) {
+      return Object.assign({}, p, {
+        css: (p.css || []).map(pUrl), js: (p.js || []).map(pUrl),
       });
     });
   }
 
   function loadPlugins() {
     if (typeof fetch !== 'function') return Promise.resolve();
-    return fetch('/api/plugins/manifest')
-      .then(function (res) { return (res && res.ok) ? res.json() : []; })
+    var live = offline() ? Promise.reject(new Error('offline')) : fetch('/api/plugins/manifest');
+    return live
+      .then(function (res) { if (!(res && res.ok)) throw new Error('manifest'); return res; })
+      .catch(function () {
+        // live manifest unreachable (published bundle) -> the baked snapshot manifest
+        var snap = pUrl('/api/plugins/manifest');
+        if (snap === '/api/plugins/manifest') throw new Error('no snapshot'); // live mode: nothing to fall back to
+        return fetch(snap).then(function (r) {
+          if (!(r && r.ok)) throw new Error('no snapshot manifest');
+          return r;
+        });
+      })
+      .then(function (res) { return res.json(); })
+      .then(function (m) { return offline() ? rebase(m) : m; })
       .then(function (manifest) {
         if (!Array.isArray(manifest)) return;
         // Sequential + per-plugin isolation: one plugin failing never aborts the others.
@@ -213,11 +399,18 @@
             .catch(function () { /* isolate this plugin's failure from the next */ });
         }, Promise.resolve());
       })
+      .then(function () {
+        // Rows now exist: let rail-customize recompute the EXTENSIONS overflow and
+        // re-apply this workspace's show/hide/order over the freshly-added rows.
+        try {
+          if (global.VivRailCustomize && global.VivRailCustomize.refresh) global.VivRailCustomize.refresh();
+        } catch (e) { /* customize is optional */ }
+      })
       .catch(function () { /* manifest unreachable (e.g. static bundle) → no-op */ });
   }
 
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { loadPlugins: loadPlugins };
+    module.exports = { loadPlugins: loadPlugins, panelContext: panelContext, iconMarkup: iconMarkup };
   }
   if (typeof document !== 'undefined' && typeof window !== 'undefined') {
     if (document.readyState === 'loading') {

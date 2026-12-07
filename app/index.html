@@ -865,7 +865,7 @@ a.viv-bs-commit:hover { text-decoration: underline; }
            repo/branch/commit, push & build actions. Replaces the old rail
            dropdown and the standalone Branch rail item. -->
       <div class="viv-wsp-trigger" id="viv-workspace-picker-trigger" role="button" tabindex="0"
-           title="Switch workspace — pick from your workspaces">
+           title="Vivarium Workbench — click to switch workspace">
         <span class="viv-ws-avatar viv-ws-avatar-mono"
               data-ws-name="Vivarium Workbench" aria-hidden="true">
           
@@ -947,6 +947,9 @@ a.viv-bs-commit:hover { text-decoration: underline; }
          of the scroll region, ChatGPT-sidebar style. -->
     <div class="viv-rail-scroll">
 
+    <!-- WORKSPACE group: the SPA pages -->
+    <div class="viv-rail-group" data-rail-group="workspace">
+      <div class="viv-rail-group-head">WORKSPACE</div>
     <!-- Primary nav -->
     <nav class="viv-rail-section" role="tablist">
       <!-- Search: opens the global search palette (studies, catalog, registry,
@@ -1017,52 +1020,24 @@ a.viv-bs-commit:hover { text-decoration: underline; }
         </span>
         <span class="viv-rail-link-label">Runs DB</span>
       </a>
-      <!-- Visualizations: axes + line-chart polyline + data points.
-           Polyline style (vs the previous smooth sigmoid) reads more
-           clearly as "scientific plot" at rail-icon size — matches the
-           chart-icon convention common across viz / analytics UIs and
-           the mockup's iconography. -->
-      <a href="#visualizations"    class="viv-rail-link menu-link" data-page="visualizations">
-        <span class="viv-rail-link-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="viv-rail-link-svg">
-            <path d="M3 3v18h18M6 12l5-5 4 2 6-6M8 18v-3M13 18v-4M18 18v-7"/>
-          </svg>
-        </span>
-        <span class="viv-rail-link-label">Explore</span>
-      </a>
       <!-- The Branch page (#github) is no longer a rail item — it's reached by
            clicking the workspace source display at the top of the rail (see
            #viv-workspace-switcher). Hash route #github kept for back-compat.
            Studies / Chat / Code moved to the dockable-panels group below. -->
     </nav>
+    </div><!-- /.viv-rail-group[workspace] -->
 
-    <!-- Studies of the active investigation, dependency-ordered. -->
-    <div class="viv-rail-section" id="viv-rail-studies-section">
-      <!-- Sticky header: the search field (hidden until the header magnifier is
-           clicked) stays pinned at the top of the scroll region while the study
-           list scrolls beneath it. Lives OUTSIDE #viv-rail-investigations (which
-           re-renders on every keystroke) so the input keeps focus. -->
-      <div class="viv-rail-studies-head" id="viv-rail-studies-head" hidden>
-        <input id="viv-rail-study-search" type="search" placeholder="Search studies…"
-               autocomplete="off" spellcheck="false" aria-label="Search studies"
-               oninput="window._filterRailStudies && window._filterRailStudies(this.value)"
-               onkeydown="if(event.key==='Escape'){_vivToggleRailSearch(false);}"
-               style="padding:2px 7px;font-size:0.78em;color:#374151;border:1px solid #e5e7eb;
-                      border-radius:4px;background:#fff;box-sizing:border-box;" />
-      </div>
-      <div id="viv-rail-investigations">
-        <div class="viv-loading viv-loading-compact"><span class="viv-loading-spin" aria-hidden="true"></span><span>Loading…</span></div>
-      </div>
-    </div>
-
-    </div><!-- /.viv-rail-scroll -->
-
-    <!-- Dockable panels (pinned to the rail bottom): Studies / Chat / Code open as
-         INSET WINDOWS you can dock (left / right / top / bottom) and resize — a
-         different kind of control from the page-nav tabs above, so they're grouped
-         together and set apart in their own bordered well. These are NOT .menu-links
-         (page switches leave their open state alone); JS binds them by id, so they
-         behave the same here as when they lived in the primary nav. -->
+    <!-- Dockable panels: Studies / Chat / Code open as INSET WINDOWS you can dock
+         (left / right / top / bottom) and resize — a different kind of control from
+         the page-nav tabs above, so they're grouped together and set apart in their
+         own bordered well. These are NOT .menu-links (page switches leave their open
+         state alone); JS binds them by id, so they behave the same here as when they
+         lived in the primary nav. The nav groups (WORKSPACE / STUDY TOOLS /
+         EXTENSIONS) stack straight down from the top; the active investigation's
+         study list follows and takes the remaining scroll height. -->
+    <!-- STUDY TOOLS group: browsers + tools -->
+    <div class="viv-rail-group" data-rail-group="study-tools">
+      <div class="viv-rail-group-head">STUDY TOOLS</div>
     <nav class="viv-rail-dock-group" role="group" aria-label="Dockable panels">
       <a href="#" id="viv-studies-toggle" class="viv-rail-link" role="button" aria-pressed="false" title="Studies browser">
         <span class="viv-rail-link-icon">
@@ -1079,7 +1054,7 @@ a.viv-bs-commit:hover { text-decoration: underline; }
             <path d="M3.5 9a9 9 0 0 1 15.5-4L21 8m0-5v5h-5M20.5 15a9 9 0 0 1-15.5 4L3 16m0 5v-5h5"/><rect x="9" y="9" width="6" height="6" rx="0.7"/>
           </svg>
         </span>
-        <span class="viv-rail-link-label">Cycle</span>
+        <span class="viv-rail-link-label">Discovery</span>
       </a>
       <a href="#" id="viv-registry-toggle" class="viv-rail-link" role="button" aria-pressed="false" title="Registry browser — composites, processes, analyses &amp; visualizations">
         <span class="viv-rail-link-icon">
@@ -1105,12 +1080,53 @@ a.viv-bs-commit:hover { text-decoration: underline; }
         </span>
         <span class="viv-rail-link-label">Code</span>
       </a>
-      <!-- Settings: a gear that opens a small popover of app settings. The
-           light/dark theme switch lives inside it (same #viv-theme-toggle id, so
-           the existing _setTheme / _toggleTheme sync drives it unchanged). A
-           hairline divider separates this app control from the dockable-panel
-           launchers above it. -->
-      <div class="viv-rail-dock-sep" aria-hidden="true"></div>
+    </nav>
+    </div><!-- /.viv-rail-group[study-tools] -->
+
+    <!-- EXTENSIONS (PLUGINS) group: one row per plugin, populated by plugin-loader.js
+         (Task 2). Starts data-empty; the loader clears that when it adds rows. -->
+    <div class="viv-rail-group viv-plugin-dock-group" data-rail-group="extensions" id="viv-rail-extensions" data-empty>
+      <div class="viv-rail-group-head">
+        <span class="viv-rail-group-head-label">EXTENSIONS</span>
+        <a href="#market" class="viv-rail-ext-add menu-link" data-page="market" role="button" title="Add plugins — open the Catalog" aria-label="Add plugins">+</a>
+      </div>
+      <!-- Zero-state: shown only while the group is data-empty (no enabled plugins). -->
+      <div class="viv-plugin-empty-hint">No plugins yet.</div>
+      <!-- plugin rows (one per plugin) are injected here by plugin-loader.js -->
+      <!-- Overflow disclosure: rail-customize.js moves rows past the 6th under this
+           "⋯ More (n)" toggle so a plugin-heavy rail stays compact. Hidden until needed. -->
+      <button type="button" id="viv-rail-ext-more" class="viv-rail-ext-more" hidden>
+        <span class="viv-rail-ext-more-label">⋯ More</span>
+      </button>
+    </div>
+
+    <!-- Studies of the active investigation, dependency-ordered. Last in the scroll
+         region so the fixed nav groups above it stay put and this list takes the
+         remaining height (scrolling when long). -->
+    <div class="viv-rail-section" id="viv-rail-studies-section">
+      <!-- Sticky header: the search field (hidden until the header magnifier is
+           clicked) stays pinned at the top of the scroll region while the study
+           list scrolls beneath it. Lives OUTSIDE #viv-rail-investigations (which
+           re-renders on every keystroke) so the input keeps focus. -->
+      <div class="viv-rail-studies-head" id="viv-rail-studies-head" hidden>
+        <input id="viv-rail-study-search" type="search" placeholder="Search studies…"
+               autocomplete="off" spellcheck="false" aria-label="Search studies"
+               oninput="window._filterRailStudies && window._filterRailStudies(this.value)"
+               onkeydown="if(event.key==='Escape'){_vivToggleRailSearch(false);}"
+               style="padding:2px 7px;font-size:0.78em;color:#374151;border:1px solid #e5e7eb;
+                      border-radius:4px;background:#fff;box-sizing:border-box;" />
+      </div>
+      <div id="viv-rail-investigations">
+        <div class="viv-loading viv-loading-compact"><span class="viv-loading-spin" aria-hidden="true"></span><span>Loading…</span></div>
+      </div>
+    </div>
+
+    </div><!-- /.viv-rail-scroll -->
+
+    <!-- Footer (pinned): Settings · About. Settings is an app control (its gear +
+         popover), not a study tool, so it lives here, not in STUDY TOOLS. (The
+         old footer "Plugins" link was dropped — the EXTENSIONS [+] opens the Catalog.) -->
+    <div class="viv-rail-footer viv-rail-bottom-footer">
       <div class="viv-rail-settings-wrap">
         <a href="#" id="viv-settings-toggle" class="viv-rail-link" role="button"
            aria-haspopup="dialog" aria-expanded="false" title="Settings"
@@ -1151,18 +1167,29 @@ a.viv-bs-commit:hover { text-decoration: underline; }
             </button>
           </div>
           <div class="viv-settings-row">
+            <span class="viv-settings-row-label">Sidebar items</span>
+            <button id="viv-rail-customize-trigger" class="viv-settings-sidebar-btn" type="button"
+                    title="Show, hide, or reorder sidebar tools and plugins (per workspace)">Customize…</button>
+          </div>
+          <div class="viv-settings-row">
             <span class="viv-settings-row-label">Panels</span>
             <button class="viv-settings-sidebar-btn" type="button"
                     title="Reset all docked panels to their default layout"
                     onclick="_vivResetPanels && _vivResetPanels()">Reset layout</button>
           </div>
+          <!-- Sidebar-customize popover: checkboxes to show/hide each STUDY TOOLS /
+               EXTENSIONS entry (WORKSPACE pages are not listed — they can't be hidden),
+               plus a reset DISTINCT from the dock panels' "Reset layout" above. -->
+          <div id="viv-rail-customize-pop" class="viv-rail-customize-pop" role="dialog" aria-label="Customize sidebar" hidden>
+            <div class="viv-settings-pop-title">Customize sidebar</div>
+            <div class="viv-rail-customize-list"></div>
+            <div class="viv-rail-customize-actions">
+              <button id="viv-rail-customize-reset" class="viv-settings-sidebar-btn" type="button"
+                      title="Restore all sidebar items for this workspace">Reset sidebar</button>
+            </div>
+          </div>
         </div>
-      </div>
-    </nav>
-
-    <!-- Footer (pinned): About Vivarium. Replaces the brand-logo link that used
-         to open the About page. -->
-    <div class="viv-rail-footer viv-rail-bottom-footer">
+      </div><!-- /.viv-rail-settings-wrap -->
       <a href="#about" id="viv-rail-about" class="viv-rail-link menu-link" data-page="about" title="About Vivarium Workbench">
         <span class="viv-rail-link-icon">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="viv-rail-link-svg">
@@ -1333,16 +1360,6 @@ vwb serve --open</code><button class="srl-copy" type="button" data-copy-from="sr
   <div id="audit-render" class="panel">
     <p class="muted" style="font-style:italic">Loading audit…</p>
   </div>
-</section>
-
-<!-- ===== PAGE: ANALYSIS TOOLS ===== -->
-<section id="page-visualizations" class="page" data-page="visualizations">
-  <div class="panel">
-    <div id="analyses-gallery" class="analyses-gallery">
-      <p class="empty-state">Loading&hellip;</p>
-    </div>
-  </div>
-
 </section>
 
 <!-- ===== PAGE: RESOURCES — the workspace's source material on ONE scrolling
@@ -3099,8 +3116,12 @@ Nothing on <code id="pr-base-display-2">main</code> changes until someone presse
      (session-per-tab): ready / ⏳ preparing / ⚠️ failed. -->
 <script src="/app/assets/session-status.js"></script>
 <script src="/app/assets/workspace-picker.js"></script>
+<script src="/app/assets/viv-context.js"></script>
 <!-- Plugin loader: registers enabled plugins' panels/assets from /api/plugins/manifest. Generic; never edited per-plugin. -->
 <script src="/app/assets/plugin-loader.js" onerror="/* plugins unavailable */"></script>
+<!-- Rail customize: per-workspace show/hide/reorder of rail entries + EXTENSIONS
+     overflow. Loads AFTER plugin-loader.js so plugin rows exist when overflow is computed. -->
+<script src="/app/assets/rail-customize.js" onerror="/* rail customize unavailable */"></script>
 <!-- Inline expert-feedback for the SPA investigation view: the shared engine
      (static/study-feedback.js) decorates the investigation brief's tab panels
      (Overview/Verdict/Background/Narrative/Decisions…) with a hover-corner 💬.
