@@ -115,6 +115,15 @@
     page: '<rect width="16" height="18" x="4" y="3" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
     play: '<path d="M6 4l14 8-14 8V4Z"/>',
     link: '<path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',
+    // Contributed-viewer icons: each viewer may name one of these so its rail row
+    // reads as itself (see makeViewerRow). Lucide-style, viewBox 0 0 24 24.
+    body: '<circle cx="12" cy="4.5" r="1.6"/><path d="m8 21 4-8 4 8"/><path d="m5 8 7 2.2L19 8"/><path d="M12 10.2V14"/>',       // human figure (anatomy atlas)
+    network: '<rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2.5" y="16" width="6" height="6" rx="1"/><rect x="15.5" y="16" width="6" height="6" rx="1"/><path d="M12 8v4m0 0H5.5v4m6.5-4h6.5v4"/>', // hub + linked nodes
+    molecule: '<circle cx="7" cy="12" r="3"/><circle cx="17" cy="12" r="3"/><path d="M10 10.5h4M10 13.5h4"/>',                    // two atoms, double bond
+    pathway: '<circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="19" cy="9" r="2"/><path d="M6 8v8M6 12h7a4 4 0 0 0 4-4V9"/>', // branching reaction path
+    cell: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/><circle cx="7.3" cy="8" r="1"/><circle cx="16.4" cy="15.2" r="1"/>', // membrane + nucleus + organelles
+    library: '<path d="M4 4v16M8 6v14M12 4v16"/><path d="m15.5 6.5 3.4 13.6 2.9-.8-3.4-13.6z"/>',                               // shelved book spines
+    notebook: '<path d="M2 7h3M2 11h3M2 15h3M2 19h3"/><rect width="15" height="18" x="5" y="3" rx="2"/><path d="M15 3v18"/>',   // ring-bound notebook
   };
 
   function iconSvg(name) {
@@ -219,7 +228,11 @@
     return a;
   }
 
-  function makePanel(plugin, spec) {
+  // opts (optional): { launcher } an already-built rail launcher to use instead of the
+  // nested pluginRow one (the viewer_rows flat rows pass theirs); { render } a function
+  // (ctx)->void to paint the body instead of a named global entry (spec.entry).
+  function makePanel(plugin, spec, opts) {
+    opts = opts || {};
     var dock = global.VivPanelDock;
     if (!dock || typeof dock.make !== 'function') return null;
     var layout = document.querySelector('.viv-layout');
@@ -243,7 +256,10 @@
     if (layout && layout.appendChild) layout.appendChild(panel);
 
     var ctx = panelContext(plugin.name, bodyEl);
-    var launcher = makeLauncher(plugin, spec);
+    var render = (typeof opts.render === 'function')
+      ? function () { opts.render(ctx); }
+      : function () { renderInto(ctx, spec.entry); };
+    var launcher = opts.launcher || makeLauncher(plugin, spec);
     if (launcher && launcher.addEventListener) {
       launcher.addEventListener('click', function (e) {
         if (e && e.preventDefault) e.preventDefault();
@@ -262,9 +278,9 @@
       // this makes the dock engine render the ↗ control, so a plugin panel is at
       // parity with core panels instead of being the odd one that can't pop out.
       popout: function () { if (typeof dock.popout === 'function') dock.popout(spec.id); },
-      onOpen: function () { renderInto(ctx, spec.entry); },
+      onOpen: render,
     });
-    renderInto(ctx, spec.entry);
+    render();
 
     // If THIS window IS the popped-out window for this panel (?popout=<spec.id>),
     // open it full-window. The engine's initPopout() already added body.viv-popout
@@ -343,16 +359,282 @@
     return section;
   }
 
+  // A FLAT rail row: a single .viv-rail-link appended straight into the EXTENSIONS group,
+  // not nested under a plugin umbrella row (no status dot, no plugin-name header). Used by
+  // the viewer_rows surface so each workspace viewer reads as its own first-class entry.
+  function makeFlatLauncher(plugin, spec) {
+    var grp = extensionsGroup();
+    if (!grp || !grp.appendChild) return null;
+    if (grp.removeAttribute) grp.removeAttribute('data-empty');
+    var row = document.createElement('div');
+    row.className = 'viv-plugin-row viv-plugin-row-flat';
+    row.dataset.plugin = plugin.name;
+    var a = document.createElement('a');
+    a.href = '#';
+    a.className = 'viv-rail-link';
+    a.setAttribute('role', 'button');
+    a.setAttribute('aria-pressed', 'false');
+    a.title = spec.title || '';
+    a.dataset.pluginPanel = spec.id;
+    var icon = document.createElement('span');
+    icon.className = 'viv-rail-link-icon';
+    icon.innerHTML = iconMarkup(spec.icon, pUrl('/plugins/' + plugin.name + '/'));
+    var label = document.createElement('span');
+    label.className = 'viv-rail-link-label';
+    label.textContent = spec.title || '';     // viewer-supplied text → textContent
+    a.appendChild(icon);
+    a.appendChild(label);
+    row.appendChild(a);
+    grp.appendChild(row);
+    return a;
+  }
+
+  // Open a contributed-viewer URL in a dock panel (an iframe filling the body). One panel per
+  // viewer, created lazily and reused: re-picking a run just swaps the iframe src and reopens.
+  var _viewerPanels = {};   // viewer.id -> { ctl, frame }
+  function openViewerInPanel(plugin, viewer, url, railLink) {
+    var dock = global.VivPanelDock;
+    if (!dock || typeof dock.make !== 'function' || !url) return;
+    var rec = _viewerPanels[viewer.id];
+    if (!rec) {
+      var layout = document.querySelector('.viv-layout');
+      var mainEl = document.querySelector('.viv-main');
+      var panel = document.createElement('div');
+      panel.className = 'vp-panel viv-plugin-panel viv-viewer-panel';
+      panel.id = 'viewer-panel-' + viewer.id;
+      var body = document.createElement('div');
+      body.className = 'viv-plugin-panel-body viv-viewer-panel-body';
+      var frame = document.createElement('iframe');
+      frame.className = 'viv-vb-embed-frame';
+      frame.setAttribute('title', viewer.title || viewer.id || 'viewer');
+      body.appendChild(frame);
+      panel.appendChild(body);
+      var grip = document.createElement('div');
+      grip.className = 'vp-resize';
+      grip.setAttribute('role', 'separator');
+      grip.tabIndex = 0;
+      panel.appendChild(grip);
+      if (layout && layout.appendChild) layout.appendChild(panel);
+      var ctl = dock.make({
+        panel: panel, layout: layout, mainEl: mainEl,
+        key: 'viewer-' + viewer.id, label: viewer.title || viewer.id,
+        launcher: railLink, resizeHandle: grip,
+        docks: ['left', 'right', 'bottom', 'top'], defaultDock: 'left',
+        popout: function () { if (typeof dock.popout === 'function') dock.popout('viewer-' + viewer.id); },
+      });
+      rec = _viewerPanels[viewer.id] = { ctl: ctl, frame: frame };
+    }
+    if (rec.frame.src !== url) rec.frame.src = url;
+    if (rec.ctl && rec.ctl.open) rec.ctl.open();
+  }
+
+  function openViewerInTab(url) {
+    if (url && global.open) global.open(url, '_blank', 'noopener');
+  }
+
+  // A small popover anchored to the viewer's rail link: a searchable list of runs plus
+  // "Open in panel" / "Open in new tab". Selecting a run + a mode resolves the viewer's URL
+  // (bundle +?file=<pack> for a 3D viewer, /launch for a launcher) and opens it there.
+  var _openPicker = null;   // close any previously-open popover
+  function openViewerPicker(plugin, viewer, anchorEl) {
+    if (_openPicker) { try { _openPicker(); } catch (e) { /* ignore */ } _openPicker = null; }
+    var ctx = panelContext(plugin.name, null);
+    var vb = global.ViewersBridge || {};
+
+    var pop = document.createElement('div');
+    pop.className = 'viv-viewer-picker';
+    pop.setAttribute('role', 'dialog');
+    var head = document.createElement('div');
+    head.className = 'viv-viewer-picker-head';
+    head.textContent = viewer.title || viewer.id || 'Viewer';
+    pop.appendChild(head);
+
+    var search = document.createElement('input');
+    search.type = 'search';
+    search.className = 'viv-viewer-picker-search';
+    search.placeholder = 'Search runs…';
+    pop.appendChild(search);
+
+    var listEl = document.createElement('div');
+    listEl.className = 'viv-viewer-picker-list';
+    pop.appendChild(listEl);
+
+    var errEl = document.createElement('div');
+    errEl.className = 'viv-viewer-picker-error';
+    errEl.style.display = 'none';
+    pop.appendChild(errEl);
+
+    var foot = document.createElement('div');
+    foot.className = 'viv-viewer-picker-foot';
+    var panelBtn = document.createElement('button');
+    panelBtn.className = 'viv-viewer-picker-btn';
+    panelBtn.textContent = 'Open in panel';
+    var tabBtn = document.createElement('button');
+    tabBtn.className = 'viv-viewer-picker-btn';
+    tabBtn.textContent = 'Open in new tab';
+    foot.appendChild(panelBtn);
+    foot.appendChild(tabBtn);
+    pop.appendChild(foot);
+
+    // Position next to the rail link, clamped inside the viewport so the footer buttons are
+    // always reachable (the rail sits low, and the run list can be long). Re-run after the
+    // async run list loads, since the popover's height changes then.
+    document.body.appendChild(pop);
+    function position() {
+      try {
+        var r = anchorEl.getBoundingClientRect();
+        var vw = global.innerWidth || document.documentElement.clientWidth || 1024;
+        var vh = global.innerHeight || document.documentElement.clientHeight || 768;
+        var pr = pop.getBoundingClientRect();
+        var pw = pr.width || 320, ph = pr.height || 300, gap = 8;
+        // Prefer to the right of the icon; flip to the left if it would overflow.
+        var left = r.right + gap;
+        if (left + pw > vw - gap) left = Math.max(gap, r.left - gap - pw);
+        // Align the top to the icon, then clamp so the whole popover fits vertically.
+        var top = Math.max(gap, Math.min(r.top, vh - ph - gap));
+        pop.style.left = Math.round(left) + 'px';
+        pop.style.top = Math.round(top) + 'px';
+      } catch (e) { /* unpositioned is fine in stubbed/edge cases */ }
+    }
+    position();
+
+    function close() {
+      if (pop.parentNode) pop.parentNode.removeChild(pop);
+      document.removeEventListener('mousedown', onDoc, true);
+      document.removeEventListener('keydown', onKey, true);
+      _openPicker = null;
+    }
+    function onDoc(ev) { if (!pop.contains(ev.target) && ev.target !== anchorEl) close(); }
+    function onKey(ev) { if (ev.key === 'Escape') close(); }
+    document.addEventListener('mousedown', onDoc, true);
+    document.addEventListener('keydown', onKey, true);
+    _openPicker = close;
+
+    var selected = null;   // chosen run item, or null = default/empty
+    var allRuns = [];
+    // Bundle viewers (e.g. the 3D pack viewer) render nothing without a pack, so
+    // they omit the "(default — no run)" option and preselect the first run.
+    // Launchers keep it — opening the tool with no run preselected is valid.
+    var isBundle = !!(vb.hasBundle && vb.hasBundle(viewer));
+    function paint(filter) {
+      listEl.innerHTML = '';
+      var q = (filter || '').toLowerCase();
+      var filtered = allRuns.filter(function (rn) {
+        return !q || (rn.label + ' ' + rn.detail).toLowerCase().indexOf(q) >= 0;
+      });
+      // "default / empty" option first for launchers; omitted for bundle viewers.
+      var items = (isBundle ? [] : [{ key: '__default__', label: '(default — no run)', detail: '', _default: true }])
+        .concat(filtered);
+      items.forEach(function (rn) {
+        var it = document.createElement('div');
+        it.className = 'viv-viewer-picker-item';
+        if ((selected && selected.key === rn.key) || (!selected && rn._default)) it.classList.add('selected');
+        var lab = document.createElement('div');
+        lab.className = 'viv-viewer-picker-item-label';
+        lab.textContent = rn.label;
+        it.appendChild(lab);
+        if (rn.detail) {
+          var det = document.createElement('div');
+          det.className = 'viv-viewer-picker-item-detail';
+          det.textContent = rn.detail;
+          it.appendChild(det);
+        }
+        it.addEventListener('click', function () {
+          selected = rn._default ? null : rn;
+          paint(search.value);
+        });
+        listEl.appendChild(it);
+      });
+      if (!allRuns.length) {
+        var none = document.createElement('div');
+        none.className = 'viv-viewer-picker-empty';
+        none.textContent = 'No saved runs here — opens the viewer empty.';
+        listEl.appendChild(none);
+      }
+    }
+    paint('');
+    search.addEventListener('input', function () { paint(search.value); });
+
+    if (vb.listRuns) {
+      vb.listRuns(ctx, viewer).then(function (runs) {
+        allRuns = runs || [];
+        if (isBundle && !selected && allRuns.length) selected = allRuns[0];
+        paint(search.value); position();
+      })
+        .catch(function () { allRuns = []; paint(search.value); position(); });
+    }
+
+    function showError(msg) {
+      errEl.textContent = msg || 'Could not open this viewer.';
+      errEl.style.display = '';
+      try { position(); } catch (e) { /* ignore */ }
+    }
+    function go(mode) {
+      errEl.style.display = 'none';
+      var resolve = vb.resolveUrl ? vb.resolveUrl(ctx, viewer, selected) : Promise.resolve({ url: null });
+      resolve.then(function (res) {
+        var url = res && res.url;
+        if (url) {
+          if (mode === 'tab') openViewerInTab(url);
+          else openViewerInPanel(plugin, viewer, url, anchorEl);
+          close();
+        } else {
+          showError(res && res.error);   // keep the popover open so the reason is visible
+        }
+      }).catch(function () { showError('Could not open this viewer.'); });
+    }
+    panelBtn.addEventListener('click', function (e) { if (e && e.preventDefault) e.preventDefault(); go('panel'); });
+    tabBtn.addEventListener('click', function (e) { if (e && e.preventDefault) e.preventDefault(); go('tab'); });
+    return pop;
+  }
+
+  // One flat rail row for one contributed viewer. Clicking opens a run picker (search + run
+  // list + "Open in panel" / "Open in new tab"), which resolves the viewer's URL and opens it
+  // in a dock-panel iframe or a new browser tab. Uses the plugin's bridge.js helpers.
+  function makeViewerRow(plugin, viewer) {
+    var vb = global.ViewersBridge || {};
+    var embed = !!(vb.isEmbed && vb.isEmbed(viewer.kind));
+    var spec = {
+      id: 'viewer-' + (viewer.id || ''),
+      title: viewer.title || viewer.id || 'Viewer',
+      // Honor a viewer-declared icon (built-in name | emoji | asset path | inline
+      // svg); fall back to the generic per-kind glyph (embed -> box, launcher ->
+      // window) when the contributor names none.
+      icon: viewer.icon || (embed ? 'box' : 'window'),
+      side: 'left',
+    };
+    var a = makeFlatLauncher(plugin, spec);
+    if (!a) return null;
+    a.addEventListener('click', function (e) {
+      if (e && e.preventDefault) e.preventDefault();
+      try { openViewerPicker(plugin, viewer, a); } catch (x) { /* picker must not break the page */ }
+    });
+    return a;
+  }
+
+  // viewer_rows surface: fetch the plugin's /viewers and render one flat row per viewer.
+  // Fail-soft — no viewers (or an unreachable worker) simply yields no rows.
+  function makeViewerRows(plugin) {
+    var ctx = panelContext(plugin.name, null);
+    return ctx.api('/viewers').then(function (viewers) {
+      (viewers || []).forEach(function (v) {
+        try { makeViewerRow(plugin, v); } catch (e) { /* one viewer must not break the rest */ }
+      });
+    }).catch(function () { /* no viewers → no rows */ });
+  }
+
   // Load one plugin's assets + panels. Each panel is isolated so one bad panel does
   // not stop the plugin's others; the caller isolates one plugin from the next. A
   // panel's "mode" picks its surface: "dock" (default, a VivPanelDock inset panel),
-  // "page" (owns the main content area), or "window" (opens a URL in a new tab).
+  // "page" (owns the main content area), or "window" (opens a URL in a new tab). A plugin
+  // with "viewer_rows" renders one flat row per /viewers entry instead of static panels.
   function loadOne(p) {
     (p.css || []).forEach(function (href) { try { injectCss(href); } catch (e) { /* skip */ } });
     // sequential so a plugin's window[entry] globals exist before its panels render
     return (p.js || []).reduce(function (c, src) {
       return c.then(function () { return injectJs(src); });
     }, Promise.resolve()).then(function () {
+      if (p.viewer_rows) { return makeViewerRows(p); }   // content-driven flat rows
       (p.panels || []).forEach(function (spec) {
         try {
           var mode = (spec && spec.mode) || 'dock';
