@@ -4,7 +4,14 @@
       "slug": "viva-genesis",
       "name": "Viva Genesis",
       "description": "From chemistry to cells — process-bigraph investigations into the origin and early evolution of cellular life.",
-      "subdomain": "viva-genesis.vivaworkbench.org"
+      "subdomain": "viva-genesis.vivaworkbench.org",
+      "data": "https://vivarium-collective.github.io/viva-genesis/workbench"
+    },
+    {
+      "slug": "viva-human-atlas",
+      "name": "Viva Human Atlas",
+      "description": "Mapping computational models to the Human Reference Atlas — organ-level model coverage, connectivity, and FTU-scale investigations.",
+      "data": "https://vivarium-collective.github.io/viva-human-atlas/workbench"
     }
   ]
 }

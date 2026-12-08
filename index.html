@@ -126,7 +126,9 @@
 </div>
 <script>
 /* Render the published-workspaces directory from workspaces.json. Each card opens
-   the workspace in the single hosted frontend at /app/?ws=<slug>. Adding a public
+   the workspace in the single hosted frontend: a `data` URL → /app/?data=<url>
+   (any CORS-enabled read-only bundle, no subdomain needed), else the slug →
+   /app/?ws=<slug> (its <slug>.vivaworkbench.org subdomain). Adding a public
    workspace = one entry in workspaces.json; no change to this page. */
 (function () {
   var box = document.getElementById("ws-cards");
@@ -141,7 +143,13 @@
         var slug = String(w.slug || "");
         if (!slug) return "";
         var name = w.name || slug, desc = w.description || "";
-        return '<a class="card" href="/app/?ws=' + encodeURIComponent(slug) + '">'
+        // A `data` URL (any CORS-enabled RO bundle) opens via ?data=; otherwise the
+        // slug opens its <slug>.vivaworkbench.org subdomain via ?ws=. `data` lets a
+        // workspace appear in the directory with no subdomain binding.
+        var href = w.data
+          ? "/app/?data=" + encodeURIComponent(String(w.data).replace(/\/+$/, ""))
+          : "/app/?ws=" + encodeURIComponent(slug);
+        return '<a class="card" href="' + href + '">'
           + "<h3>" + esc(name) + " &rarr;</h3>"
           + (desc ? "<p>" + esc(desc) + "</p>" : "") + "</a>";
       }).join("");
