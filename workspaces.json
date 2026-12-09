@@ -74,7 +74,8 @@
       "slug": "viva-island-biogeography",
       "name": "Island Biogeography",
       "description": "Colonization, extinction, and species–area dynamics on model islands.",
-      "data": "https://vivarium-collective.github.io/viva-island-biogeography/workbench",
+      "subdomain": "viva-island-biogeography.vivaworkbench.org",
+      "data": "https://viva-island-biogeography.vivaworkbench.org",
       "tags": [
         "ecology"
       ]
