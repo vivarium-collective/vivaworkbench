@@ -83,7 +83,7 @@
   .ws-search {
     width: 100%; font: inherit; font-size: .98rem; color: var(--fg);
     background: var(--surface); border: 1px solid var(--line); border-radius: 11px;
-    padding: 11px 14px; margin-bottom: 6px; outline: none; -webkit-appearance: none;
+    padding: 12px 15px; margin: 0 0 16px; outline: none; -webkit-appearance: none;
     transition: border-color .15s ease, box-shadow .15s ease;
   }
   .ws-search::placeholder { color: var(--muted); }
@@ -104,39 +104,37 @@
   a.ws-row:hover .ws-arrow { transform: translateX(3px); color: var(--fg); }
   .ws-empty { color: var(--muted); margin: 14px 0 0; }
 
-  /* Filter chips — faceted tags, multi-select (OR within, AND with search) */
-  .ws-tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 2px 0 14px; }
-  .chip {
-    font: inherit; font-size: .8rem; font-weight: 600; line-height: 1;
-    color: var(--muted); background: var(--surface); border: 1px solid var(--line);
-    border-radius: 999px; padding: 7px 12px; cursor: pointer; white-space: nowrap;
-    transition: border-color .12s ease, color .12s ease, background .12s ease;
-  }
-  .chip:hover { color: var(--fg); border-color: var(--ring); }
-  .chip[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
-  .chip .chip-n { opacity: .6; margin-left: 5px; font-variant-numeric: tabular-nums; }
-  .chip[aria-pressed="true"] .chip-n { opacity: .75; }
-
-  /* Workspace rows become expandable preview items */
+  /* Workspace rows: click the row to OPEN; click the chevron to preview in place */
   .ws-item { border-bottom: 1px solid var(--line); }
-  button.ws-row {
-    width: 100%; display: flex; align-items: baseline; gap: 14px; text-align: left;
-    font: inherit; color: inherit; background: none; border: 0; cursor: pointer;
-    padding: 13px 10px; transition: background .12s ease;
+  .ws-rowline { display: flex; align-items: stretch; }
+  a.ws-row {
+    flex: 1 1 auto; min-width: 0; display: flex; align-items: baseline; gap: 14px;
+    text-decoration: none; color: inherit; cursor: pointer;
+    padding: 13px 6px 13px 10px; transition: background .12s ease;
   }
-  button.ws-row:hover { background: var(--surface); }
-  button.ws-row:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; border-radius: 8px; }
+  a.ws-row:hover { background: var(--surface); }
+  a.ws-row:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; border-radius: 8px; }
   .ws-row .ws-name { font-weight: 600; font-size: .98rem; flex: 0 0 auto; }
   .ws-row .ws-desc {
     color: var(--muted); font-size: .9rem; flex: 1 1 auto; min-width: 0;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
-  .ws-row .ws-arrow {
-    color: var(--muted); flex: 0 0 auto; align-self: center; font-size: .9rem;
-    transition: transform .18s ease, color .12s ease;
+  .ws-row .ws-go {
+    margin-left: auto; color: var(--muted); flex: 0 0 auto; align-self: center; font-size: 1rem;
+    opacity: 0; transition: transform .14s ease, opacity .14s ease, color .12s ease;
   }
-  button.ws-row:hover .ws-arrow { color: var(--fg); }
-  button.ws-row[aria-expanded="true"] .ws-arrow { transform: rotate(180deg); color: var(--fg); }
+  a.ws-row:hover .ws-go, a.ws-row:focus-visible .ws-go { opacity: 1; transform: translateX(3px); color: var(--fg); }
+  /* Preview toggle (chevron) — separate target so the row click stays "open" */
+  button.ws-info {
+    flex: 0 0 auto; width: 42px; display: inline-flex; align-items: center; justify-content: center;
+    font: inherit; color: var(--muted); background: none; border: 0; border-left: 1px solid var(--line);
+    cursor: pointer; transition: color .12s ease, background .12s ease;
+  }
+  button.ws-info:hover { color: var(--fg); background: var(--surface); }
+  button.ws-info:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+  button.ws-info .ws-arrow { font-size: .9rem; display: inline-block; transition: transform .18s ease; }
+  button.ws-info[aria-expanded="true"] { color: var(--fg); }
+  button.ws-info[aria-expanded="true"] .ws-arrow { transform: rotate(180deg); }
 
   .ws-detail { padding: 2px 10px 18px; }
   .ws-detail-desc { margin: 0 0 14px; color: var(--fg); font-size: .96rem; line-height: 1.6; }
@@ -161,17 +159,11 @@
     padding: 1px 5px; font-size: .95em; margin-right: 5px; display: inline-block; margin-bottom: 4px;
   }
   .ws-loading { color: var(--muted); font-size: .86rem; margin: 0 0 14px; }
-  a.ws-open {
-    display: inline-flex; align-items: center; gap: 7px; text-decoration: none; font-weight: 600;
-    font-size: .92rem; padding: 9px 16px; border-radius: 10px;
-    background: var(--ink); color: var(--on-ink); border: 1px solid var(--ink);
-    transition: filter .12s ease;
-  }
-  a.ws-open:hover { filter: brightness(1.08); }
 
   @media (max-width: 520px) {
-    button.ws-row { flex-wrap: wrap; gap: 2px 14px; }
+    a.ws-row { flex-wrap: wrap; gap: 2px 14px; }
     .ws-row .ws-desc { white-space: normal; flex-basis: 100%; }
+    .ws-row .ws-go { display: none; }
   }
 
   .about { color: var(--muted); font-size: 1.02rem; margin: 0; }
@@ -204,13 +196,13 @@
   </header>
 
   <section id="workspaces">
+    <input class="ws-search" id="ws-search" type="search" autocomplete="off" spellcheck="false"
+           placeholder="Search workspaces, studies, simulators…"
+           aria-label="Search workspaces, studies, and simulators" disabled>
     <div class="ws-head">
       <h2>Published workspaces</h2>
       <span class="ws-count" id="ws-count"></span>
     </div>
-    <input class="ws-search" id="ws-search" type="search" autocomplete="off" spellcheck="false"
-           placeholder="Search workspaces…" aria-label="Search workspaces" disabled>
-    <div class="ws-tags" id="ws-tags" role="group" aria-label="Filter by topic"></div>
     <div class="ws-list" id="ws-list" hidden></div>
     <p class="ws-empty" id="ws-empty">Loading…</p>
   </section>
@@ -241,9 +233,10 @@
   var emptyEl = document.getElementById("ws-empty");
   var countEl = document.getElementById("ws-count");
   var searchEl = document.getElementById("ws-search");
-  var tagsEl = document.getElementById("ws-tags");
-  var all = [], active = {};          // active: selected tag set
+  var all = [];
   var detailCache = {};               // slug → fetched preview (so re-expand is instant)
+  var blob = {};                      // slug → extra search text (studies, simulators, composites)
+  var shownSig = "";                  // slugs currently rendered — avoids needless repaints
 
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
   function trim(u){ return String(u||"").replace(/\/+$/, ""); }
@@ -253,35 +246,37 @@
   }
   function baseOf(w){ return trim(w.data) || (w.subdomain ? "https://" + trim(w.subdomain) : ""); }
 
-  // ── Filter: search text AND (no tags selected OR shares ≥1 selected tag) ────
-  function anyActive(){ for (var k in active) if (active[k]) return true; return false; }
+  // ── Filter: match name, slug, description, tags, and (once indexed) the
+  //    workspace's study titles + simulator/module + composite names. ─────────
   function matches(w, q){
     if (!w.slug) return false;
-    if (q && ((w.name||"")+" "+(w.slug||"")+" "+(w.description||"")+" "+((w.tags||[]).join(" ")))
-             .toLowerCase().indexOf(q) < 0) return false;
-    if (anyActive()){
-      var tags = w.tags || [], hit = false;
-      for (var i=0;i<tags.length;i++) if (active[tags[i]]) { hit = true; break; }
-      if (!hit) return false;
-    }
-    return true;
+    if (!q) return true;
+    var hay = ((w.name||"")+" "+(w.slug||"")+" "+(w.description||"")+" "
+             + ((w.tags||[]).join(" "))+" "+(blob[w.slug]||"")).toLowerCase();
+    return hay.indexOf(q) >= 0;
   }
 
-  function buildChips(){
-    var counts = {};
-    all.forEach(function(w){ (w.tags||[]).forEach(function(t){ counts[t]=(counts[t]||0)+1; }); });
-    var tags = Object.keys(counts).sort(function(a,b){ return counts[b]-counts[a] || a.localeCompare(b); });
-    tagsEl.innerHTML = tags.map(function(t){
-      return '<button class="chip" type="button" data-tag="'+esc(t)+'" aria-pressed="false">'
-           + esc(t) + '<span class="chip-n">'+counts[t]+'</span></button>';
-    }).join("");
-    tagsEl.querySelectorAll(".chip").forEach(function(btn){
-      btn.addEventListener("click", function(){
-        var t = btn.getAttribute("data-tag");
-        active[t] = !active[t];
-        btn.setAttribute("aria-pressed", active[t] ? "true" : "false");
-        paint();
-      });
+  // ── Per-workspace bundle fetch: feeds BOTH the search index and the preview ─
+  function fetchBundle(w){
+    if (detailCache[w.slug]) return Promise.resolve(detailCache[w.slug]);
+    var base = baseOf(w);
+    if (!base) return Promise.resolve(null);
+    var getJSON = function(u){ return fetch(u,{headers:{Accept:"application/json"}}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}); };
+    return Promise.all([
+      getJSON(base + "/api/workspace.json"),
+      getJSON(base + "/api/composites.json"),
+    ]).then(function(res){
+      var wsj = res[0], cj = res[1];
+      var comps = (cj && Array.isArray(cj.composites)) ? cj.composites : [];
+      var data = { workspace: wsj, composites: (cj && Array.isArray(cj.composites)) ? comps.length : null };
+      if (wsj || data.composites != null) detailCache[w.slug] = data;
+      // Build the search blob: study/investigation titles + simulator modules + composite names.
+      var parts = [];
+      ((wsj && wsj.investigations) || []).forEach(function(iv){ parts.push(iv.title||iv.name||""); });
+      Object.keys((wsj && wsj.imports) || {}).forEach(function(p){ parts.push(p); });
+      comps.forEach(function(c){ parts.push(typeof c === "string" ? c : ((c && (c.name||c.id)) || "")); });
+      if (parts.length) blob[w.slug] = parts.join(" ").toLowerCase();
+      return data;
     });
   }
 
@@ -313,38 +308,29 @@
       (fullDesc ? '<p class="ws-detail-desc">'+esc(fullDesc)+'</p>' : '')
       + (stats.length ? '<div class="ws-stats">'+stats.join("")+'</div>' : '')
       + (invList ? '<ul class="ws-invs">'+invList+invMore+'</ul>' : '')
-      + pkgHtml
-      + '<a class="ws-open" href="'+hrefOf(w)+'">Open workspace &rarr;</a>';
+      + pkgHtml;
   }
 
   function loadDetail(detailEl, w){
     if (detailCache[w.slug]){ renderDetail(detailEl, w, detailCache[w.slug]); return; }
     detailEl.innerHTML = '<p class="ws-loading">Loading preview…</p>';
-    var base = baseOf(w);
-    var getJSON = function(u){ return fetch(u, {headers:{Accept:"application/json"}}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}); };
-    Promise.all([
-      base ? getJSON(base + "/api/workspace.json") : Promise.resolve(null),
-      base ? getJSON(base + "/api/composites.json") : Promise.resolve(null),
-    ]).then(function(res){
-      var data = {
-        workspace: res[0],
-        composites: (res[1] && Array.isArray(res[1].composites)) ? res[1].composites.length : null,
-      };
-      // Only cache a genuine result; a total failure stays retryable.
-      if (res[0] || data.composites != null) detailCache[w.slug] = data;
-      renderDetail(detailEl, w, data);
-    });
+    fetchBundle(w).then(function(data){ renderDetail(detailEl, w, data || {}); });
   }
 
   function itemHtml(w, i){
     var name = w.name || w.slug || "", desc = w.description || "";
     var did = "ws-d-" + i;
     return '<div class="ws-item">'
-      + '<button class="ws-row" type="button" aria-expanded="false" aria-controls="'+did+'">'
-      +   '<span class="ws-name">'+esc(name)+'</span>'
-      +   '<span class="ws-desc">'+esc(desc)+'</span>'
-      +   '<span class="ws-arrow" aria-hidden="true">&#9662;</span>'
-      + '</button>'
+      + '<div class="ws-rowline">'
+      +   '<a class="ws-row" href="'+hrefOf(w)+'">'
+      +     '<span class="ws-name">'+esc(name)+'</span>'
+      +     '<span class="ws-desc">'+esc(desc)+'</span>'
+      +     '<span class="ws-go" aria-hidden="true">&rarr;</span>'
+      +   '</a>'
+      +   '<button class="ws-info" type="button" aria-expanded="false" aria-controls="'+did+'" aria-label="Preview '+esc(name)+'">'
+      +     '<span class="ws-arrow" aria-hidden="true">&#9662;</span>'
+      +   '</button>'
+      + '</div>'
       + '<div class="ws-detail" id="'+did+'" hidden></div>'
       + '</div>';
   }
@@ -352,19 +338,20 @@
   function paint(){
     var q = (searchEl.value || "").trim().toLowerCase();
     var shown = all.filter(function (w) { return matches(w, q); });
+    shownSig = shown.map(function(w){ return w.slug; }).join(",");
     listEl.innerHTML = shown.map(itemHtml).join("");
     listEl.hidden = shown.length === 0;
     emptyEl.hidden = shown.length !== 0;
-    if (!shown.length) emptyEl.textContent = (q || anyActive()) ? "No workspaces match those filters." : "No public workspaces yet.";
-    countEl.textContent = (q || anyActive())
+    if (!shown.length) emptyEl.textContent = q ? "No workspaces match your search." : "No public workspaces yet.";
+    countEl.textContent = q
       ? (shown.length + " of " + all.length)
       : (all.length + (all.length === 1 ? " workspace" : " workspaces"));
 
-    // Wire expand/collapse — the detail loads its real preview on first open.
-    var items = listEl.querySelectorAll(".ws-item");
-    items.forEach(function(item, idx){
+    // Row = open the workspace (native link). Chevron = expand the preview in place,
+    // loading its real counts on first open.
+    listEl.querySelectorAll(".ws-item").forEach(function(item, idx){
       var w = shown[idx];
-      var btn = item.querySelector(".ws-row");
+      var btn = item.querySelector(".ws-info");
       var detail = item.querySelector(".ws-detail");
       btn.addEventListener("click", function(){
         var open = btn.getAttribute("aria-expanded") === "true";
@@ -378,6 +365,27 @@
     });
   }
 
+  // Repaint only if new index data actually changes which rows match the active query —
+  // keeps any expanded preview intact while the background index fills in.
+  function maybeRepaint(){
+    var q = (searchEl.value || "").trim().toLowerCase();
+    if (!q) return;
+    var sig = all.filter(function(w){ return matches(w, q); }).map(function(w){ return w.slug; }).join(",");
+    if (sig !== shownSig) paint();
+  }
+
+  // Background: index every workspace's studies + simulators so search reaches them.
+  // A small worker pool keeps the directory responsive while bundles stream in.
+  function indexAll(){
+    var i = 0, CONC = 4;
+    function worker(){
+      if (i >= all.length) return;
+      var w = all[i++];
+      fetchBundle(w).then(function(){ maybeRepaint(); worker(); });
+    }
+    for (var k = 0; k < CONC; k++) worker();
+  }
+
   fetch("workspaces.json", { headers: { Accept: "application/json" } })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (d) {
@@ -385,8 +393,8 @@
       if (!all.length) { emptyEl.textContent = "No public workspaces yet."; return; }
       searchEl.disabled = false;
       searchEl.addEventListener("input", paint);
-      buildChips();
       paint();
+      indexAll();
     })
     .catch(function () { emptyEl.textContent = "Could not load the workspace list."; });
 })();
