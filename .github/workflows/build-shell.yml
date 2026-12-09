@@ -6,10 +6,16 @@ name: Build hub shell (always-latest frontend)
 # (/app/?ws=<name> | ?data=<url> | ?api=<url>), so one always-latest frontend
 # serves every workspace. Running it on a schedule keeps /app/ current with
 # vivarium-workbench main without any per-workspace republish.
+#
+# Cadence: every 3h (was daily). A merged vivarium-workbench frontend change
+# then reaches vivaworkbench.org within ~3h with no manual dispatch. The commit
+# step below is a no-op when app/ is unchanged (git diff --cached --quiet), so a
+# rebuild that finds nothing new costs only the Actions run, not a commit. For
+# "I want it live now", the workflow_dispatch trigger stays available.
 
 on:
   schedule:
-    - cron: "17 6 * * *"   # daily, ~06:17 UTC
+    - cron: "17 */3 * * *"   # every 3h at :17 past (00:17, 03:17, … UTC)
   workflow_dispatch:
   push:
     branches: [main]
