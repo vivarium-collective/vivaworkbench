@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vivarium Workbench</title>
 <meta name="description" content="A local, git-backed workspace for building, running, and sharing multi-scale simulations of cells and other living systems.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Vivarium Workbench">
+<meta property="og:description" content="A local, git-backed workspace for building, running, and sharing multi-scale simulations of cells and other living systems.">
+<meta property="og:image" content="/logo.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
 <script>
 /* Apex handoff: if a workspace is requested at the root, hand off to the single
    hosted frontend at /app/ (vivaworkbench.org/?ws=viva-genesis → /app/?ws=viva-genesis,
@@ -13,148 +24,371 @@
 </script>
 <style>
   :root {
-    --bg: #fbfaf7; --fg: #1f2430; --muted: #5b6472; --line: #e7e3da;
-    --card: #ffffff; --accent: #b45309; --accent-2: #92400e; --chip: #fffbeb; --chip-line: #fcd34d;
+    --bg: #ffffff; --fg: #111317; --muted: #6b7280; --line: #ededeb;
+    --surface: #faf9f7; --card: #ffffff; --ink: #111317; --on-ink: #ffffff;
+    --ring: rgba(17,19,23,.14);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #14171c; --fg: #e8eaed; --muted: #9aa3b2; --line: #272b33;
-      --card: #1b1f26; --accent: #fcd34d; --accent-2: #fbbf24; --chip: rgba(245,158,11,.10); --chip-line: rgba(245,158,11,.35);
+      --bg: #0e1013; --fg: #eceef1; --muted: #9aa3b2; --line: #22252b;
+      --surface: #15181d; --card: #15181d; --ink: #eceef1; --on-ink: #0e1013;
+      --ring: rgba(236,238,241,.16);
     }
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
   body {
     margin: 0; background: var(--bg); color: var(--fg);
-    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
   }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 72px 24px 96px; }
-  header { margin-bottom: 40px; }
-  .chip {
-    display: inline-block; font-size: .78em; font-weight: 600; letter-spacing: .02em;
-    color: var(--accent-2); background: var(--chip); border: 1px solid var(--chip-line);
-    border-radius: 999px; padding: 3px 12px; margin-bottom: 18px;
+  a { color: inherit; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 96px 24px 72px; }
+
+  /* Hero — centered, logo-forward */
+  .hero { text-align: center; }
+  .logo {
+    width: 92px; height: 92px; border-radius: 22px; display: block; margin: 0 auto 26px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 12px 32px -12px var(--ring);
   }
-  h1 { font-size: 2.5rem; line-height: 1.1; margin: 0 0 14px; letter-spacing: -.02em; }
-  .tagline { font-size: 1.22rem; color: var(--muted); margin: 0 0 28px; max-width: 42ch; }
-  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  h1 {
+    font-size: clamp(2.3rem, 6vw, 3.1rem); line-height: 1.05; margin: 0 0 16px;
+    letter-spacing: -.03em; font-weight: 700;
+  }
+  .tagline {
+    font-size: 1.16rem; color: var(--muted); margin: 0 auto 30px; max-width: 30em;
+  }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
   a.btn {
-    display: inline-block; text-decoration: none; font-weight: 600; font-size: .98rem;
-    padding: 11px 18px; border-radius: 10px; border: 1px solid var(--line);
+    display: inline-flex; align-items: center; text-decoration: none; font-weight: 600;
+    font-size: .96rem; padding: 11px 20px; border-radius: 11px; border: 1px solid var(--line);
+    transition: transform .12s ease, border-color .15s ease, background .15s ease;
   }
-  a.btn.primary { background: var(--accent); color: #1a1205; border-color: var(--accent); }
-  a.btn.primary:hover { filter: brightness(1.05); }
-  a.btn.ghost { color: var(--fg); background: var(--card); }
-  a.btn.ghost:hover { border-color: var(--accent); }
-  section { margin-top: 48px; }
-  h2 { font-size: 1.05rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 16px; font-weight: 700; }
-  .cards { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
-  @media (max-width: 560px) { .cards { grid-template-columns: 1fr; } h1 { font-size: 2rem; } }
-  .card {
-    background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 16px;
-    text-decoration: none; color: inherit; display: block; transition: border-color .15s ease;
+  a.btn:active { transform: translateY(1px); }
+  a.btn.primary { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+  a.btn.primary:hover { filter: brightness(1.08); }
+  a.btn.ghost { background: var(--card); color: var(--fg); }
+  a.btn.ghost:hover { border-color: var(--fg); }
+
+  /* Sections */
+  section { margin-top: 64px; }
+  h2 {
+    font-size: .76rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted);
+    margin: 0 0 16px; font-weight: 700;
   }
-  .card:hover { border-color: var(--accent); }
-  .card h3 { margin: 0 0 6px; font-size: 1rem; }
-  .card p { margin: 0; color: var(--muted); font-size: .92rem; }
-  p.lead { font-size: 1.02rem; }
-  p.lead code, li code { background: var(--chip); border: 1px solid var(--chip-line); border-radius: 5px; padding: 1px 5px; font-size: .88em; }
-  ul.steps { padding-left: 0; list-style: none; margin: 0; }
-  ul.steps li { padding: 10px 0; border-top: 1px solid var(--line); color: var(--muted); }
-  ul.steps li:first-child { border-top: 0; }
-  ul.steps b { color: var(--fg); }
-  footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
-  footer a { color: var(--accent); }
+  /* Workspaces — search + compact list (scales to many entries) */
+  .ws-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .ws-head h2 { margin: 0; }
+  .ws-count { font-size: .78rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ws-search {
+    width: 100%; font: inherit; font-size: .98rem; color: var(--fg);
+    background: var(--surface); border: 1px solid var(--line); border-radius: 11px;
+    padding: 11px 14px; margin-bottom: 6px; outline: none; -webkit-appearance: none;
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .ws-search::placeholder { color: var(--muted); }
+  .ws-search:focus { border-color: var(--ring); box-shadow: 0 0 0 4px var(--ring); }
+  .ws-search:disabled { opacity: .6; }
+  .ws-list { border-top: 1px solid var(--line); }
+  a.ws-row {
+    display: flex; align-items: baseline; gap: 14px; text-decoration: none; color: inherit;
+    padding: 13px 10px; border-bottom: 1px solid var(--line); transition: background .12s ease;
+  }
+  a.ws-row:hover { background: var(--surface); }
+  .ws-row .ws-name { font-weight: 600; font-size: .98rem; flex: 0 0 auto; }
+  .ws-row .ws-desc {
+    color: var(--muted); font-size: .9rem; flex: 1 1 auto; min-width: 0;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .ws-row .ws-arrow { color: var(--muted); flex: 0 0 auto; align-self: center; transition: transform .12s ease, color .12s ease; }
+  a.ws-row:hover .ws-arrow { transform: translateX(3px); color: var(--fg); }
+  .ws-empty { color: var(--muted); margin: 14px 0 0; }
+
+  /* Filter chips — faceted tags, multi-select (OR within, AND with search) */
+  .ws-tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 2px 0 14px; }
+  .chip {
+    font: inherit; font-size: .8rem; font-weight: 600; line-height: 1;
+    color: var(--muted); background: var(--surface); border: 1px solid var(--line);
+    border-radius: 999px; padding: 7px 12px; cursor: pointer; white-space: nowrap;
+    transition: border-color .12s ease, color .12s ease, background .12s ease;
+  }
+  .chip:hover { color: var(--fg); border-color: var(--ring); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+  .chip .chip-n { opacity: .6; margin-left: 5px; font-variant-numeric: tabular-nums; }
+  .chip[aria-pressed="true"] .chip-n { opacity: .75; }
+
+  /* Workspace rows become expandable preview items */
+  .ws-item { border-bottom: 1px solid var(--line); }
+  button.ws-row {
+    width: 100%; display: flex; align-items: baseline; gap: 14px; text-align: left;
+    font: inherit; color: inherit; background: none; border: 0; cursor: pointer;
+    padding: 13px 10px; transition: background .12s ease;
+  }
+  button.ws-row:hover { background: var(--surface); }
+  button.ws-row:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; border-radius: 8px; }
+  .ws-row .ws-name { font-weight: 600; font-size: .98rem; flex: 0 0 auto; }
+  .ws-row .ws-desc {
+    color: var(--muted); font-size: .9rem; flex: 1 1 auto; min-width: 0;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .ws-row .ws-arrow {
+    color: var(--muted); flex: 0 0 auto; align-self: center; font-size: .9rem;
+    transition: transform .18s ease, color .12s ease;
+  }
+  button.ws-row:hover .ws-arrow { color: var(--fg); }
+  button.ws-row[aria-expanded="true"] .ws-arrow { transform: rotate(180deg); color: var(--fg); }
+
+  .ws-detail { padding: 2px 10px 18px; }
+  .ws-detail-desc { margin: 0 0 14px; color: var(--fg); font-size: .96rem; line-height: 1.6; }
+  .ws-stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+  .stat {
+    display: inline-flex; align-items: baseline; gap: 6px; font-size: .82rem;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 9px; padding: 6px 11px;
+  }
+  .stat b { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--muted); }
+  .ws-invs { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 7px; }
+  .ws-invs li { display: flex; align-items: baseline; gap: 9px; font-size: .88rem; }
+  .inv-status {
+    flex: 0 0 auto; font-size: .64rem; text-transform: uppercase; letter-spacing: .06em;
+    font-weight: 700; color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 2px 6px;
+  }
+  .inv-status.active { color: #16794a; border-color: #16794a55; }
+  .inv-title { color: var(--fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ws-detail .pkgs { color: var(--muted); font-size: .82rem; margin: 0 0 16px; }
+  .ws-detail .pkgs code {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 5px;
+    padding: 1px 5px; font-size: .95em; margin-right: 5px; display: inline-block; margin-bottom: 4px;
+  }
+  .ws-loading { color: var(--muted); font-size: .86rem; margin: 0 0 14px; }
+  a.ws-open {
+    display: inline-flex; align-items: center; gap: 7px; text-decoration: none; font-weight: 600;
+    font-size: .92rem; padding: 9px 16px; border-radius: 10px;
+    background: var(--ink); color: var(--on-ink); border: 1px solid var(--ink);
+    transition: filter .12s ease;
+  }
+  a.ws-open:hover { filter: brightness(1.08); }
+
+  @media (max-width: 520px) {
+    button.ws-row { flex-wrap: wrap; gap: 2px 14px; }
+    .ws-row .ws-desc { white-space: normal; flex-basis: 100%; }
+  }
+
+  .about { color: var(--muted); font-size: 1.02rem; margin: 0; }
+  .about b { color: var(--fg); font-weight: 600; }
+  .about code {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+    padding: 1px 6px; font-size: .86em;
+  }
+
+  footer {
+    margin-top: 80px; padding-top: 22px; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: .86rem; text-align: center;
+  }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--fg); }
+  footer .dot { opacity: .5; margin: 0 6px; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <span class="chip">open source · process-bigraph</span>
+  <header class="hero">
+    <img class="logo" src="/logo.png" width="92" height="92"
+         alt="Vivarium logo — a stained-glass mosaic pinwheel of cells">
     <h1>Vivarium&nbsp;Workbench</h1>
     <p class="tagline">A local, git-backed workspace for building, running, and sharing multi-scale simulations of cells and other living systems.</p>
     <div class="cta">
       <a class="btn primary" href="https://github.com/vivarium-collective/vivarium-workbench">Get it on GitHub</a>
-      <a class="btn ghost" href="https://github.com/vivarium-collective/vivarium-workbench#readme">Read the docs</a>
+      <a class="btn ghost" href="https://vivarium-collective.github.io/viva-docs/">Read the docs</a>
     </div>
   </header>
 
   <section id="workspaces">
-    <h2>Published workspaces</h2>
-    <div class="cards" id="ws-cards">
-      <p id="ws-empty" style="color:var(--muted);margin:0">Loading…</p>
+    <div class="ws-head">
+      <h2>Published workspaces</h2>
+      <span class="ws-count" id="ws-count"></span>
     </div>
+    <input class="ws-search" id="ws-search" type="search" autocomplete="off" spellcheck="false"
+           placeholder="Search workspaces…" aria-label="Search workspaces" disabled>
+    <div class="ws-tags" id="ws-tags" role="group" aria-label="Filter by topic"></div>
+    <div class="ws-list" id="ws-list" hidden></div>
+    <p class="ws-empty" id="ws-empty">Loading…</p>
   </section>
 
   <section>
     <h2>What it is</h2>
-    <p class="lead">Vivarium models are built from small, self-contained <b>Processes</b> &mdash; each describing one
-      mechanism (metabolism, gene expression, physics, transport) &mdash; wired together into <b>Composites</b> that
-      share state through a typed bigraph. The Workbench is a web UI over a <b>workspace</b>: a directory of
-      composites, studies, investigations, and data that it reads and writes, committing every action to git for a
-      full audit trail. Built on <code>process-bigraph</code> and <code>bigraph-schema</code>.</p>
-  </section>
-
-  <section>
-    <h2>Two ways to use it</h2>
-    <div class="cards">
-      <a class="card" href="https://github.com/vivarium-collective/vivarium-workbench#readme">
-        <h3>Run it locally &rarr;</h3>
-        <p>Install the workbench and point it at any workspace to build, run, and explore simulations interactively on your own machine.</p>
-      </a>
-      <a class="card" href="#workspaces">
-        <h3>Browse published work &rarr;</h3>
-        <p>Open any published workspace in the hosted workbench &mdash; its composites, studies, investigations, and reports, read-only, no install. More arriving as they come online.</p>
-      </a>
-    </div>
-  </section>
-
-  <section>
-    <h2>From a published site to your machine</h2>
-    <ul class="steps">
-      <li><b>View</b> a workspace's read-only site &mdash; every composite, study, and report, no install.</li>
-      <li><b>Sync it local</b> &mdash; <code>vwb sync &lt;site&gt;/manifest.json</code> clones the exact pinned commit and environment.</li>
-      <li><b>Run &amp; coordinate</b> &mdash; work in the full interactive workbench, then collaborate through GitHub pull requests.</li>
-    </ul>
+    <p class="about">Vivarium models wire small, self-contained <b>Processes</b> &mdash; metabolism, gene
+      expression, physics, transport &mdash; into <b>Composites</b> that share state through a typed bigraph.
+      The Workbench is a web UI over a workspace of composites, studies, and data, committing every action to
+      git. Built on <code>process-bigraph</code> and <code>bigraph-schema</code>.</p>
   </section>
 
   <footer>
-    A <a href="https://github.com/vivarium-collective">Vivarium Collective</a> project.
-    &middot; <a href="https://github.com/vivarium-collective/vivarium-workbench">vivarium-workbench</a>
-    &middot; <a href="https://github.com/vivarium-collective/process-bigraph">process-bigraph</a>
+    A <a href="https://github.com/vivarium-collective">Vivarium Collective</a> project
+    <span class="dot">&middot;</span><a href="https://github.com/vivarium-collective/vivarium-workbench">vivarium-workbench</a>
+    <span class="dot">&middot;</span><a href="https://github.com/vivarium-collective/process-bigraph">process-bigraph</a>
   </footer>
 </div>
 <script>
-/* Render the published-workspaces directory from workspaces.json. Each card opens
-   the workspace in the single hosted frontend: a `data` URL → /app/?data=<url>
-   (any CORS-enabled read-only bundle, no subdomain needed), else the slug →
-   /app/?ws=<slug> (its <slug>.vivaworkbench.org subdomain). Adding a public
-   workspace = one entry in workspaces.json; no change to this page. */
+/* Render the published-workspaces directory from workspaces.json as a compact,
+   searchable list (scales to many workspaces). Each row opens the workspace in the
+   single hosted frontend: a `data` URL → /app/?data=<url> (any CORS-enabled
+   read-only bundle, no subdomain needed), else the slug → /app/?ws=<slug> (its
+   <slug>.vivaworkbench.org subdomain). Adding a workspace = one entry in
+   workspaces.json; no change to this page. */
 (function () {
-  var box = document.getElementById("ws-cards");
-  var empty = document.getElementById("ws-empty");
+  var listEl = document.getElementById("ws-list");
+  var emptyEl = document.getElementById("ws-empty");
+  var countEl = document.getElementById("ws-count");
+  var searchEl = document.getElementById("ws-search");
+  var tagsEl = document.getElementById("ws-tags");
+  var all = [], active = {};          // active: selected tag set
+  var detailCache = {};               // slug → fetched preview (so re-expand is instant)
+
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+  function trim(u){ return String(u||"").replace(/\/+$/, ""); }
+  function hrefOf(w){
+    return w.data ? "/app/?data=" + encodeURIComponent(trim(w.data))
+                  : "/app/?ws=" + encodeURIComponent(String(w.slug || ""));
+  }
+  function baseOf(w){ return trim(w.data) || (w.subdomain ? "https://" + trim(w.subdomain) : ""); }
+
+  // ── Filter: search text AND (no tags selected OR shares ≥1 selected tag) ────
+  function anyActive(){ for (var k in active) if (active[k]) return true; return false; }
+  function matches(w, q){
+    if (!w.slug) return false;
+    if (q && ((w.name||"")+" "+(w.slug||"")+" "+(w.description||"")+" "+((w.tags||[]).join(" ")))
+             .toLowerCase().indexOf(q) < 0) return false;
+    if (anyActive()){
+      var tags = w.tags || [], hit = false;
+      for (var i=0;i<tags.length;i++) if (active[tags[i]]) { hit = true; break; }
+      if (!hit) return false;
+    }
+    return true;
+  }
+
+  function buildChips(){
+    var counts = {};
+    all.forEach(function(w){ (w.tags||[]).forEach(function(t){ counts[t]=(counts[t]||0)+1; }); });
+    var tags = Object.keys(counts).sort(function(a,b){ return counts[b]-counts[a] || a.localeCompare(b); });
+    tagsEl.innerHTML = tags.map(function(t){
+      return '<button class="chip" type="button" data-tag="'+esc(t)+'" aria-pressed="false">'
+           + esc(t) + '<span class="chip-n">'+counts[t]+'</span></button>';
+    }).join("");
+    tagsEl.querySelectorAll(".chip").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var t = btn.getAttribute("data-tag");
+        active[t] = !active[t];
+        btn.setAttribute("aria-pressed", active[t] ? "true" : "false");
+        paint();
+      });
+    });
+  }
+
+  // ── Lazy per-workspace preview: real counts from the published bundle ───────
+  function renderDetail(detailEl, w, data){
+    var invs = (data && data.workspace && data.workspace.investigations) || [];
+    var comps = (data && data.composites != null) ? data.composites : null;
+    var imports = (data && data.workspace && data.workspace.imports) || {};
+    var pkgs = Object.keys(imports);
+    var fullDesc = (data && data.workspace && data.workspace.description) || w.description || "";
+
+    var stats = [];
+    if (invs.length) stats.push('<span class="stat"><b>'+invs.length+'</b> <span>investigation'+(invs.length===1?'':'s')+'</span></span>');
+    if (comps != null) stats.push('<span class="stat"><b>'+comps+'</b> <span>composite'+(comps===1?'':'s')+'</span></span>');
+    if (pkgs.length) stats.push('<span class="stat"><b>'+pkgs.length+'</b> <span>module'+(pkgs.length===1?'':'s')+'</span></span>');
+
+    var invList = invs.slice(0,5).map(function(iv){
+      var st = String(iv.status||"").toLowerCase();
+      return '<li><span class="inv-status'+(st==="active"?" active":"")+'">'+esc(iv.status||"—")+'</span>'
+           + '<span class="inv-title">'+esc(iv.title||iv.name||"")+'</span></li>';
+    }).join("");
+    var invMore = invs.length>5 ? '<li style="color:var(--muted);font-size:.82rem">+ '+(invs.length-5)+' more</li>' : "";
+
+    var pkgHtml = pkgs.length
+      ? '<p class="pkgs">Built on '+pkgs.slice(0,10).map(function(p){return '<code>'+esc(p)+'</code>';}).join("")
+        + (pkgs.length>10?(" +"+(pkgs.length-10)+" more"):"")+'</p>' : "";
+
+    detailEl.innerHTML =
+      (fullDesc ? '<p class="ws-detail-desc">'+esc(fullDesc)+'</p>' : '')
+      + (stats.length ? '<div class="ws-stats">'+stats.join("")+'</div>' : '')
+      + (invList ? '<ul class="ws-invs">'+invList+invMore+'</ul>' : '')
+      + pkgHtml
+      + '<a class="ws-open" href="'+hrefOf(w)+'">Open workspace &rarr;</a>';
+  }
+
+  function loadDetail(detailEl, w){
+    if (detailCache[w.slug]){ renderDetail(detailEl, w, detailCache[w.slug]); return; }
+    detailEl.innerHTML = '<p class="ws-loading">Loading preview…</p>';
+    var base = baseOf(w);
+    var getJSON = function(u){ return fetch(u, {headers:{Accept:"application/json"}}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}); };
+    Promise.all([
+      base ? getJSON(base + "/api/workspace.json") : Promise.resolve(null),
+      base ? getJSON(base + "/api/composites.json") : Promise.resolve(null),
+    ]).then(function(res){
+      var data = {
+        workspace: res[0],
+        composites: (res[1] && Array.isArray(res[1].composites)) ? res[1].composites.length : null,
+      };
+      // Only cache a genuine result; a total failure stays retryable.
+      if (res[0] || data.composites != null) detailCache[w.slug] = data;
+      renderDetail(detailEl, w, data);
+    });
+  }
+
+  function itemHtml(w, i){
+    var name = w.name || w.slug || "", desc = w.description || "";
+    var did = "ws-d-" + i;
+    return '<div class="ws-item">'
+      + '<button class="ws-row" type="button" aria-expanded="false" aria-controls="'+did+'">'
+      +   '<span class="ws-name">'+esc(name)+'</span>'
+      +   '<span class="ws-desc">'+esc(desc)+'</span>'
+      +   '<span class="ws-arrow" aria-hidden="true">&#9662;</span>'
+      + '</button>'
+      + '<div class="ws-detail" id="'+did+'" hidden></div>'
+      + '</div>';
+  }
+
+  function paint(){
+    var q = (searchEl.value || "").trim().toLowerCase();
+    var shown = all.filter(function (w) { return matches(w, q); });
+    listEl.innerHTML = shown.map(itemHtml).join("");
+    listEl.hidden = shown.length === 0;
+    emptyEl.hidden = shown.length !== 0;
+    if (!shown.length) emptyEl.textContent = (q || anyActive()) ? "No workspaces match those filters." : "No public workspaces yet.";
+    countEl.textContent = (q || anyActive())
+      ? (shown.length + " of " + all.length)
+      : (all.length + (all.length === 1 ? " workspace" : " workspaces"));
+
+    // Wire expand/collapse — the detail loads its real preview on first open.
+    var items = listEl.querySelectorAll(".ws-item");
+    items.forEach(function(item, idx){
+      var w = shown[idx];
+      var btn = item.querySelector(".ws-row");
+      var detail = item.querySelector(".ws-detail");
+      btn.addEventListener("click", function(){
+        var open = btn.getAttribute("aria-expanded") === "true";
+        btn.setAttribute("aria-expanded", open ? "false" : "true");
+        detail.hidden = open;
+        if (!open && !detail.getAttribute("data-loaded")){
+          detail.setAttribute("data-loaded","1");
+          loadDetail(detail, w);
+        }
+      });
+    });
+  }
+
   fetch("workspaces.json", { headers: { Accept: "application/json" } })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (d) {
-      var list = (d && d.workspaces) || [];
-      if (!list.length) { if (empty) empty.textContent = "No public workspaces yet."; return; }
-      box.innerHTML = list.map(function (w) {
-        var slug = String(w.slug || "");
-        if (!slug) return "";
-        var name = w.name || slug, desc = w.description || "";
-        // A `data` URL (any CORS-enabled RO bundle) opens via ?data=; otherwise the
-        // slug opens its <slug>.vivaworkbench.org subdomain via ?ws=. `data` lets a
-        // workspace appear in the directory with no subdomain binding.
-        var href = w.data
-          ? "/app/?data=" + encodeURIComponent(String(w.data).replace(/\/+$/, ""))
-          : "/app/?ws=" + encodeURIComponent(slug);
-        return '<a class="card" href="' + href + '">'
-          + "<h3>" + esc(name) + " &rarr;</h3>"
-          + (desc ? "<p>" + esc(desc) + "</p>" : "") + "</a>";
-      }).join("");
+      all = (d && d.workspaces) || [];
+      if (!all.length) { emptyEl.textContent = "No public workspaces yet."; return; }
+      searchEl.disabled = false;
+      searchEl.addEventListener("input", paint);
+      buildChips();
+      paint();
     })
-    .catch(function () { if (empty) empty.textContent = "Could not load the workspace list."; });
+    .catch(function () { emptyEl.textContent = "Could not load the workspace list."; });
 })();
 </script>
 </body>
