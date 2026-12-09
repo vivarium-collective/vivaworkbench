@@ -38,19 +38,25 @@ jobs:
       - name: Set up Python
         run: uv python install 3.12.9
 
-      - name: Install vivarium-workbench @ main
-        # Isolated venv; pulls the console script vivarium-workbench-publish and
-        # all runtime deps (incl. the git deps declared in its pyproject).
-        run: |
-          uv venv
-          uv pip install "vivarium-workbench @ git+https://github.com/vivarium-collective/vivarium-workbench.git@main"
+      - name: Check out vivarium-workbench @ main (for its uv.lock)
+        uses: actions/checkout@v4
+        with:
+          repository: vivarium-collective/vivarium-workbench
+          ref: main
+          path: _wb
 
-      - name: Build the hub shell → ./app
+      - name: Build the hub shell → ./app (locked deps — matches CI)
+        # Build from vivarium-workbench's OWN uv.lock, not a loose
+        # `uv pip install <pkg> @ main`. The loose install re-resolves the
+        # dependency graph and can pick an incompatible viva-superpowers /
+        # viva-discovery-engine pair when a new superpowers is published (the
+        # resolution failure that broke this workflow). uv sync reproduces the
+        # exact, CI-tested environment.
         run: |
           set -euo pipefail
-          source .venv/bin/activate
+          ( cd _wb && uv sync )
           rm -rf app_build
-          vivarium-workbench-publish --shell --out app_build
+          ( cd _wb && uv run vivarium-workbench-publish --shell --out "$GITHUB_WORKSPACE/app_build" )
           test -f app_build/index.html
           rm -rf app
           mv app_build app
