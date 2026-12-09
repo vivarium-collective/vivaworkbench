@@ -55,7 +55,8 @@
       "slug": "mosaic-compose",
       "name": "Mosaic Compose",
       "description": "Multiscale compositional models stitched across spatial and temporal scales.",
-      "data": "https://vivarium-collective.github.io/mosaic-compose/workbench",
+      "subdomain": "mosaic-compose.vivaworkbench.org",
+      "data": "https://mosaic-compose.vivaworkbench.org",
       "avatar": "https://raw.githubusercontent.com/vivarium-collective/mosaic-compose/main/mosaic-icon.png",
       "tags": [
         "methods"
