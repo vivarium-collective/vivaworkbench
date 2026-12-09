@@ -5,7 +5,7 @@
       "name": "Viva Genesis",
       "description": "From chemistry to cells — the origin and early evolution of cellular life.",
       "subdomain": "viva-genesis.vivaworkbench.org",
-      "data": "https://vivarium-collective.github.io/viva-genesis/workbench",
+      "data": "https://viva-genesis.vivaworkbench.org",
       "avatar": "https://raw.githubusercontent.com/vivarium-collective/viva-genesis/main/assets/avatar.png",
       "tags": [
         "origins",
