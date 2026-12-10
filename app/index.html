@@ -257,6 +257,17 @@ html:not([data-ws-boot]) #viv-boot-overlay { display: none; }
    centrally between the brand and the WORKSPACE section label. */
 .viv-workspace-switcher { position: relative; padding: 0; margin: 10px 12px 2px 9px; }
 
+/* ── Vivarium hub-home mark (published/hub bundle only; revealed by hub-url.js) ── */
+.viv-hub-home {
+  display: block; width: 100%; box-sizing: border-box;
+  padding: 12px 10px 2px; text-align: center; line-height: 0;
+  opacity: .85; transition: opacity .12s ease;
+}
+.viv-hub-home:hover { opacity: 1; }
+.viv-hub-home:focus-visible { outline: 2px solid var(--accent, #5eb0ff); outline-offset: 2px; border-radius: 8px; }
+.viv-hub-home-mark { width: 28px; height: 28px; object-fit: contain; vertical-align: middle; }
+.viv-rail.viv-rail-collapsed .viv-hub-home { padding: 10px 0 2px; }
+
 /* ── Workspace picker: a self-describing header dropdown ──────────────────── */
 .viv-wsp-trigger {
   display: flex; align-items: center; gap: 8px; width: 100%; box-sizing: border-box;
@@ -874,6 +885,18 @@ a.viv-bs-commit:hover { text-decoration: underline; }
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="viv-gh-mark" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol></svg>
     
 
+    <!-- Vivarium hub home. In a published/hub bundle this is the rail's top element: a
+         logo button back to the vivaworkbench.org directory of all workspaces. Hidden by
+         default; hub-url.js reveals it only in snapshot/hub mode (pointing a local
+         workbench at the public hub would be wrong). target=_top so it escapes any
+         embedding iframe. -->
+    <a id="viv-hub-home" class="viv-hub-home" href="https://vivaworkbench.org" target="_top"
+       rel="noopener" title="Vivarium Workbench — all workspaces" hidden>
+      <img class="viv-hub-home-mark"
+           src="assets/vivarium-favicon.png"
+           alt="Vivarium Workbench home" />
+    </a>
+
     <div class="viv-workspace-switcher" id="viv-workspace-switcher">
       <!-- The workspace-name chip opens the Branch page (#github): source,
            repo/branch/commit, push & build actions. Replaces the old rail
@@ -1113,11 +1136,8 @@ a.viv-bs-commit:hover { text-decoration: underline; }
       <!-- Zero-state: shown only while the group is data-empty (no enabled plugins). -->
       <div class="viv-plugin-empty-hint">No plugins yet.</div>
       <!-- plugin rows (one per plugin) are injected here by plugin-loader.js -->
-      <!-- Overflow disclosure: rail-customize.js moves rows past the 6th under this
-           "⋯ More (n)" toggle so a plugin-heavy rail stays compact. Hidden until needed. -->
-      <button type="button" id="viv-rail-ext-more" class="viv-rail-ext-more" hidden>
-        <span class="viv-rail-ext-more-label">⋯ More</span>
-      </button>
+      <!-- (Overflow is handled rail-wide by rail-overflow.js's "⋯ More" box, below the
+           scroll region — no longer a per-EXTENSIONS disclosure.) -->
     </div>
 
     <!-- Studies of the active investigation, dependency-ordered. Last in the scroll
@@ -1197,9 +1217,14 @@ a.viv-bs-commit:hover { text-decoration: underline; }
                     title="Reset all docked panels to their default layout"
                     onclick="_vivResetPanels && _vivResetPanels()">Reset layout</button>
           </div>
-          <!-- Sidebar-customize popover: checkboxes to show/hide each STUDY TOOLS /
-               EXTENSIONS entry (WORKSPACE pages are not listed — they can't be hidden),
-               plus a reset DISTINCT from the dock panels' "Reset layout" above. -->
+          <div class="viv-settings-row">
+            <span class="viv-settings-row-label">Tabs</span>
+            <button id="viv-rail-placement-trigger" class="viv-settings-sidebar-btn" type="button"
+                    title="Choose how each tab opens — a main page, a dockable panel, or a window (per workspace)">Placement…</button>
+          </div>
+          <!-- Sidebar-customize popover: checkboxes to show/hide EVERY rail entry
+               (WORKSPACE pages included now), plus a reset DISTINCT from the dock
+               panels' "Reset layout" above. -->
           <div id="viv-rail-customize-pop" class="viv-rail-customize-pop" role="dialog" aria-label="Customize sidebar" hidden>
             <div class="viv-settings-pop-title">Customize sidebar</div>
             <div class="viv-rail-customize-list"></div>
@@ -1207,6 +1232,13 @@ a.viv-bs-commit:hover { text-decoration: underline; }
               <button id="viv-rail-customize-reset" class="viv-settings-sidebar-btn" type="button"
                       title="Restore all sidebar items for this workspace">Reset sidebar</button>
             </div>
+          </div>
+          <!-- Tab-placement popover: a Page / Panel / Window control per tab. Built by
+               rail-placement-ui.js; changing a tab's mode persists per-workspace and
+               reloads to realize the new placement. -->
+          <div id="viv-rail-placement-pop" class="viv-rail-customize-pop viv-rail-placement-pop" role="dialog" aria-label="Tab placement" hidden>
+            <div class="viv-settings-pop-title">Tab placement</div>
+            <div id="viv-rail-placement-list" class="viv-rail-placement-list"></div>
           </div>
         </div>
       </div><!-- /.viv-rail-settings-wrap -->
@@ -3055,6 +3087,15 @@ Nothing on <code id="pr-base-display-2">main</code> changes until someone presse
 <!-- Rail customize: per-workspace show/hide/reorder of rail entries + EXTENSIONS
      overflow. Loads AFTER plugin-loader.js so plugin rows exist when overflow is computed. -->
 <script src="/app/assets/rail-customize.js" onerror="/* rail customize unavailable */"></script>
+<!-- Configurable rail: tab registry → responsive overflow, per-tab placement, and its
+     Settings UI. viv-surface places each tab (registered by the panel modules, which
+     load before it); rail-tabs is the registry, rail-placement the per-tab store. -->
+<script src="/app/assets/viv-surface.js" onerror="/* viv surface unavailable */"></script>
+<script src="/app/assets/rail-tabs.js" onerror="/* rail tabs unavailable */"></script>
+<script src="/app/assets/rail-surface-bootstrap.js" onerror="/* rail surface bootstrap unavailable */"></script>
+<script src="/app/assets/rail-overflow.js" onerror="/* rail overflow unavailable */"></script>
+<script src="/app/assets/rail-placement.js" onerror="/* rail placement unavailable */"></script>
+<script src="/app/assets/rail-placement-ui.js" onerror="/* rail placement UI unavailable */"></script>
 <!-- Inline expert-feedback for the SPA investigation view: the shared engine
      (static/study-feedback.js) decorates the investigation brief's tab panels
      (Overview/Verdict/Background/Narrative/Decisions…) with a hover-corner 💬.
