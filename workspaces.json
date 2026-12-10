@@ -25,7 +25,7 @@
       "slug": "viva-cpm-studies",
       "name": "Cellular Potts Studies",
       "description": "Morphogenesis and collective cell movement with the Cellular Potts Model, including the Dictyostelium life cycle.",
-      "data": "https://vivarium-collective.github.io/viva-cpm-studies/workbench",
+      "data": "https://viva-cpm-studies.vivaworkbench.org",
       "tags": [
         "multicellular",
         "spatial"
