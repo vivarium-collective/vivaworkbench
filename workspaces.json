@@ -86,7 +86,7 @@
       "slug": "viva-lumenoid",
       "name": "Lumenoid",
       "description": "Organoid morphogenesis — basement-membrane deposition and lumen formation.",
-      "data": "https://vivarium-collective.github.io/viva-lumenoid/workbench",
+      "data": "https://viva-lumenoid.vivaworkbench.org",
       "tags": [
         "multicellular"
       ]
