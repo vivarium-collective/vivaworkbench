@@ -16,7 +16,7 @@
       "slug": "viva-human-atlas",
       "name": "Viva Human Atlas",
       "description": "Computational models mapped to the Human Reference Atlas — organ coverage, connectivity, and FTU-scale studies.",
-      "data": "https://vivarium-collective.github.io/viva-human-atlas/workbench",
+      "data": "https://viva-human-atlas.vivaworkbench.org",
       "tags": [
         "multicellular"
       ]
@@ -113,7 +113,7 @@
       "slug": "viva-tumor-tcell",
       "name": "Tumor–T-cell",
       "description": "Tumor and T-cell interaction dynamics in an immune microenvironment.",
-      "data": "https://vivarium-collective.github.io/viva-tumor-tcell/workbench",
+      "data": "https://viva-tumor-tcell.vivaworkbench.org",
       "tags": [
         "immune"
       ]
