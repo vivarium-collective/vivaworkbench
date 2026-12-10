@@ -101,15 +101,6 @@
       ]
     },
     {
-      "slug": "viva-iirabm",
-      "name": "Innate Immune ABM",
-      "description": "Agent-based innate-immune response to infection — reproducing Cockrell & An sepsis dynamics.",
-      "data": "https://viva-iirabm.vivaworkbench.org",
-      "tags": [
-        "immune"
-      ]
-    },
-    {
       "slug": "viva-tumor-tcell",
       "name": "Tumor–T-cell",
       "description": "Tumor and T-cell interaction dynamics in an immune microenvironment.",
@@ -119,21 +110,15 @@
       ]
     },
     {
-      "slug": "viva-bioreactordesign",
-      "name": "Bioreactor Design",
-      "description": "Process-scale simulation of bioreactor design and operation.",
-      "data": "https://vivarium-collective.github.io/viva-bioreactordesign/workbench",
+      "slug": "viva-multicell-blueprint",
+      "name": "Multicell Blueprint",
+      "description": "Backend-neutral blueprints for cell and tissue models, composed across simulation paradigms.",
+      "subdomain": "viva-multicell-blueprint.vivaworkbench.org",
+      "data": "https://vivarium-collective.github.io/viva-multicell-blueprint/workbench",
+      "avatar": "https://raw.githubusercontent.com/vivarium-collective/viva-multicell-blueprint/main/assets/avatar.png",
       "tags": [
-        "bioprocess"
-      ]
-    },
-    {
-      "slug": "viva-grammar",
-      "name": "Model Grammar",
-      "description": "A visual grammar for composing process-bigraph models.",
-      "data": "https://vivarium-collective.github.io/viva-grammar/dashboard",
-      "tags": [
-        "methods"
+        "multicellularity",
+        "tissue"
       ]
     }
   ]
