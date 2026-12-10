@@ -45,7 +45,7 @@
       "slug": "viva-biomodels",
       "name": "BioModels Corpus",
       "description": "A curated corpus of published systems-biology models, wrapped as composites and explorable side by side.",
-      "data": "https://vivarium-collective.github.io/viva-biomodels/workbench",
+      "data": "https://viva-biomodels.vivaworkbench.org",
       "tags": [
         "methods",
         "metabolism"
