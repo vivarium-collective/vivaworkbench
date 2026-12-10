@@ -14,7 +14,7 @@
     },
     {
       "slug": "viva-human-atlas",
-      "name": "Viva Human Atlas",
+      "name": "HRA Computational Model Atlas",
       "description": "Computational models mapped to the Human Reference Atlas — organ coverage, connectivity, and FTU-scale studies.",
       "data": "https://viva-human-atlas.vivaworkbench.org",
       "tags": [
@@ -53,7 +53,7 @@
     },
     {
       "slug": "mosaic-compose",
-      "name": "Mosaic Compose",
+      "name": "MOSAIC",
       "description": "Multiscale compositional models stitched across spatial and temporal scales.",
       "subdomain": "mosaic-compose.vivaworkbench.org",
       "data": "https://mosaic-compose.vivaworkbench.org",
@@ -64,7 +64,7 @@
     },
     {
       "slug": "viva-mgen",
-      "name": "M. genitalium Whole-Cell",
+      "name": "Mycoplasma genitalium WCM",
       "description": "Reproducing the Karr 2012 whole-cell model of Mycoplasma genitalium.",
       "subdomain": "viva-mgen.vivaworkbench.org",
       "data": "https://viva-mgen.vivaworkbench.org",
