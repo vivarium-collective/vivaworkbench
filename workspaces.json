@@ -93,7 +93,7 @@
     },
     {
       "slug": "viva-smoldyn",
-      "name": "Smoldyn Reaction–Diffusion",
+      "name": "Smoldyn",
       "description": "Particle-based reaction–diffusion simulated with Smoldyn and visualized in Simularium.",
       "data": "https://vivarium-collective.github.io/viva-smoldyn",
       "tags": [
