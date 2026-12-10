@@ -104,7 +104,7 @@
       "slug": "viva-iirabm",
       "name": "Innate Immune ABM",
       "description": "Agent-based innate-immune response to infection — reproducing Cockrell & An sepsis dynamics.",
-      "data": "https://vivarium-collective.github.io/viva-iirabm/workbench",
+      "data": "https://viva-iirabm.vivaworkbench.org",
       "tags": [
         "immune"
       ]
