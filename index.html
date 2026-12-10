@@ -217,9 +217,10 @@
 <script>
 /* Render the published-workspaces directory from workspaces.json as a compact,
    searchable list (scales to many workspaces). Each row opens the workspace in the
-   single hosted frontend: a `data` URL → /app/?data=<url> (any CORS-enabled
-   read-only bundle, no subdomain needed), else the slug → /app/?ws=<slug> (its
-   <slug>.vivaworkbench.org subdomain). Adding a workspace = one entry in
+   single hosted frontend. A row links to the clean, shareable pretty path
+   /<slug> (resolved by 404.html → /app/?ws=<slug>, then tidied by hub-url.js) so
+   what you copy from the address bar is postable; a slug-less external CORS
+   bundle falls back to /app/?data=<url>. Adding a workspace = one entry in
    workspaces.json; no change to this page. */
 (function () {
   var listEl = document.getElementById("ws-list");
@@ -234,8 +235,9 @@
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
   function trim(u){ return String(u||"").replace(/\/+$/, ""); }
   function hrefOf(w){
-    return w.data ? "/app/?data=" + encodeURIComponent(trim(w.data))
-                  : "/app/?ws=" + encodeURIComponent(String(w.slug || ""));
+    var slug = String(w.slug || "");
+    if (slug) return "/" + encodeURIComponent(slug);      // pretty path (canonical, shareable)
+    return w.data ? "/app/?data=" + encodeURIComponent(trim(w.data)) : "/";
   }
   function baseOf(w){ return trim(w.data) || (w.subdomain ? "https://" + trim(w.subdomain) : ""); }
 
