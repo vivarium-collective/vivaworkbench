@@ -16,7 +16,7 @@
       "slug": "viva-human-atlas",
       "name": "Viva Human Atlas",
       "description": "Computational models mapped to the Human Reference Atlas — organ coverage, connectivity, and FTU-scale studies.",
-      "data": "https://vivarium-collective.github.io/viva-human-atlas/workbench",
+      "data": "https://viva-human-atlas.vivaworkbench.org",
       "tags": [
         "multicellular"
       ]
