@@ -113,7 +113,7 @@
       "slug": "viva-tumor-tcell",
       "name": "Tumor–T-cell",
       "description": "Tumor and T-cell interaction dynamics in an immune microenvironment.",
-      "data": "https://vivarium-collective.github.io/viva-tumor-tcell/workbench",
+      "data": "https://viva-tumor-tcell.vivaworkbench.org",
       "tags": [
         "immune"
       ]
