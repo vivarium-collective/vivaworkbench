@@ -114,7 +114,7 @@
       "name": "Multicell Blueprint",
       "description": "Backend-neutral blueprints for cell and tissue models, composed across simulation paradigms.",
       "subdomain": "viva-multicell-blueprint.vivaworkbench.org",
-      "data": "https://vivarium-collective.github.io/viva-multicell-blueprint/workbench",
+      "data": "https://viva-multicell-blueprint.vivaworkbench.org",
       "avatar": "https://raw.githubusercontent.com/vivarium-collective/viva-multicell-blueprint/main/assets/avatar.png",
       "tags": [
         "multicellularity",
