@@ -15,16 +15,15 @@
  *     /<ws>
  *     /<ws>/<section>
  *     /<ws>/investigations/<slug>
+ *     /<ws>/studies/<slug>
  *
  * onto the hosted app's EXISTING deep-links at /app/ (the single always-latest
  * frontend) and redirect. Sections are the app's own hash routes; an
- * investigation slug opens in-place via the app's ?investigation= boot handler.
- * Anything we can't parse falls back to the directory at /.
+ * investigation or study slug opens in-place via the app's ?investigation= /
+ * ?study= boot handlers. Anything we can't parse falls back to the directory at /.
  *
  * This is a thin alias layer: it adds pretty entry URLs without a per-workspace
- * shell and without changing the SPA. Study-detail deep-links are intentionally
- * not mapped yet (they currently need a per-study shell); /<ws>/studies lands on
- * the studies list.
+ * shell. /<ws>/studies (no slug) still lands on the studies list.
  */
 (function () {
   try {
@@ -69,6 +68,12 @@
     // /<ws>/investigations/<slug>  -> open that investigation in place
     if (section === "investigations" && parts[2]) {
       window.location.replace(base + "&investigation=" + encodeURIComponent(parts[2]));
+      return;
+    }
+
+    // /<ws>/studies/<slug>  -> open that study in place (?study= boot handler)
+    if (section === "studies" && parts[2]) {
+      window.location.replace(base + "&study=" + encodeURIComponent(parts[2]));
       return;
     }
 
