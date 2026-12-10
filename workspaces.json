@@ -14,7 +14,7 @@
     },
     {
       "slug": "viva-human-atlas",
-      "name": "Viva Human Atlas",
+      "name": "HRA Computational Model Atlas",
       "description": "Computational models mapped to the Human Reference Atlas — organ coverage, connectivity, and FTU-scale studies.",
       "data": "https://viva-human-atlas.vivaworkbench.org",
       "tags": [
@@ -53,7 +53,7 @@
     },
     {
       "slug": "mosaic-compose",
-      "name": "Mosaic Compose",
+      "name": "MOSAIC",
       "description": "Multiscale compositional models stitched across spatial and temporal scales.",
       "subdomain": "mosaic-compose.vivaworkbench.org",
       "data": "https://mosaic-compose.vivaworkbench.org",
@@ -64,7 +64,7 @@
     },
     {
       "slug": "viva-mgen",
-      "name": "M. genitalium Whole-Cell",
+      "name": "Mycoplasma genitalium WCM",
       "description": "Reproducing the Karr 2012 whole-cell model of Mycoplasma genitalium.",
       "subdomain": "viva-mgen.vivaworkbench.org",
       "data": "https://viva-mgen.vivaworkbench.org",
@@ -93,20 +93,11 @@
     },
     {
       "slug": "viva-smoldyn",
-      "name": "Smoldyn Reaction–Diffusion",
+      "name": "Smoldyn",
       "description": "Particle-based reaction–diffusion simulated with Smoldyn and visualized in Simularium.",
       "data": "https://vivarium-collective.github.io/viva-smoldyn",
       "tags": [
         "spatial"
-      ]
-    },
-    {
-      "slug": "viva-iirabm",
-      "name": "Innate Immune ABM",
-      "description": "Agent-based innate-immune response to infection — reproducing Cockrell & An sepsis dynamics.",
-      "data": "https://viva-iirabm.vivaworkbench.org",
-      "tags": [
-        "immune"
       ]
     },
     {
@@ -119,21 +110,15 @@
       ]
     },
     {
-      "slug": "viva-bioreactordesign",
-      "name": "Bioreactor Design",
-      "description": "Process-scale simulation of bioreactor design and operation.",
-      "data": "https://vivarium-collective.github.io/viva-bioreactordesign/workbench",
+      "slug": "viva-multicell-blueprint",
+      "name": "Multicell Blueprint",
+      "description": "Backend-neutral blueprints for cell and tissue models, composed across simulation paradigms.",
+      "subdomain": "viva-multicell-blueprint.vivaworkbench.org",
+      "data": "https://vivarium-collective.github.io/viva-multicell-blueprint/workbench",
+      "avatar": "https://raw.githubusercontent.com/vivarium-collective/viva-multicell-blueprint/main/assets/avatar.png",
       "tags": [
-        "bioprocess"
-      ]
-    },
-    {
-      "slug": "viva-grammar",
-      "name": "Model Grammar",
-      "description": "A visual grammar for composing process-bigraph models.",
-      "data": "https://vivarium-collective.github.io/viva-grammar/dashboard",
-      "tags": [
-        "methods"
+        "multicellularity",
+        "tissue"
       ]
     }
   ]
