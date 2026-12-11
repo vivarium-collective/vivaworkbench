@@ -277,6 +277,16 @@ def build_ecosystem() -> dict:
             "method_axes": axes, "repos": repos}
 
 
+def read_json_or_empty(path) -> dict:
+    """Parse ``path`` as JSON, or return ``{}`` if it is missing, unreadable, or
+    corrupt. Used for the prior ecosystem.json so a bad file can never wedge the
+    rebuild — the run just treats it as absent and rewrites (self-heals) it."""
+    try:
+        return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    except (ValueError, OSError):
+        return {}
+
+
 def render_ecosystem(eco: dict) -> str:
     return json.dumps(eco, indent=2, ensure_ascii=False) + "\n"
 
@@ -301,7 +311,9 @@ def main() -> int:
         else:
             print("workspaces.json already current.")
         eco = build_ecosystem()
-        old_eco = json.loads(ECO_OUT.read_text(encoding="utf-8")) if ECO_OUT.exists() else {}
+        # A corrupt/partial existing ecosystem.json must not wedge the rebuild:
+        # treat an unreadable file as empty so this run rewrites (self-heals) it.
+        old_eco = read_json_or_empty(ECO_OUT)
         # generated_at alone must not cause a commit every run
         if {k: v for k, v in eco.items() if k != "generated_at"} != \
                 {k: v for k, v in old_eco.items() if k != "generated_at"}:

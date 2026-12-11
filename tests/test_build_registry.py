@@ -62,6 +62,20 @@ def test_build_ecosystem_copies_method_axes():
         br.fetch_json, br.url_ok, br.resolve_dashboard_url = saved
 
 
+def test_read_json_or_empty_tolerates_corrupt():
+    import tempfile, pathlib
+    with tempfile.TemporaryDirectory() as d:
+        dd = pathlib.Path(d)
+        missing = dd / "nope.json"
+        assert br.read_json_or_empty(missing) == {}          # absent -> {}
+        corrupt = dd / "bad.json"
+        corrupt.write_text("{ not: valid json ]]", encoding="utf-8")
+        assert br.read_json_or_empty(corrupt) == {}           # corrupt -> {} (no raise)
+        good = dd / "ok.json"
+        good.write_text('{"repos": [1, 2]}', encoding="utf-8")
+        assert br.read_json_or_empty(good) == {"repos": [1, 2]}  # valid -> parsed
+
+
 if __name__ == "__main__":
     for n, f in list(globals().items()):
         if n.startswith("test_"):
