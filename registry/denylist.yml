@@ -13,4 +13,7 @@ slugs:
   - viva-composite-nfsim-caspule      # one-off composite demo
   - viva-vcell-fvsolver      # a solver wrapper, more engine than workspace
   - viva-biofilm             # Rust individual-based biofilm framework (engine, not a standalone workspace); subdomain never hub-published
+  - viva-chaste-studies      # removed from the public directory per maintainer
+  - viva-iirabm              # removed from the public directory per maintainer
+  - viva-membrane-actin-composite   # one-off composite, removed from the public directory
 repos: []

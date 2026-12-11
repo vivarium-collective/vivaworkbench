@@ -235,9 +235,19 @@
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
   function trim(u){ return String(u||"").replace(/\/+$/, ""); }
   function hrefOf(w){
-    var slug = String(w.slug || "");
-    if (slug) return "/" + encodeURIComponent(slug);      // pretty path (canonical, shareable)
-    return w.data ? "/app/?data=" + encodeURIComponent(trim(w.data)) : "/";
+    // The pretty path /<slug> resolves to /app/?ws=<slug>, which makes the app build
+    // basePath = https://<slug>.vivaworkbench.org. That's only correct for a HUB-LIVE
+    // workspace — one actually published at its subdomain (build_registry.py sets its
+    // `data` to that subdomain). A workspace whose `data` is a github.io subpath bundle
+    // has NO live subdomain, so the pretty path would dead-end ("Load failed"); link it
+    // straight to its working `data` origin via ?data= instead. A working link beats a
+    // shareable-but-broken one.
+    var slug = String(w.slug || ""), data = trim(w.data || "");
+    if (slug && data.indexOf("//" + slug + ".vivaworkbench.org") >= 0)
+      return "/" + encodeURIComponent(slug);              // hub-live → clean, shareable pretty path
+    if (data) return "/app/?data=" + encodeURIComponent(data);  // subpath/external → working origin
+    if (slug) return "/" + encodeURIComponent(slug);
+    return "/";
   }
   function baseOf(w){ return trim(w.data) || (w.subdomain ? "https://" + trim(w.subdomain) : ""); }
 
