@@ -193,6 +193,24 @@
   footer a { text-decoration: none; }
   footer a:hover { color: var(--fg); }
   footer .dot { opacity: .5; margin: 0 6px; }
+  /* Explore */
+  .ex-hint { color: var(--muted); font-size: .88rem; margin: 0 0 18px; }
+  .ex-group { margin-bottom: 28px; }
+  .ex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+  .ex-card { border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: 11px 13px; cursor: pointer; transition: opacity .12s ease, border-color .12s ease, box-shadow .12s ease; }
+  .ex-card:hover { border-color: var(--ring); }
+  .ex-card:focus-visible { outline: 2px solid var(--ring); outline-offset: 1px; }
+  .ex-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .ex-name { font-weight: 600; font-size: .95rem; overflow-wrap: anywhere; }
+  .pub-badge { font-size: .7rem; padding: 1px 8px; border-radius: 999px; background: var(--ink); color: var(--on-ink); text-decoration: none; white-space: nowrap; }
+  .ex-desc { margin: 5px 0 0; color: var(--muted); font-size: .82rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .ex-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+  .chip { font-size: .68rem; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); }
+  .ex-card.dim { opacity: .35; }
+  .ex-card.sel { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+  .ex-card.n-reuses { border-color: #2f7dd1; box-shadow: 0 0 0 1px #2f7dd1; }
+  .ex-card.n-usedby { border-color: #d98a1f; box-shadow: 0 0 0 1px #d98a1f; }
+  .ex-card.n-sim { border-color: #2e9d6a; box-shadow: 0 0 0 1px #2e9d6a; }
 </style>
 </head>
 <body>

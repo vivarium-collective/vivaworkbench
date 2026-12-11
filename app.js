@@ -226,7 +226,90 @@ function renderWorkspaces(root, state) {
 function renderComingNext(root, title) {
   root.innerHTML = '<section><h2>' + esc(title) + '</h2><p class="ws-empty">Coming next.</p></section>';
 }
-function renderExplore(root, state) { renderComingNext(root, "Explore"); }
+
+// ── Explore view (ecosystem map) ──────────────────────────────────────────────
+var KINDS = ["simulator", "workspace", "hybrid", "other"];
+var KIND_TITLE = { simulator: "Simulators", workspace: "Workspaces", hybrid: "Hybrids", other: "Other" };
+
+// Group repos by kind, preserving input order. Unknown/missing kinds go to "other".
+export function groupByKind(repos) {
+  var g = { simulator: [], workspace: [], hybrid: [], other: [] };
+  (repos || []).forEach(function (r) {
+    g[KINDS.indexOf(r.kind) >= 0 ? r.kind : "other"].push(r);
+  });
+  return g;
+}
+
+// Edges for one repo: what it reuses, who reuses it, and its simulator refs.
+export function neighborsOf(repos, slug) {
+  var out = { reuses: [], usedBy: [], simRefs: [] };
+  var me = (repos || []).filter(function (r) { return r.slug === slug; })[0];
+  if (!me) return out;
+  out.reuses = (me.reuses || []).slice();
+  out.simRefs = (me.simulator_refs || []).slice();
+  (repos || []).forEach(function (r) {
+    if (r.slug !== slug && (r.reuses || []).indexOf(slug) >= 0) out.usedBy.push(r.slug);
+  });
+  return out;
+}
+
+function methodChips(m) {
+  var chips = [];
+  Object.keys(m || {}).forEach(function (axis) {
+    [].concat(m[axis] || []).forEach(function (v) {
+      chips.push('<span class="chip" title="' + esc(axis) + '">' + esc(v) + '</span>');
+    });
+  });
+  return chips.join("");
+}
+
+function exploreCard(r) {
+  var pub = r.published && r.dashboard_url
+    ? '<a class="pub-badge" href="' + esc(r.dashboard_url) + '" target="_blank" rel="noopener">published &#8599;</a>' : "";
+  var chips = methodChips(r.methods);
+  return '<div class="ex-card" tabindex="0" role="button" aria-pressed="false" data-slug="' + esc(r.slug) + '">'
+    + '<div class="ex-top"><span class="ex-name">' + esc(r.name || r.slug) + '</span>' + pub + '</div>'
+    + (r.description ? '<p class="ex-desc">' + esc(r.description) + '</p>' : '')
+    + (chips ? '<div class="ex-chips">' + chips + '</div>' : '')
+    + '</div>';
+}
+
+function renderExplore(root, state) {
+  root.innerHTML = '<section id="explore"><p class="ws-empty">Loading…</p></section>';
+  var sec = root.querySelector("#explore");
+  state.then(function (d) {
+    if (!root.contains(sec)) return;
+    var repos = d.ecosystem && d.ecosystem.repos;
+    if (!repos || !repos.length) { sec.innerHTML = '<p class="ws-empty">Ecosystem data unavailable.</p>'; return; }
+    var g = groupByKind(repos);
+    sec.innerHTML = '<p class="ex-hint">Select a repo to highlight what it reuses and what reuses it.</p>'
+      + KINDS.filter(function (k) { return g[k].length; }).map(function (k) {
+        return '<div class="ex-group"><div class="ws-head"><h2>' + KIND_TITLE[k] + '</h2><span class="ws-count">' + g[k].length + '</span></div>'
+          + '<div class="ex-grid">' + g[k].map(exploreCard).join("") + '</div></div>';
+      }).join("");
+    var cards = [].slice.call(sec.querySelectorAll(".ex-card"));
+    var selected = null;
+    function select(slug) {
+      selected = selected === slug ? null : slug;
+      var n = selected ? neighborsOf(repos, selected) : null;
+      cards.forEach(function (c) {
+        var s = c.getAttribute("data-slug");
+        c.classList.toggle("sel", s === selected);
+        c.classList.toggle("n-reuses", !!n && n.reuses.indexOf(s) >= 0);
+        c.classList.toggle("n-usedby", !!n && n.usedBy.indexOf(s) >= 0);
+        c.classList.toggle("n-sim", !!n && n.simRefs.indexOf(s) >= 0);
+        c.classList.toggle("dim", !!n && !c.matches(".sel,.n-reuses,.n-usedby,.n-sim"));
+        c.setAttribute("aria-pressed", s === selected ? "true" : "false");
+      });
+    }
+    cards.forEach(function (c) {
+      c.addEventListener("click", function (e) { if (e.target.closest("a")) return; select(c.getAttribute("data-slug")); });
+      c.addEventListener("keydown", function (e) {
+        if ((e.key === "Enter" || e.key === " ") && !e.target.closest("a")) { e.preventDefault(); select(c.getAttribute("data-slug")); }
+      });
+    });
+  });
+}
 function renderMethods(root, state) { renderComingNext(root, "Methods"); }
 function renderBuild(root, state) { renderComingNext(root, "Build"); }
 
