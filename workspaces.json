@@ -198,14 +198,6 @@
       "tags": []
     },
     {
-      "slug": "viva-chaste-studies",
-      "name": "viva-chaste-studies",
-      "description": "Studies and investigations for viva-chaste (Chaste cell-based engine); the simulator is the pinned pbg-chaste package. Osborne-2017 cell-based-comparison reproduction.",
-      "subdomain": "viva-chaste-studies.vivaworkbench.org",
-      "data": "https://vivarium-collective.github.io/viva-chaste-studies/workbench",
-      "tags": []
-    },
-    {
       "slug": "viva-compucell3d-studies",
       "name": "viva-compucell3d-studies",
       "description": "Studies and investigations for viva-compucell3d (CompuCell3D cellular-Potts engine); the simulator is the pinned viva-compucell3d package. CPM demonstrations: sorting, chemotaxis, growth, invasion.",
@@ -219,22 +211,6 @@
       "description": "Dynamic networks as process-bigraph reactions: a catalog of network-reconfiguring rules + SBML reactors on evolving networks",
       "subdomain": "viva-dynamic-networks.vivaworkbench.org",
       "data": "https://vivarium-collective.github.io/viva-dynamic-networks/workbench",
-      "tags": []
-    },
-    {
-      "slug": "viva-iirabm",
-      "name": "viva-iirabm",
-      "description": "Process-bigraph wrapper for the An & Cockrell IIRABM; reproduces the 2018 sepsis-controllability paper (PLoS Comput Biol e1005876)",
-      "subdomain": "viva-iirabm.vivaworkbench.org",
-      "data": "https://viva-iirabm.vivaworkbench.org",
-      "tags": []
-    },
-    {
-      "slug": "viva-membrane-actin-composite",
-      "name": "viva-membrane-actin-composite",
-      "description": "Process-bigraph composite: pbg-mem3dg + pbg-readdy as a Brownian ratchet (actin pushing on membrane, closed-loop)",
-      "subdomain": "viva-membrane-actin-composite.vivaworkbench.org",
-      "data": "https://vivarium-collective.github.io/viva-membrane-actin-composite/workbench",
       "tags": []
     },
     {
