@@ -415,7 +415,39 @@ function renderMethods(root, state) {
     sec.innerHTML = '<p class="ex-hint">Which repos cover each modeling formalism.</p><div class="mx-grid">' + rows + '</div>' + untagged;
   });
 }
-function renderBuild(root, state) { renderComingNext(root, "Build"); }
+function renderBuild(root, state) {
+  function cmd(c) { return '<pre><code>' + esc(c) + '</code></pre>'; }
+  var TEMPLATE = "https://github.com/vivarium-collective/viva-template";
+  var DOCS = "https://vivarium-collective.github.io/viva-docs/";
+  root.innerHTML =
+    '<section><div class="ws-head"><h2>Start</h2></div>'
+    + '<p class="ex-hint">Spin up your own Vivarium workspace in a few minutes.</p>'
+    + '<div class="bd-card"><h3>Path A: Standalone (recommended)</h3>'
+    + '<p>Create a repo from the template, or clone it.</p>'
+    + '<div class="cta" style="margin-bottom:12px"><a class="btn primary" href="' + TEMPLATE + '" target="_blank" rel="noopener">Use this template</a></div>'
+    + cmd("git clone " + TEMPLATE + " my-workspace")
+    + '<p>Then, inside the repo:</p>'
+    + cmd("bash use-this-template-init.sh        # prompts for workspace name, renders templates\n"
+        + "uv venv .venv && source .venv/bin/activate\n"
+        + "uv pip install -e \".[dev]\"            # pulls in vivarium-workbench\n"
+        + "bash scripts/serve.sh                 # or: vivarium-workbench serve --workspace .")
+    + '</div>'
+    + '<div class="bd-card"><h3>Path B: AI-augmented</h3>'
+    + '<p>Install the <code>viva-superpowers</code> Claude Code plugin, then run this inside Claude Code:</p>'
+    + cmd("/viva-workspace my-project")
+    + '</div></section>'
+    + '<section><div class="ws-head"><h2>Publish</h2></div>'
+    + '<p class="ex-hint">Two levels: show up in the directory, and host a live dashboard.</p>'
+    + '<div class="bd-card"><h3>1. Appear in the ecosystem catalog</h3>'
+    + '<p>Add the GitHub topic <code>viva</code> to your repo. Your repo description and topics become your catalog description and tags. The repo must be public and not archived.</p>'
+    + cmd("gh repo edit vivarium-collective/<your-repo> --add-topic viva")
+    + '<p>Or use the repo page: About, the gear icon, Topics.</p></div>'
+    + '<div class="bd-card"><h3>2. Publish an interactive dashboard</h3>'
+    + '<p>Add the workbench publish workflow (hub mode) to your repo. Your workbench is then built and served at <code>&lt;repo&gt;.vivaworkbench.org</code>, and it shows up as a published workbench in the directory on the next refresh. The workflow is moving to shared reusable workflows, so follow the maintained steps in the docs and the template repo.</p>'
+    + '<div class="cta"><a class="btn ghost" href="' + DOCS + '" target="_blank" rel="noopener">viva-docs</a>'
+    + '<a class="btn ghost" href="' + TEMPLATE + '" target="_blank" rel="noopener">viva-template</a></div></div></section>'
+    + '<section><div class="cta"><a class="btn primary" href="' + DOCS + '" target="_blank" rel="noopener">Read the docs</a></div></section>';
+}
 
 var VIEWS = { explore: renderExplore, methods: renderMethods, workspaces: renderWorkspaces, build: renderBuild };
 
