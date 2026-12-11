@@ -190,6 +190,14 @@
       "tags": []
     },
     {
+      "slug": "viva-biogears-studies",
+      "name": "viva-biogears-studies",
+      "description": "",
+      "subdomain": "viva-biogears-studies.vivaworkbench.org",
+      "data": "https://viva-biogears-studies.vivaworkbench.org",
+      "tags": []
+    },
+    {
       "slug": "viva-bioreactordesign-studies",
       "name": "viva-bioreactordesign-studies",
       "description": "Studies and investigations for viva-bioreactordesign (BiRD bioreactor engine); the simulator is the pinned viva-bioreactordesign package. bird-transport: cell-engine coupling for v2ecoli mbp.",
@@ -211,6 +219,14 @@
       "description": "Dynamic networks as process-bigraph reactions: a catalog of network-reconfiguring rules + SBML reactors on evolving networks",
       "subdomain": "viva-dynamic-networks.vivaworkbench.org",
       "data": "https://vivarium-collective.github.io/viva-dynamic-networks/workbench",
+      "tags": []
+    },
+    {
+      "slug": "viva-expressions-studies",
+      "name": "viva-expressions-studies",
+      "description": "Studies and investigations for viva-expressions (expression-defined process-bigraph ODE models); the simulator is pinned per study for reproducibility.",
+      "subdomain": "viva-expressions-studies.vivaworkbench.org",
+      "data": "https://viva-expressions-studies.vivaworkbench.org",
       "tags": []
     },
     {
