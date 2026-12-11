@@ -310,7 +310,56 @@ function renderExplore(root, state) {
     });
   });
 }
-function renderMethods(root, state) { renderComingNext(root, "Methods"); }
+export function methodsGrid(repos, axes) {
+  var f = (axes && axes.formalism) || {};
+  var labels = f.labels || {};
+  var list = repos || [];
+  var rows = (f.order || []).map(function (key) {
+    return {
+      key: key,
+      label: labels[key] || key,
+      repos: list.filter(function (r) {
+        return r.methods && [].concat(r.methods.formalism || []).indexOf(key) >= 0;
+      }).map(function (r) { return r.slug; })
+    };
+  });
+  var untagged = list.filter(function (r) {
+    return !r.methods || !(r.methods.formalism && r.methods.formalism.length);
+  }).map(function (r) { return r.slug; });
+  return { rows: rows, untagged: untagged };
+}
+
+function renderMethods(root, state) {
+  root.innerHTML = '<section id="methods"><p class="ws-empty">Loading…</p></section>';
+  var sec = root.querySelector("#methods");
+  state.then(function (d) {
+    if (!root.contains(sec)) return;
+    var eco = d.ecosystem;
+    if (!eco || !eco.repos || !eco.repos.length || !eco.method_axes) {
+      sec.innerHTML = '<p class="ws-empty">Ecosystem data unavailable.</p>'; return;
+    }
+    var g = methodsGrid(eco.repos, eco.method_axes);
+    var byslug = {};
+    eco.repos.forEach(function (r) { byslug[r.slug] = r; });
+    function chip(slug) {
+      var r = byslug[slug] || {};
+      var href = r.published && r.dashboard_url ? r.dashboard_url : r.source;
+      var t = esc(slug);
+      return href ? '<a class="chip mx-repo" href="' + esc(href) + '" target="_blank" rel="noopener">' + t + '</a>'
+                  : '<span class="chip mx-repo">' + t + '</span>';
+    }
+    var rows = g.rows.map(function (r) {
+      return '<div class="mx-row' + (r.repos.length ? '' : ' mx-empty') + '">'
+        + '<div class="mx-label">' + esc(r.label) + '<span class="ws-count">' + r.repos.length + '</span></div>'
+        + '<div class="mx-cells">' + (r.repos.length ? r.repos.map(chip).join("") : '<span class="mx-none">no repos</span>') + '</div></div>';
+    }).join("");
+    var untagged = g.untagged.length
+      ? '<div class="mx-untagged"><div class="ws-head"><h2>Untagged</h2><span class="ws-count">' + g.untagged.length + '</span></div>'
+        + '<p class="ex-hint">These repos have no method metadata yet.</p><div class="mx-cells">' + g.untagged.map(chip).join("") + '</div></div>'
+      : '';
+    sec.innerHTML = '<p class="ex-hint">Which repos cover each modeling formalism.</p><div class="mx-grid">' + rows + '</div>' + untagged;
+  });
+}
 function renderBuild(root, state) { renderComingNext(root, "Build"); }
 
 var VIEWS = { explore: renderExplore, methods: renderMethods, workspaces: renderWorkspaces, build: renderBuild };
