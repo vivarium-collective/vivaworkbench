@@ -44,7 +44,9 @@ function renderWorkspaces(root, state) {
     + '<div class="ws-head"><h2>Published workspaces</h2><span class="ws-count" id="ws-count"></span></div>'
     + '<div class="ws-list" id="ws-list" hidden></div>'
     + '<p class="ws-empty" id="ws-empty">Loading…</p>'
+    + '<div class="st-section" id="st-section"></div>'
     + '</section>';
+  renderStudies(root.querySelector("#st-section"), state);
   var listEl = root.querySelector("#ws-list");
   var emptyEl = root.querySelector("#ws-empty");
   var countEl = root.querySelector("#ws-count");
@@ -219,6 +221,41 @@ function renderWorkspaces(root, state) {
     searchEl.addEventListener("input", paint);
     paint();
     indexAll();
+  });
+}
+
+// ── Aggregate studies & investigations (names only, from ecosystem.json) ──────
+export function aggregateStudies(repos) {
+  var out = [];
+  (repos || []).forEach(function (r) {
+    var href = (r.published && r.dashboard_url) ? r.dashboard_url : (r.source || "");
+    [["study", r.studies], ["investigation", r.investigations]].forEach(function (p) {
+      (p[1] || []).forEach(function (e) {
+        var title = (e && typeof e === "object") ? (e.name || e.title || "") : e;
+        if (!title) return;
+        out.push({ title: String(title), kind: p[0], workspace: r.name, workspaceSlug: r.slug, href: href });
+      });
+    });
+  });
+  out.sort(function (a, b) {
+    return String(a.workspace).localeCompare(String(b.workspace)) || a.title.localeCompare(b.title);
+  });
+  return out;
+}
+
+function renderStudies(host, state) {
+  state.then(function (d) {
+    if (!host.isConnected || !d || !d.ecosystem) return;
+    var items = aggregateStudies(d.ecosystem.repos);
+    if (!items.length) return;
+    host.innerHTML = '<div class="ws-head"><h2>Studies &amp; Investigations</h2><span class="ws-count">'
+      + items.length + '</span></div><div class="ws-list">'
+      + items.map(function (it) {
+        var link = it.href ? '<a class="st-open" href="' + esc(it.href) + '" target="_blank" rel="noopener">open workspace \u2192</a>' : "";
+        return '<div class="st-row"><span class="st-title">' + esc(it.title) + '</span>'
+          + '<span class="st-kind st-' + it.kind + '">' + it.kind + '</span>'
+          + '<span class="st-ws">' + esc(it.workspace) + '</span>' + link + '</div>';
+      }).join("") + '</div>';
   });
 }
 

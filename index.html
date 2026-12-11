@@ -103,6 +103,13 @@
   .ws-row .ws-arrow { color: var(--muted); flex: 0 0 auto; align-self: center; transition: transform .12s ease, color .12s ease; }
   a.ws-row:hover .ws-arrow { transform: translateX(3px); color: var(--fg); }
   .ws-empty { color: var(--muted); margin: 14px 0 0; }
+  .st-section { margin-top: 44px; }
+  .st-row { display: flex; align-items: baseline; gap: 12px; padding: 10px; border-bottom: 1px solid var(--line); font-size: .92rem; }
+  .st-title { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .st-kind { font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; flex: 0 0 auto; }
+  .st-ws { color: var(--muted); flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  a.st-open { color: var(--muted); text-decoration: none; flex: 0 0 auto; font-size: .85rem; }
+  a.st-open:hover { color: var(--fg); }
 
   /* Workspace rows: click the row to OPEN; click the chevron to preview in place */
   .ws-item { border-bottom: 1px solid var(--line); }
