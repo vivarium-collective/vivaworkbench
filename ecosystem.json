@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T14:20:57Z",
+  "generated_at": "2026-12-11T16:09:03Z",
   "method_axes": {
     "formalism": {
       "order": [
@@ -139,7 +139,7 @@
     {
       "slug": "CRM-FBA",
       "name": "CRM-FBA",
-      "kind": "workspace",
+      "kind": "hybrid",
       "published": true,
       "dashboard_url": "https://vivarium-collective.github.io/CRM-FBA/workbench",
       "source": "https://github.com/vivarium-collective/CRM-FBA",
@@ -166,7 +166,7 @@
     {
       "slug": "discovery-showcase",
       "name": "discovery-showcase",
-      "kind": "workspace",
+      "kind": "hybrid",
       "published": true,
       "dashboard_url": "https://vivarium-collective.github.io/discovery-showcase/workbench",
       "source": "https://github.com/vivarium-collective/discovery-showcase",
@@ -184,15 +184,15 @@
       ],
       "simulator_refs": [],
       "studies": [
+        "spatial-colony",
         "growth-plateau",
-        "particle-colony",
         "pathway-revision",
-        "spatial-colony"
+        "particle-colony"
       ],
       "investigations": [
         "agent-based-colony",
-        "metabolic-feedback",
         "spatial-metabolism",
+        "metabolic-feedback",
         "growth-limitation"
       ]
     },
@@ -220,7 +220,7 @@
     {
       "slug": "inflect-sim-core",
       "name": "inflect-sim-core",
-      "kind": "workspace",
+      "kind": "hybrid",
       "published": true,
       "dashboard_url": "https://INFLECT-Praenora.github.io/inflect-sim-core/workbench",
       "source": "https://github.com/INFLECT-Praenora/inflect-sim-core",
@@ -247,23 +247,23 @@
       ],
       "simulator_refs": [],
       "studies": [
-        "00-contract",
-        "01-curated-models",
-        "03-workflows",
-        "09-event-architecture",
-        "05-fidelity",
-        "06-cosimulation",
-        "10-methods-comparison",
         "04-performance",
+        "09-event-architecture",
+        "00-simulation-core",
+        "05-fidelity",
         "01-composition",
+        "03-workflows",
+        "07-evidence",
+        "06-cosimulation",
         "02-ensembles",
         "08-reduced-model",
-        "00-simulation-core",
-        "07-evidence"
+        "10-methods-comparison",
+        "00-contract",
+        "01-curated-models"
       ],
       "investigations": [
-        "simulation-core-contract",
-        "biogears-sbml-sepsis"
+        "biogears-sbml-sepsis",
+        "simulation-core-contract"
       ]
     },
     {
@@ -296,12 +296,12 @@
       ],
       "studies": [
         "mosaic_estrogen_enterohepatic",
+        "mosaic_glv_vaginal",
         "mosaic_amine_crossfeeding",
         "mosaic_biofilm_colony",
+        "mosaic_onecarbon_cycle",
         "mosaic_dfba_lactobacillus",
-        "mosaic_glv_vaginal",
-        "mosaic_dfba_coculture",
-        "mosaic_onecarbon_cycle"
+        "mosaic_dfba_coculture"
       ],
       "investigations": [
         "mosaic-foundations",
@@ -336,9 +336,9 @@
     {
       "slug": "spatio-flux",
       "name": "spatio-flux",
-      "kind": "workspace",
+      "kind": "hybrid",
       "published": true,
-      "dashboard_url": "https://vivarium-collective.github.io/spatio-flux/workbench",
+      "dashboard_url": "https://spatio-flux.vivaworkbench.org",
       "source": "https://github.com/vivarium-collective/spatio-flux",
       "description": "spatio-temporal microbial simulations with Vivarium 2.0",
       "methods": {},
@@ -357,36 +357,36 @@
       ],
       "simulator_refs": [],
       "studies": [
+        "yeast_dfba",
         "monod_kinetics",
-        "spatial_cross_feeding_bridge",
-        "ecoli_core_dfba",
-        "community_dfba",
-        "fig-07",
-        "comets_nt_particles_dfba",
-        "fig-08",
-        "ecoli_dfba",
-        "spatial_dfba_process",
+        "comets_diffusion",
+        "comets_br_particles_dfba",
+        "fig-01",
+        "reference_demo_x2y2",
+        "newtonian_particles",
+        "spatial_many_dfba",
+        "diffusion_process",
         "fig-02",
         "comets_br_particles_kinetics",
-        "fig-06",
-        "fig-04",
-        "comets_diffusion",
-        "fig-03",
-        "newtonian_particles",
-        "brownian_particles",
-        "yeast_dfba",
-        "comets_br_particles_dfba",
-        "reference_demo_x2y2",
-        "spatioflux_reference_demo",
-        "nutrient_starvation_control",
-        "spatial_many_dfba",
-        "fig-05",
+        "spatial_cross_feeding_bridge",
+        "ecoli_dfba",
+        "fig-07",
         "biofilm_settling_metabolism",
-        "br_particles_dfba",
-        "diffusion_process",
-        "fig-01",
+        "brownian_particles",
+        "fig-04",
+        "nutrient_starvation_control",
         "br_particles_kinetics",
-        "dfba_kinetics_community"
+        "spatioflux_reference_demo",
+        "fig-05",
+        "fig-08",
+        "fig-06",
+        "dfba_kinetics_community",
+        "comets_nt_particles_dfba",
+        "spatial_dfba_process",
+        "ecoli_core_dfba",
+        "community_dfba",
+        "fig-03",
+        "br_particles_dfba"
       ],
       "investigations": [
         "spatio-flux-test-suite",
@@ -419,36 +419,36 @@
         }
       ],
       "studies": [
+        "yeast_dfba",
         "monod_kinetics",
-        "spatial_cross_feeding_bridge",
-        "ecoli_core_dfba",
-        "community_dfba",
-        "fig-07",
-        "comets_nt_particles_dfba",
-        "fig-08",
-        "ecoli_dfba",
-        "spatial_dfba_process",
+        "comets_diffusion",
+        "comets_br_particles_dfba",
+        "fig-01",
+        "reference_demo_x2y2",
+        "newtonian_particles",
+        "spatial_many_dfba",
+        "diffusion_process",
         "fig-02",
         "comets_br_particles_kinetics",
-        "fig-06",
-        "fig-04",
-        "comets_diffusion",
-        "fig-03",
-        "newtonian_particles",
-        "brownian_particles",
-        "yeast_dfba",
-        "comets_br_particles_dfba",
-        "reference_demo_x2y2",
-        "spatioflux_reference_demo",
-        "nutrient_starvation_control",
-        "spatial_many_dfba",
-        "fig-05",
+        "spatial_cross_feeding_bridge",
+        "ecoli_dfba",
+        "fig-07",
         "biofilm_settling_metabolism",
-        "br_particles_dfba",
-        "diffusion_process",
-        "fig-01",
+        "brownian_particles",
+        "fig-04",
+        "nutrient_starvation_control",
         "br_particles_kinetics",
-        "dfba_kinetics_community"
+        "spatioflux_reference_demo",
+        "fig-05",
+        "fig-08",
+        "fig-06",
+        "dfba_kinetics_community",
+        "comets_nt_particles_dfba",
+        "spatial_dfba_process",
+        "ecoli_core_dfba",
+        "community_dfba",
+        "fig-03",
+        "br_particles_dfba"
       ],
       "investigations": [
         "spatio-flux-test-suite",
@@ -584,7 +584,7 @@
     {
       "slug": "viva-bbe-systems",
       "name": "viva-bbe-systems",
-      "kind": "workspace",
+      "kind": "hybrid",
       "published": true,
       "dashboard_url": "https://vivarium-collective.github.io/viva-bbe-systems/workbench",
       "source": "https://github.com/vivarium-collective/viva-bbe-systems",
@@ -600,33 +600,33 @@
       "reuses": [],
       "simulator_refs": [],
       "studies": [
-        "cat-catch-and-avoid",
-        "cat-categorization-map",
-        "cat-decision-dynamics",
-        "gait-and-velocity",
-        "walk-forward",
-        "cpg-limit-cycle",
         "param-space-codim2-structure",
         "param-space-equilibria-and-nullclines",
         "param-space-codim1-bifurcations",
-        "relative-size-discrimination",
-        "memory-dynamics",
         "as-switching-dynamics",
+        "as-morphology-comparison",
         "as-forage-and-survival",
-        "as-morphology-comparison"
+        "cat-catch-and-avoid",
+        "cat-categorization-map",
+        "cat-decision-dynamics",
+        "walk-forward",
+        "gait-and-velocity",
+        "cpg-limit-cycle",
+        "relative-size-discrimination",
+        "memory-dynamics"
       ],
       "investigations": [
+        "ctrnn-parameter-space",
+        "action-switching",
         "active-categorical-perception",
         "legged-locomotion",
-        "ctrnn-parameter-space",
-        "relational-categorization",
-        "action-switching"
+        "relational-categorization"
       ]
     },
     {
       "slug": "viva-biofilm",
       "name": "viva-biofilm",
-      "kind": "workspace",
+      "kind": "hybrid",
       "published": true,
       "dashboard_url": "https://vivarium-collective.github.io/viva-biofilm/workbench",
       "source": "https://github.com/vivarium-collective/viva-biofilm",
@@ -644,11 +644,11 @@
       ],
       "simulator_refs": [],
       "studies": [
-        "fig5-rs-ys-competition",
         "chemostat-equivalence",
-        "runtime-and-scaling",
         "spatial-biofilm-growth",
-        "composability"
+        "fig5-rs-ys-competition",
+        "composability",
+        "runtime-and-scaling"
       ],
       "investigations": [
         "rate-yield-strategist-competition",
@@ -717,25 +717,25 @@
         }
       ],
       "studies": [
-        "timestep-sepsis",
-        "mcdaniel-2019-refresh",
-        "hemorrhage-severity-sweep",
-        "timestep-hemorrhage",
         "fluid-resuscitation",
-        "patient-cohort",
+        "timestep-hemorrhage",
         "mcdaniel-2019-treatment",
-        "mcdaniel-2019-sepsis"
+        "hemorrhage-severity-sweep",
+        "patient-cohort",
+        "timestep-sepsis",
+        "mcdaniel-2019-sepsis",
+        "mcdaniel-2019-refresh"
       ],
       "investigations": [
+        "biogears-timestep",
         "biogears-hemorrhage",
-        "mcdaniel-2019",
-        "biogears-timestep"
+        "mcdaniel-2019"
       ]
     },
     {
       "slug": "viva-biomodels",
       "name": "viva-biomodels",
-      "kind": "workspace",
+      "kind": "hybrid",
       "published": true,
       "dashboard_url": "https://viva-biomodels.vivaworkbench.org",
       "source": "https://github.com/vivarium-collective/viva-biomodels",
@@ -760,8 +760,8 @@
       ],
       "simulator_refs": [],
       "studies": [
-        "repeat-matching",
-        "full-corpus-reproduction"
+        "full-corpus-reproduction",
+        "repeat-matching"
       ],
       "investigations": [
         "corpus-reproduction"
@@ -830,8 +830,8 @@
       ],
       "studies": [
         "bird-02-closed-loop-liveness",
-        "bird-04-reactor-geometry",
         "bird-03-coupling-interval",
+        "bird-04-reactor-geometry",
         "bird-01-transport-process"
       ],
       "investigations": [
@@ -936,10 +936,10 @@
         }
       ],
       "studies": [
-        "cbc-01-cxx-reference-baseline",
-        "cbc-02-onlattice-wrapper-extension",
         "cbc-03-random-motion-equivalence",
-        "cbc-04-cell-sorting-reproduction"
+        "cbc-04-cell-sorting-reproduction",
+        "cbc-02-onlattice-wrapper-extension",
+        "cbc-01-cxx-reference-baseline"
       ],
       "investigations": [
         "cellbased-comparison-2017"
@@ -1017,7 +1017,7 @@
     {
       "slug": "viva-composite-nfsim-caspule",
       "name": "viva-composite-nfsim-caspule",
-      "kind": "workspace",
+      "kind": "hybrid",
       "published": true,
       "dashboard_url": "https://vivarium-collective.github.io/viva-composite-nfsim-caspule/workbench",
       "source": "https://github.com/vivarium-collective/viva-composite-nfsim-caspule",
@@ -1101,10 +1101,10 @@
         }
       ],
       "studies": [
-        "spheroid-invasion",
-        "growth-division",
         "chemotaxis",
-        "cell-sorting"
+        "cell-sorting",
+        "growth-division",
+        "spheroid-invasion"
       ],
       "investigations": [
         "cpm-demonstrations"
@@ -1208,7 +1208,7 @@
     {
       "slug": "viva-cpm-studies",
       "name": "viva-cpm-studies",
-      "kind": "workspace",
+      "kind": "hybrid",
       "published": true,
       "dashboard_url": "https://viva-cpm-studies.vivaworkbench.org",
       "source": "https://github.com/vivarium-collective/viva-cpm-studies",
@@ -1231,51 +1231,51 @@
         }
       ],
       "studies": [
-        "dispersal_sloughing",
-        "savill-hogeweg-1997",
-        "s3-protrusion-enclosure",
-        "maree-fruiting-body-2001",
-        "virus-field-infection",
-        "global-coupling",
-        "global_equilibration",
-        "recruitment-receptor-blocked",
-        "epithelial-sheet-baseline",
-        "repro-fig5-viral-load",
-        "dispersal_separate",
-        "immune-response",
-        "recruitment-inhibited",
-        "annealing",
-        "recruitment-baseline",
         "maree-phototaxis-1999",
-        "cell_sorting",
+        "savill-hogeweg-1997",
         "repro-fig3b",
-        "parameter-provenance",
-        "partial_sorting",
+        "global-coupling",
+        "s3-protrusion-enclosure",
         "vacancy_cavity",
-        "position_reversal",
-        "dispersal_no_separate",
-        "recruitment-receptor-baseline",
         "culmination-signal-gated",
-        "repro-fig7-infection-fraction",
-        "recruitment-adversarial",
-        "checkerboard",
-        "recruitment-adaptive",
-        "engulfment",
+        "recruitment-inhibited",
+        "cell_sorting",
+        "recruitment-receptor-baseline",
+        "dispersal_separate",
         "ifn-resistance",
-        "epithelial-fate"
+        "annealing",
+        "position_reversal",
+        "dispersal_sloughing",
+        "recruitment-baseline",
+        "epithelial-sheet-baseline",
+        "maree-fruiting-body-2001",
+        "recruitment-adversarial",
+        "partial_sorting",
+        "repro-fig7-infection-fraction",
+        "engulfment",
+        "immune-response",
+        "recruitment-receptor-blocked",
+        "checkerboard",
+        "repro-fig5-viral-load",
+        "recruitment-adaptive",
+        "dispersal_no_separate",
+        "global_equilibration",
+        "virus-field-infection",
+        "epithelial-fate",
+        "parameter-provenance"
       ],
       "investigations": [
-        "glazier-graner-1993",
-        "chemotactic-recruitment",
-        "dictyostelium",
         "endosymbiosis",
-        "influenza-sego2022"
+        "glazier-graner-1993",
+        "dictyostelium",
+        "influenza-sego2022",
+        "chemotactic-recruitment"
       ]
     },
     {
       "slug": "viva-dynamic-networks",
       "name": "viva-dynamic-networks",
-      "kind": "workspace",
+      "kind": "hybrid",
       "published": true,
       "dashboard_url": "https://vivarium-collective.github.io/viva-dynamic-networks/workbench",
       "source": "https://github.com/vivarium-collective/viva-dynamic-networks",
@@ -1293,21 +1293,21 @@
       ],
       "simulator_refs": [],
       "studies": [
-        "11-coevolving-growing-network",
-        "06-forest-fire-densification",
-        "02-preferential-attachment",
-        "10-sbml-nodes-uncoupled",
-        "08-activity-driven-temporal",
-        "07-adaptive-coevolution",
-        "09-sbml-nodes-coupled",
-        "01-erdos-renyi-random-growth",
-        "03-small-world-rewiring",
-        "15-sbml-adaptive-coevolution",
-        "05-duplication-divergence",
         "12-coevolving-rewiring-network",
-        "14-brusselator-model-agnostic",
+        "03-small-world-rewiring",
+        "10-sbml-nodes-uncoupled",
+        "02-preferential-attachment",
+        "13-quorum-sensing-coupling",
+        "01-erdos-renyi-random-growth",
+        "07-adaptive-coevolution",
+        "05-duplication-divergence",
         "04-fitness-condensation",
-        "13-quorum-sensing-coupling"
+        "11-coevolving-growing-network",
+        "09-sbml-nodes-coupled",
+        "15-sbml-adaptive-coevolution",
+        "14-brusselator-model-agnostic",
+        "08-activity-driven-temporal",
+        "06-forest-fire-densification"
       ],
       "investigations": [
         "dynamic-networks"
@@ -1497,7 +1497,7 @@
     {
       "slug": "viva-genesis",
       "name": "viva-genesis",
-      "kind": "workspace",
+      "kind": "hybrid",
       "published": true,
       "dashboard_url": "https://viva-genesis.vivaworkbench.org",
       "source": "https://github.com/vivarium-collective/viva-genesis",
@@ -1522,55 +1522,55 @@
       ],
       "simulator_refs": [],
       "studies": [
-        "og-self-maintaining-individual",
-        "og-ecology",
-        "s02-ecological-selection",
-        "og-evolvability",
-        "og-network-rescue",
-        "s5-symbiont-to-organelle",
-        "og-autocatalysis-a2",
-        "og-carbon-fixation",
-        "s04-morphomechanics",
         "s12-physiological-transport",
-        "s4-compartmental-energetic-coupling",
-        "og-precursor-pool",
-        "og-nutrient-bottlenecks",
-        "s14-diversification",
-        "og-reproduction",
-        "og-network-persistence",
-        "study-enclosure-mechanics",
-        "mw-s3-emergent-capability-vs-additive-benefit",
-        "s10-cooperation",
-        "s06-individuality",
-        "og-spatial-concentration",
-        "s05-differentiation",
-        "study-contact-to-enclosure-coupling",
-        "og-operating-window",
-        "mw-s5-division-sync-and-conflict-suppression",
-        "og-vent-environment",
-        "og-vent-interface",
         "og-vent-specificity",
-        "s13-individuality-conflict",
-        "og-evolvable-lineages",
-        "s11-developmental-regulation",
-        "og-heredity",
         "og-energetics",
-        "mw-s1-wall-rupture-deformability-tradeoff",
-        "s2-ecology-to-proximity",
-        "s09-metabolic-scales",
-        "study-spatial-exchange-proximity",
-        "s3-protrusions-to-enclosure",
-        "study-selection-for-proximity",
-        "og-self-compartmentation",
-        "s03-transport-limits",
-        "mem-m4-growth-division-propensity",
-        "study-vertical-transmission-stability",
-        "study-bidirectional-syntrophy",
-        "s07-life-cycle",
-        "s1-metabolic-partnership",
-        "s01-formation",
         "og-independence",
-        "s08-architecture"
+        "s08-architecture",
+        "s03-transport-limits",
+        "og-operating-window",
+        "og-carbon-fixation",
+        "s11-developmental-regulation",
+        "s13-individuality-conflict",
+        "s01-formation",
+        "og-vent-interface",
+        "s4-compartmental-energetic-coupling",
+        "s10-cooperation",
+        "s09-metabolic-scales",
+        "s2-ecology-to-proximity",
+        "og-reproduction",
+        "og-self-maintaining-individual",
+        "og-nutrient-bottlenecks",
+        "study-selection-for-proximity",
+        "s05-differentiation",
+        "s04-morphomechanics",
+        "og-autocatalysis-a2",
+        "study-bidirectional-syntrophy",
+        "s5-symbiont-to-organelle",
+        "s1-metabolic-partnership",
+        "og-evolvable-lineages",
+        "study-enclosure-mechanics",
+        "study-vertical-transmission-stability",
+        "mw-s5-division-sync-and-conflict-suppression",
+        "study-spatial-exchange-proximity",
+        "og-ecology",
+        "s07-life-cycle",
+        "og-self-compartmentation",
+        "og-network-rescue",
+        "og-network-persistence",
+        "og-spatial-concentration",
+        "og-precursor-pool",
+        "s14-diversification",
+        "og-evolvability",
+        "mw-s3-emergent-capability-vs-additive-benefit",
+        "s3-protrusions-to-enclosure",
+        "study-contact-to-enclosure-coupling",
+        "og-vent-environment",
+        "mw-s1-wall-rupture-deformability-tradeoff",
+        "s02-ecological-selection",
+        "og-heredity",
+        "mem-m4-growth-division-propensity",
+        "s06-individuality"
       ],
       "investigations": [
         "origins-of-life-vent",
@@ -1617,7 +1617,7 @@
     {
       "slug": "viva-human-atlas",
       "name": "viva-human-atlas",
-      "kind": "workspace",
+      "kind": "hybrid",
       "published": true,
       "dashboard_url": "https://viva-human-atlas.vivaworkbench.org",
       "source": "https://github.com/vivarium-collective/viva-human-atlas",
@@ -1637,39 +1637,39 @@
       ],
       "simulator_refs": [],
       "studies": [
+        "ctpop-islet-parameterization",
+        "ftu-model-coverage",
+        "ftu-glomerulus",
+        "glucose-regulation",
+        "hra-reference-organs",
+        "hra-cell-types",
+        "blood-vasculature-network",
+        "annotation-recall-gain",
         "corpus-coverage",
         "hra-anatomical-structures",
-        "ftu-glomerulus",
-        "hra-reference-organs",
-        "hra-atlas-browser",
-        "annotation-recall-gain",
-        "model-connectivity",
-        "model-harvest",
-        "spatial-linkage",
-        "biomodel-hra-map",
-        "glucose-biomodel-do",
         "hra-3d-crosswalk",
-        "blood-vasculature-network",
+        "hra-atlas-browser",
+        "model-harvest",
         "kidney-model-simulation",
-        "hra-cell-types",
+        "model-connectivity",
+        "spatial-linkage",
         "model-coverage-3d",
-        "annotation-organ-matching",
         "atlas-pipeline",
-        "ftu-model-coverage",
-        "glucose-regulation",
-        "ctpop-islet-parameterization"
+        "glucose-biomodel-do",
+        "annotation-organ-matching",
+        "biomodel-hra-map"
       ],
       "investigations": [
-        "model-connectivity",
-        "hra-3d",
         "glucose-regulation",
-        "hra-integration"
+        "hra-integration",
+        "model-connectivity",
+        "hra-3d"
       ]
     },
     {
       "slug": "viva-hybrid",
       "name": "viva-hybrid",
-      "kind": "workspace",
+      "kind": "hybrid",
       "published": true,
       "dashboard_url": "https://vivarium-collective.github.io/viva-hybrid/workbench",
       "source": "https://github.com/vivarium-collective/viva-hybrid",
@@ -1685,9 +1685,9 @@
       "reuses": [],
       "simulator_refs": [],
       "studies": [
+        "speedup-landscape",
         "rust-engine-in-workbench",
         "regime-frontier",
-        "speedup-landscape",
         "copy-number-frontier"
       ],
       "investigations": [
@@ -1697,7 +1697,7 @@
     {
       "slug": "viva-iirabm",
       "name": "viva-iirabm",
-      "kind": "workspace",
+      "kind": "hybrid",
       "published": true,
       "dashboard_url": "https://viva-iirabm.vivaworkbench.org",
       "source": "https://github.com/vivarium-collective/viva-iirabm",
@@ -1713,10 +1713,10 @@
       "reuses": [],
       "simulator_refs": [],
       "studies": [
-        "fig3-generalizability",
-        "fig6-stochastic-trajectories",
+        "fig4-nonresponder-dynamics",
         "fig2-ga-intervention",
-        "fig4-nonresponder-dynamics"
+        "fig3-generalizability",
+        "fig6-stochastic-trajectories"
       ],
       "investigations": [
         "iirabm"
@@ -1760,7 +1760,7 @@
     {
       "slug": "viva-island-biogeography",
       "name": "viva-island-biogeography",
-      "kind": "workspace",
+      "kind": "hybrid",
       "published": true,
       "dashboard_url": "https://viva-island-biogeography.vivaworkbench.org",
       "source": "https://github.com/vivarium-collective/viva-island-biogeography",
@@ -1776,14 +1776,14 @@
       "reuses": [],
       "simulator_refs": [],
       "studies": [
-        "island-food-web",
-        "neutral-vs-equilibrium",
         "rescue-effect",
+        "island-food-web",
         "general-dynamic-model",
-        "microbial-island-biogeography",
-        "mw-equilibrium-reproduction",
-        "species-area-and-isolation",
         "island-archipelago",
+        "neutral-vs-equilibrium",
+        "species-area-and-isolation",
+        "mw-equilibrium-reproduction",
+        "microbial-island-biogeography",
         "distance-immigration"
       ],
       "investigations": [
@@ -1932,7 +1932,7 @@
     {
       "slug": "viva-lumenoid",
       "name": "viva-lumenoid",
-      "kind": "workspace",
+      "kind": "hybrid",
       "published": true,
       "dashboard_url": "https://viva-lumenoid.vivaworkbench.org",
       "source": "https://github.com/vivarium-collective/viva-lumenoid",
@@ -1952,21 +1952,21 @@
       ],
       "simulator_refs": [],
       "studies": [
-        "bm-e3-closed-3d-lumenoid",
-        "bm-e1-actomyosin-cortex",
         "bm-r5-explicit-3d-confinement",
-        "bm-r6-perlecan-growth-perturbations",
+        "bm-r3-network-expansion-supply",
+        "bm-e4-feedback-predictions",
         "bm-r2-collagen-network-rheology",
         "bm-v3-junction-bending-rigidity",
-        "bm-v4-junction-bending",
+        "bm-r4-coupled-2d-epithelium",
+        "bm-v2-stress-vs-strainrate",
         "bm-v5-porosity-bundling",
         "bm-e2-actin-adhesion-collagen",
-        "bm-v2-stress-vs-strainrate",
         "bm-v1-stage1-modulus-remodelling",
-        "bm-r3-network-expansion-supply",
+        "bm-v4-junction-bending",
+        "bm-e3-closed-3d-lumenoid",
         "bm-r1-published-tissue-baseline",
-        "bm-r4-coupled-2d-epithelium",
-        "bm-e4-feedback-predictions"
+        "bm-e1-actomyosin-cortex",
+        "bm-r6-perlecan-growth-perturbations"
       ],
       "investigations": [
         "basement-membrane-v1"
@@ -2115,7 +2115,7 @@
     {
       "slug": "viva-membrane-actin-composite",
       "name": "viva-membrane-actin-composite",
-      "kind": "workspace",
+      "kind": "hybrid",
       "published": true,
       "dashboard_url": "https://vivarium-collective.github.io/viva-membrane-actin-composite/workbench",
       "source": "https://github.com/vivarium-collective/viva-membrane-actin-composite",
@@ -2134,12 +2134,12 @@
       ],
       "simulator_refs": [],
       "studies": [
-        "coupled-ratchet-cycle-fv-reproduction",
-        "membrane-to-actin-displacement-feedback",
-        "flexible-mem3dg-boundary",
         "rigid-movable-boundary",
+        "membrane-to-actin-displacement-feedback",
         "actin-to-membrane-force-handshake",
-        "fixed-boundary"
+        "flexible-mem3dg-boundary",
+        "fixed-boundary",
+        "coupled-ratchet-cycle-fv-reproduction"
       ],
       "investigations": [
         "membrane-actin-ratchet"
@@ -2148,7 +2148,7 @@
     {
       "slug": "viva-mgen",
       "name": "viva-mgen",
-      "kind": "workspace",
+      "kind": "hybrid",
       "published": true,
       "dashboard_url": "https://viva-mgen.vivaworkbench.org",
       "source": "https://github.com/vivarium-collective/viva-mgen",
@@ -2166,20 +2166,20 @@
       ],
       "simulator_refs": [],
       "studies": [
-        "parca-parameter-fitting",
-        "fig5-energy",
-        "s01-maritan-baseline",
-        "fig1-architecture",
         "fig3-expression",
-        "fig4-cell-cycle",
-        "fig7-kinetic-parameters",
-        "fig6-gene-essentiality",
         "fig2-growth",
-        "s02-reproduction-driven"
+        "fig1-architecture",
+        "fig5-energy",
+        "fig4-cell-cycle",
+        "s02-reproduction-driven",
+        "fig7-kinetic-parameters",
+        "s01-maritan-baseline",
+        "parca-parameter-fitting",
+        "fig6-gene-essentiality"
       ],
       "investigations": [
-        "structural-model",
-        "mgen"
+        "mgen",
+        "structural-model"
       ]
     },
     {
@@ -2246,29 +2246,29 @@
         }
       ],
       "studies": [
-        "scene-model-mixed-formalism",
-        "fateful-tissue",
         "particles-in-consensus",
+        "bounded-particles-cpm",
+        "tri-coupled-consensus",
+        "fateful-consensus",
         "mibitof-tricoupled-consensus",
+        "heterotypic-regions",
+        "coupled-triple-cell",
+        "subcellular-layer-grow-divide",
+        "blueprint-pipeline-fidelity",
+        "substrate-behavior-at-scale",
+        "fateful-tissue",
+        "scene-model-mixed-formalism",
         "cross-paradigm-equivalence",
         "bounded-particles-munk",
-        "dose-response-crossparadigm",
-        "coupled-fate-oscillator",
-        "paradigm-divergence-mibitof",
-        "blueprint-pipeline-fidelity",
-        "coupled-triple-cell",
-        "heterotypic-regions",
         "coupled-particle-catalysis",
-        "tri-coupled-consensus",
+        "paradigm-divergence-mibitof",
         "bounded-particles-vertex",
-        "fateful-consensus",
-        "substrate-behavior-at-scale",
-        "bounded-particles-cpm",
-        "subcellular-layer-grow-divide"
+        "coupled-fate-oscillator",
+        "dose-response-crossparadigm"
       ],
       "investigations": [
-        "composition-atlas",
-        "influenza-crossparadigm"
+        "influenza-crossparadigm",
+        "composition-atlas"
       ]
     },
     {
@@ -2324,9 +2324,9 @@
       "simulator_refs": [],
       "studies": [
         "s0-coupling-calibration",
-        "s3-distance",
         "s2-dose",
-        "s1-survival-validation"
+        "s1-survival-validation",
+        "s3-distance"
       ],
       "investigations": [
         "tnf-fate-in-space"
@@ -2395,15 +2395,15 @@
         }
       ],
       "studies": [
-        "biofilm",
-        "inclusion-bodies",
         "bending-pressure",
+        "inclusion-bodies",
+        "chemotaxis",
+        "quorum-sensing",
+        "glucose-growth",
         "attachment",
         "mother-machine",
-        "daughter-machine",
-        "glucose-growth",
-        "chemotaxis",
-        "quorum-sensing"
+        "biofilm",
+        "daughter-machine"
       ],
       "investigations": [
         "composite-gallery"
@@ -2585,7 +2585,7 @@
     {
       "slug": "viva-pde-particle",
       "name": "viva-pde-particle",
-      "kind": "workspace",
+      "kind": "hybrid",
       "published": true,
       "dashboard_url": "https://vivarium-collective.github.io/viva-pde-particle/workbench",
       "source": "https://github.com/vivarium-collective/viva-pde-particle",
@@ -2604,29 +2604,29 @@
       ],
       "simulator_refs": [],
       "studies": [
-        "fenicsx-same-problem",
-        "sphere-cosim-vs-native",
-        "field-modulated-decay",
-        "unstructured-geometry",
-        "performance-scaling",
-        "splitting-schemes",
-        "separable-calcium-sparks",
-        "two-way-exchange",
-        "bimolecular-hybrid",
-        "coupled-sparks-fast-diffusion",
-        "single-channel-fokker-planck",
         "dumbbell-three-ways",
-        "cosim-boundary-transfer",
-        "sbml-spatial-hybrid",
-        "vcell-geometry-cosim",
+        "splitting-schemes",
         "near-membrane-fields",
+        "sbml-spatial-hybrid",
+        "unstructured-geometry",
+        "coupling-interval-convergence",
+        "fenicsx-same-problem",
+        "cosim-boundary-transfer",
+        "separable-calcium-sparks",
+        "single-channel-fokker-planck",
+        "vcell-geometry-cosim",
+        "bimolecular-hybrid",
         "handoff-units-and-binning",
-        "coupling-interval-convergence"
+        "field-modulated-decay",
+        "sphere-cosim-vs-native",
+        "two-way-exchange",
+        "coupled-sparks-fast-diffusion",
+        "performance-scaling"
       ],
       "investigations": [
         "hybrid-generalizability",
-        "vcell-hybrid-paper-benchmarks",
-        "cosim-vs-embedded-hybrid"
+        "cosim-vs-embedded-hybrid",
+        "vcell-hybrid-paper-benchmarks"
       ]
     },
     {
@@ -2666,7 +2666,7 @@
     {
       "slug": "viva-pennylane-data-reuploading",
       "name": "viva-pennylane-data-reuploading",
-      "kind": "workspace",
+      "kind": "hybrid",
       "published": true,
       "dashboard_url": "https://vivarium-collective.github.io/viva-pennylane-data-reuploading/workbench",
       "source": "https://github.com/vivarium-collective/viva-pennylane-data-reuploading",
@@ -2682,9 +2682,9 @@
       "reuses": [],
       "simulator_refs": [],
       "studies": [
-        "quantum-classifier-evaluation",
         "genotype-phenotype-baseline",
-        "v2ecoli-real-data"
+        "v2ecoli-real-data",
+        "quantum-classifier-evaluation"
       ],
       "investigations": [
         "quantum-multi-omic-classifier"
@@ -2907,7 +2907,7 @@
     {
       "slug": "viva-sbml-decomposition",
       "name": "viva-sbml-decomposition",
-      "kind": "workspace",
+      "kind": "hybrid",
       "published": true,
       "dashboard_url": "https://vivarium-collective.github.io/viva-sbml-decomposition/workbench",
       "source": "https://github.com/vivarium-collective/viva-sbml-decomposition",
@@ -2925,32 +2925,32 @@
       ],
       "simulator_refs": [],
       "studies": [
-        "recover-stochastic-abm",
-        "recover-gene-switch-rational-laws",
-        "recover-enzyme-kinetics",
+        "ensemble-and-multirate",
+        "sensitivity-uq",
+        "rust-engine-frontier",
+        "cross-engine-validation",
+        "sbml-in-tellurium",
+        "bigger-models-and-abm-limit",
+        "scaling-benchmarks",
+        "biological-modular-seam",
+        "cross-engine-coupling",
+        "decomposition-synthesis",
+        "fully-native-pbg",
+        "mechanical-split-cost",
         "recover-oscillator-data-richness",
-        "recover-oscillator",
         "recoverability-frontier",
         "bayesian-calibration",
         "recover-gene-switch",
-        "recover-mass-action",
         "recover-enzyme-moiety-aware",
-        "sensitivity-uq",
-        "sbml-in-tellurium",
-        "rust-engine-frontier",
-        "cross-engine-coupling",
-        "biological-modular-seam",
-        "decomposition-synthesis",
-        "cross-engine-validation",
-        "fully-native-pbg",
-        "ensemble-and-multirate",
-        "bigger-models-and-abm-limit",
-        "scaling-benchmarks",
-        "mechanical-split-cost"
+        "recover-oscillator",
+        "recover-stochastic-abm",
+        "recover-mass-action",
+        "recover-gene-switch-rational-laws",
+        "recover-enzyme-kinetics"
       ],
       "investigations": [
-        "discovery-sbml-recovery",
-        "sbml-decomposition"
+        "sbml-decomposition",
+        "discovery-sbml-recovery"
       ]
     },
     {
@@ -2990,31 +2990,39 @@
       ],
       "simulator_refs": [
         {
-          "repo": "viva-mem3dg",
-          "ref": "0.1.1"
+          "repo": "viva-tstmd",
+          "ref": "0.1.0"
         },
         {
           "repo": "viva-amici",
           "ref": "63ce10b"
         },
         {
-          "repo": "viva-maboss",
-          "ref": "0.1.3"
+          "repo": "viva-mem3dg",
+          "ref": "0.1.1"
+        },
+        {
+          "repo": "viva-lammps",
+          "ref": "0.1.1"
+        },
+        {
+          "repo": "viva-artistoo",
+          "ref": "0.1.0"
+        },
+        {
+          "repo": "viva-medyan",
+          "ref": "0.1.0"
         },
         {
           "repo": "viva-reactive-system",
           "ref": "0.1.0"
         },
         {
-          "repo": "viva-caspule",
+          "repo": "viva-equilibrator",
           "ref": "0.1.0"
         },
         {
-          "repo": "viva-fenics",
-          "ref": "0.3.0"
-        },
-        {
-          "repo": "viva-artistoo",
+          "repo": "viva-grammar",
           "ref": "0.1.0"
         },
         {
@@ -3026,91 +3034,83 @@
           "ref": "c43ecf0"
         },
         {
-          "repo": "viva-lammps",
-          "ref": "0.1.1"
+          "repo": "viva-readdy",
+          "ref": "0.1.0"
         },
         {
-          "repo": "viva-comets",
+          "repo": "viva-fenics",
+          "ref": "0.3.0"
+        },
+        {
+          "repo": "viva-caspule",
           "ref": "0.1.0"
+        },
+        {
+          "repo": "viva-maboss",
+          "ref": "0.1.3"
         },
         {
           "repo": "viva-copasi",
           "ref": "0.2.2"
         },
         {
-          "repo": "viva-readdy",
-          "ref": "0.1.0"
-        },
-        {
-          "repo": "viva-tstmd",
-          "ref": "0.1.0"
-        },
-        {
-          "repo": "viva-grammar",
-          "ref": "0.1.0"
-        },
-        {
-          "repo": "viva-equilibrator",
-          "ref": "0.1.0"
-        },
-        {
-          "repo": "viva-medyan",
+          "repo": "viva-comets",
           "ref": "0.1.0"
         }
       ],
       "studies": [
-        "membrane-deflation",
-        "membrane-demo",
-        "membrane-patch",
+        "tstmd-contraction-reorientation",
+        "tstmd-network-connectivity",
         "exponential-decay",
-        "toggle-switch",
-        "mapk-brs-basics",
-        "bond-network-demo",
-        "bond-network-with-viz",
-        "reaction-diffusion",
-        "moving-boundary",
-        "poisson-validation",
-        "complex-geometry",
-        "mesh-convergence",
-        "navier-stokes",
-        "transient-diffusion",
-        "gg-01-differential-adhesion-sorting",
+        "membrane-deflation",
+        "membrane-patch",
+        "membrane-demo",
+        "lj-nve-demo",
+        "lj-nve-demo-with-viz",
         "gg-02-sign-and-temperature-controls",
+        "gg-01-differential-adhesion-sorting",
+        "network-demo-with-viz",
+        "network-demo",
+        "mapk-brs-basics",
+        "vent-feasibility-gate",
+        "hypoxia-motility",
         "decay-with-viz",
         "steady-state",
         "lotka-volterra",
-        "lj-nve-demo",
-        "lj-nve-demo-with-viz",
-        "dfba-textbook-with-viz",
-        "dfba-textbook-demo",
-        "repressilator-steady-state",
-        "readdy-demo",
         "readdy-demo-with-viz",
-        "tstmd-contraction-reorientation",
-        "tstmd-network-connectivity",
-        "hypoxia-motility",
-        "vent-feasibility-gate",
-        "network-demo",
-        "network-demo-with-viz"
+        "readdy-demo",
+        "complex-geometry",
+        "mesh-convergence",
+        "moving-boundary",
+        "transient-diffusion",
+        "poisson-validation",
+        "navier-stokes",
+        "reaction-diffusion",
+        "bond-network-with-viz",
+        "bond-network-demo",
+        "toggle-switch",
+        "repressilator-steady-state",
+        "dfba-textbook-demo",
+        "dfba-textbook-with-viz"
       ],
       "investigations": [
-        "mem3dg",
+        "tstmd",
         "amici",
-        "maboss",
-        "reactive-system",
-        "caspule",
-        "fenics",
+        "mem3dg",
+        "lammps",
         "artistoo",
+        "medyan",
+        "reactive-system",
+        "equilibrator",
+        "grammar",
         "tellurium",
         "simbio",
-        "lammps",
-        "comets",
-        "copasi",
         "readdy",
-        "tstmd",
-        "grammar",
-        "equilibrator",
-        "medyan"
+        "fenics",
+        "caspule",
+        "maboss",
+        "copasi",
+        "comets"
       ]
     },
     {
@@ -3205,7 +3205,7 @@
     {
       "slug": "viva-smoldyn",
       "name": "viva-smoldyn",
-      "kind": "workspace",
+      "kind": "hybrid",
       "published": true,
       "dashboard_url": "https://vivarium-collective.github.io/viva-smoldyn",
       "source": "https://github.com/vivarium-collective/viva-smoldyn",
@@ -3238,9 +3238,9 @@
       ],
       "simulator_refs": [],
       "studies": [
-        "smoldyn-enzyme-kinetics",
+        "smoldyn-crowding",
         "smoldyn-dimerization",
-        "smoldyn-crowding"
+        "smoldyn-enzyme-kinetics"
       ],
       "investigations": [
         "smoldyn-simularium"
@@ -3430,7 +3430,7 @@
     {
       "slug": "viva-tumor-tcell",
       "name": "viva-tumor-tcell",
-      "kind": "workspace",
+      "kind": "hybrid",
       "published": true,
       "dashboard_url": "https://viva-tumor-tcell.vivaworkbench.org",
       "source": "https://github.com/vivarium-collective/viva-tumor-tcell",
@@ -3464,9 +3464,9 @@
       "simulator_refs": [],
       "studies": [
         "phenotype-conversion",
+        "tcell-exhaustion",
         "efficacy-at-scale",
         "killing-assay-cytotoxicity",
-        "tcell-exhaustion",
         "tumor-microenvironment"
       ],
       "investigations": [
@@ -3476,7 +3476,7 @@
     {
       "slug": "viva-vcell-fvsolver",
       "name": "viva-vcell-fvsolver",
-      "kind": "workspace",
+      "kind": "hybrid",
       "published": true,
       "dashboard_url": "https://vivarium-collective.github.io/viva-vcell-fvsolver/workbench",
       "source": "https://github.com/vivarium-collective/viva-vcell-fvsolver",
