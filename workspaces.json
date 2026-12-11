@@ -120,6 +120,50 @@
         "multicellularity",
         "tissue"
       ]
+    },
+    {
+      "slug": "meta-modelers-guide",
+      "name": "Meta-Modelers' Guide",
+      "description": "Worked model-composition examples behind the Meta-Modeler's Guide, as runnable studies.",
+      "subdomain": "meta-modelers-guide.vivaworkbench.org",
+      "data": "https://vivarium-collective.github.io/meta-modelers-guide/workbench",
+      "tags": [
+        "composition",
+        "methods"
+      ]
+    },
+    {
+      "slug": "viva-sbml-decomposition",
+      "name": "SBML Decomposition",
+      "description": "Decomposing published SBML models into reusable process-bigraph composites.",
+      "subdomain": "viva-sbml-decomposition.vivaworkbench.org",
+      "data": "https://vivarium-collective.github.io/viva-sbml-decomposition/workbench",
+      "tags": [
+        "SBML",
+        "composition"
+      ]
+    },
+    {
+      "slug": "viva-pde-particle",
+      "name": "PDE–Particle Methods",
+      "description": "Reaction–diffusion PDE and particle-based spatial simulation methods.",
+      "subdomain": "viva-pde-particle.vivaworkbench.org",
+      "data": "https://vivarium-collective.github.io/viva-pde-particle/workbench",
+      "tags": [
+        "spatial",
+        "methods"
+      ]
+    },
+    {
+      "slug": "viva-munk-studies",
+      "name": "Munk Studies",
+      "description": "Bacterial growth, chemotaxis, and surface-attachment studies (viva-munk).",
+      "subdomain": "viva-munk-studies.vivaworkbench.org",
+      "data": "https://vivarium-collective.github.io/viva-munk-studies/workbench",
+      "tags": [
+        "microbial",
+        "chemotaxis"
+      ]
     }
   ]
 }
