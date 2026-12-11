@@ -1,0 +1,15 @@
+# Repositories to EXCLUDE from the directory even when the catalog lists them as
+# published workspaces (demos, test fixtures, duplicates, or a deliberate hold).
+# The directory is open by default, so this is the curation lever for the public
+# front page. Matched case-insensitively.
+#
+# `slugs` — by repository name (the directory slug)
+# `repos` — by "owner/repo" when the slug alone is ambiguous
+slugs:
+  - discovery-showcase       # engine/skill demo, not a standalone workspace
+  - viva-showcase            # publishing demo fixture
+  - viva-pennylane-data-reuploading   # niche quantum-ML, no description
+  - viva-hybrid              # labeled "Trial" — pure-Rust hybrid engine
+  - viva-composite-nfsim-caspule      # one-off composite demo
+  - viva-vcell-fvsolver      # a solver wrapper, more engine than workspace
+repos: []

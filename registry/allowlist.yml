@@ -1,0 +1,17 @@
+# Optional owner filter for the vivaworkbench.org directory.
+#
+# The directory is a VIEW over the viva-catalog ecosystem ledger: every repo the
+# catalog tags `kind: workspace` with a reachable published bundle is listed
+# automatically (open by default). The catalog already gates discovery to the
+# ecosystem (the `viva-marketplace` topic), so this file is an EXTRA restriction,
+# not the primary gate.
+#
+#   - Leave both lists empty  -> fully open: list every published workspace the
+#     catalog knows about (minus denylist / opt-outs).
+#   - Populate them           -> restrict the directory to these owners only.
+#
+# Listed here = vivarium-collective, matching the catalog's own scope today. Add a
+# GitHub org or login to let their published workspaces onto the directory.
+orgs:
+  - vivarium-collective
+users: []

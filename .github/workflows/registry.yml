@@ -1,0 +1,59 @@
+# Rebuild the vivaworkbench.org workspace directory as a view over the viva-catalog
+# ecosystem ledger.
+#
+# Sources (see registry/): pins.yml (curated, always kept) + every ledger entry the
+# catalog tags `kind: workspace` with a reachable published bundle (open by default),
+# minus denylist.yml and `hub.publish:false` opt-outs. The catalog (viva-catalog) is
+# the single discovery engine; this job just reads its published ecosystem-index.json
+# and maps the workspace subset into the directory shape.
+#
+# Triggers:
+#   - schedule     : the safety-net rebuild (every 3h), so a newly-published
+#                    workspace appears without anyone doing anything.
+#   - repository_dispatch (type: publish): the "instant push" — a workspace repo (or
+#                    viva-catalog) fires this to refresh the directory immediately.
+#   - workflow_dispatch: a manual "refresh now" button.
+#
+# The job regenerates workspaces.json and commits only when it actually changed;
+# Pages (main root) then redeploys the directory.
+name: Rebuild workspace registry
+
+on:
+  schedule:
+    - cron: "41 */3 * * *"   # every 3h at :41 past
+  workflow_dispatch:
+  repository_dispatch:
+    types: [publish]
+
+concurrency:
+  group: registry
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Rebuild workspaces.json (view over the viva-catalog ledger)
+        run: python scripts/build_registry.py --write
+      - name: Commit if changed
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- workspaces.json; then
+            echo "directory unchanged — nothing to commit"
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add workspaces.json
+          git commit -m "registry: refresh directory from self-published repos (automated)"
+          git push origin HEAD:main
+          echo "directory updated and pushed"
