@@ -229,6 +229,12 @@
   .ex-card.n-reuses { border-color: #2f7dd1; box-shadow: 0 0 0 1px #2f7dd1; }
   .ex-card.n-usedby { border-color: #d98a1f; box-shadow: 0 0 0 1px #d98a1f; }
   .ex-card.n-sim { border-color: #2e9d6a; box-shadow: 0 0 0 1px #2e9d6a; }
+  .ex-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; list-style: none; margin: 0 0 16px; padding: 0; }
+  .ex-leg { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--muted); }
+  .ex-leg::before { content: ""; width: 11px; height: 11px; border-radius: 3px; flex: none; }
+  .ex-leg.n-reuses::before { background: #2f7dd1; }
+  .ex-leg.n-usedby::before { background: #d98a1f; }
+  .ex-leg.n-sim::before { background: #2e9d6a; }
   /* Build view */
   .bd-card { background: var(--surface); border: 1px solid var(--line); border-radius: 13px; padding: 18px 20px; margin: 0 0 14px; }
   .bd-card h3 { margin: 0 0 6px; font-size: 1rem; }

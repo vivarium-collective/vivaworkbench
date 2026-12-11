@@ -337,7 +337,12 @@ function renderExplore(root, state) {
     var repos = d.ecosystem && d.ecosystem.repos;
     if (!repos || !repos.length) { sec.innerHTML = '<p class="ws-empty">Ecosystem data unavailable.</p>'; return; }
     var g = groupByKind(repos);
-    sec.innerHTML = '<p class="ex-hint">Select a repo to highlight what it reuses and what reuses it.</p>'
+    sec.innerHTML = '<p class="ex-hint">Select a repo to highlight how it connects to the rest of the ecosystem.</p>'
+      + '<ul class="ex-legend">'
+      +   '<li class="ex-leg n-reuses">reuses</li>'
+      +   '<li class="ex-leg n-usedby">used by</li>'
+      +   '<li class="ex-leg n-sim">pins simulator</li>'
+      + '</ul>'
       + KINDS.filter(function (k) { return g[k].length; }).map(function (k) {
         return '<div class="ex-group"><div class="ws-head"><h2>' + KIND_TITLE[k] + '</h2><span class="ws-count">' + g[k].length + '</span></div>'
           + '<div class="ex-grid">' + g[k].map(exploreCard).join("") + '</div></div>';
