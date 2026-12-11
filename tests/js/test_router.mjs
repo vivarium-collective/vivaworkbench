@@ -1,9 +1,10 @@
 import { routeFromHash, loadData } from "../../app.js";
 import assert from "node:assert";
 assert.equal(routeFromHash("#/methods"), "methods");
+assert.equal(routeFromHash("#/explore"), "explore");
 assert.equal(routeFromHash("#/workspaces"), "workspaces");
-assert.equal(routeFromHash(""), "explore");          // default-safe
-assert.equal(routeFromHash("#/nonsense"), "explore");
+assert.equal(routeFromHash(""), "workspaces");       // default-safe
+assert.equal(routeFromHash("#/nonsense"), "workspaces");
 // loadData tolerates a failed ecosystem.json fetch (first-deploy / offline)
 const fakeFetch = (u) => u.includes("ecosystem")
   ? Promise.reject(new Error("404"))

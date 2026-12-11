@@ -1,5 +1,5 @@
 /* Vivarium Workbench hub shell: hash router + one data-load + per-view renderers.
-   Routes: #/explore (default) · #/methods · #/workspaces · #/build.
+   Routes: #/workspaces (default) · #/explore · #/methods · #/build.
    The Workspaces view is the published-workspaces directory (unchanged behavior):
    search, tag filter, expandable rows, lazy per-workspace detail fetch. A row links
    to the clean shareable pretty path /<slug> (resolved by 404.html → /app/?ws=<slug>);
@@ -7,11 +7,11 @@
    = one entry in workspaces.json; no change here.
    Pure functions are exported so they can be tested in node without a DOM. */
 
-export const ROUTES = ["explore", "methods", "workspaces", "build"];
+export const ROUTES = ["workspaces", "explore", "methods", "build"];
 
 export function routeFromHash(hash) {
   var m = /^#\/?([a-z]+)/.exec(String(hash || ""));
-  return m && ROUTES.indexOf(m[1]) >= 0 ? m[1] : "explore";
+  return m && ROUTES.indexOf(m[1]) >= 0 ? m[1] : "workspaces";
 }
 
 // One load of both data files. ecosystem.json is optional (first deploy / offline):
