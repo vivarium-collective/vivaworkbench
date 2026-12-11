@@ -119,13 +119,19 @@ grows; (C) a full catalog data-app — most build, least "sleek landing."
 
 ### Layer 1 — viva-catalog: `derive_kind` gains `hybrid` (ONLY this)
 
-> **Correction after builder review (2026-12-11):** an earlier draft claimed the
-> catalog "already resolves `dashboard_url`" and should "expose `published`."
-> **Both are false against the live ledger:** 0 of 92 entries carry
-> `dashboard_url` or `published`, and `build_ecosystem_index.py` does no
-> dashboard probing — it is a pure static scanner, and the non-goals say it stays
-> one. So **the catalog change is exactly one thing: the new `hybrid` branch in
-> `derive_kind`.** All reachability/`published` logic lives hub-side (Layer 2).
+> **Correction (2026-12-11, after implementation):** an earlier draft claimed the
+> catalog "already resolves `dashboard_url`" for the hub to read. The ground truth
+> (verified on `origin/main`): `build_ecosystem_index.py` **does** probe
+> `dashboard_url` — but only for `kind == "workspace"`, and the **published ledger
+> carries 0/92 `dashboard_url` values** because those CI-side probes come back
+> empty. So the hub cannot rely on the catalog's `dashboard_url`; it computes
+> `published`/`dashboard_url` **authoritatively hub-side** (Layer 2). The catalog
+> change in this layer is therefore just two things: the new `hybrid` branch in
+> `derive_kind`, **and** extending the existing `dashboard_url` guard at
+> `build_repo_entry` from `kind == "workspace"` to `kind in ("workspace","hybrid")`
+> so hybrids don't lose their (catalog-side) `dashboard_url` on the next regen.
+> (An interim builder-check, reading a stale local checkout, wrongly reported the
+> catalog does no probing — corrected here.)
 
 `derive_kind(counts, steps)` currently returns `workspace` when studies exist,
 else `simulator` when simulation artifacts exist, else `other`. Change: when a
