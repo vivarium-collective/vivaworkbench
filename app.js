@@ -39,8 +39,8 @@ function renderWorkspaces(root, state) {
   root.innerHTML =
     '<section id="workspaces">'
     + '<input class="ws-search" id="ws-search" type="search" autocomplete="off" spellcheck="false"'
-    + ' placeholder="Search workspaces, studies, simulators…"'
-    + ' aria-label="Search workspaces, studies, and simulators" disabled>'
+    + ' placeholder="Search workspaces…"'
+    + ' aria-label="Search workspaces" disabled>'
     + '<div class="ws-head"><h2>Published workspaces</h2><span class="ws-count" id="ws-count"></span></div>'
     + '<div class="ws-list" id="ws-list" hidden></div>'
     + '<p class="ws-empty" id="ws-empty">Loading…</p>'
@@ -243,19 +243,37 @@ export function aggregateStudies(repos) {
   return out;
 }
 
+export function filterStudies(items, query) {
+  var q = String(query || "").trim().toLowerCase();
+  if (!q) return items;
+  return items.filter(function (it) {
+    return String(it.title).toLowerCase().indexOf(q) >= 0 || String(it.workspace).toLowerCase().indexOf(q) >= 0;
+  });
+}
+
 function renderStudies(host, state) {
   state.then(function (d) {
     if (!host.isConnected || !d || !d.ecosystem) return;
     var items = aggregateStudies(d.ecosystem.repos);
     if (!items.length) return;
-    host.innerHTML = '<div class="ws-head"><h2>Studies &amp; Investigations</h2><span class="ws-count">'
-      + items.length + '</span></div><div class="ws-list">'
-      + items.map(function (it) {
-        var link = it.href ? '<a class="st-open" href="' + esc(it.href) + '" target="_blank" rel="noopener">open workspace \u2192</a>' : "";
+    host.innerHTML = '<div class="ws-head"><h2>Studies &amp; Investigations</h2><span class="ws-count" id="st-count"></span></div>'
+      + '<input class="ws-search st-search" type="search" autocomplete="off" spellcheck="false"'
+      + ' placeholder="Search studies &amp; investigations\u2026" aria-label="Search studies and investigations">'
+      + '<div class="ws-list" id="st-list"></div>';
+    var listEl = host.querySelector("#st-list"), countEl = host.querySelector("#st-count"), inputEl = host.querySelector(".st-search");
+    function paint() {
+      var shown = filterStudies(items, inputEl.value);
+      countEl.textContent = shown.length === items.length ? String(items.length) : shown.length + " of " + items.length;
+      listEl.innerHTML = shown.length ? shown.map(function (it) {
+        var link = it.href ? '<a class="st-open" href="' + esc(it.href) + '" target="_blank" rel="noopener" aria-label="'
+          + esc("Open workspace " + it.workspace + " (for " + it.title + ")") + '">open workspace \u2192</a>' : "";
         return '<div class="st-row"><span class="st-title">' + esc(it.title) + '</span>'
           + '<span class="st-kind st-' + it.kind + '">' + it.kind + '</span>'
           + '<span class="st-ws">' + esc(it.workspace) + '</span>' + link + '</div>';
-      }).join("") + '</div>';
+      }).join("") : '<p class="ws-empty">No studies match.</p>';
+    }
+    inputEl.addEventListener("input", paint);
+    paint();
   });
 }
 
