@@ -164,6 +164,126 @@
         "microbial",
         "chemotaxis"
       ]
+    },
+    {
+      "slug": "CRM-FBA",
+      "name": "CRM-FBA",
+      "description": "Consumer Resource Model-coupled dynamic Flux Balance Analysis as process-bigraph composite simulations.",
+      "subdomain": "CRM-FBA.vivaworkbench.org",
+      "data": "https://vivarium-collective.github.io/CRM-FBA/workbench",
+      "tags": []
+    },
+    {
+      "slug": "spatio-flux-studies",
+      "name": "spatio-flux-studies",
+      "description": "Studies and investigations for spatio-flux — the scientific workspace pinning the spatio-flux simulator package (inverted sim/studies split, mirrors viva-munk-studies).",
+      "subdomain": "spatio-flux-studies.vivaworkbench.org",
+      "data": "https://vivarium-collective.github.io/spatio-flux-studies/workbench",
+      "tags": []
+    },
+    {
+      "slug": "viva-bbe-systems",
+      "name": "viva-bbe-systems",
+      "description": "Minimal brain-body-environment models reproduced as runnable process-bigraph composites",
+      "subdomain": "viva-bbe-systems.vivaworkbench.org",
+      "data": "https://vivarium-collective.github.io/viva-bbe-systems/workbench",
+      "tags": []
+    },
+    {
+      "slug": "viva-biofilm",
+      "name": "viva-biofilm",
+      "description": "Rust implementation of individual-based biofilm framework, for vivarium workspaces.",
+      "subdomain": "viva-biofilm.vivaworkbench.org",
+      "data": "https://vivarium-collective.github.io/viva-biofilm/workbench",
+      "tags": []
+    },
+    {
+      "slug": "viva-bioreactordesign-studies",
+      "name": "viva-bioreactordesign-studies",
+      "description": "Studies and investigations for viva-bioreactordesign (BiRD bioreactor engine); the simulator is the pinned viva-bioreactordesign package. bird-transport: cell-engine coupling for v2ecoli mbp.",
+      "subdomain": "viva-bioreactordesign-studies.vivaworkbench.org",
+      "data": "https://vivarium-collective.github.io/viva-bioreactordesign-studies/workbench",
+      "tags": []
+    },
+    {
+      "slug": "viva-chaste-studies",
+      "name": "viva-chaste-studies",
+      "description": "Studies and investigations for viva-chaste (Chaste cell-based engine); the simulator is the pinned pbg-chaste package. Osborne-2017 cell-based-comparison reproduction.",
+      "subdomain": "viva-chaste-studies.vivaworkbench.org",
+      "data": "https://vivarium-collective.github.io/viva-chaste-studies/workbench",
+      "tags": []
+    },
+    {
+      "slug": "viva-composite-nfsim-caspule",
+      "name": "viva-composite-nfsim-caspule",
+      "description": "Process-bigraph composite: CASPULE bond-aware MD coupled to NFSim rule-based kinetics through a configurable observable detector that converts spatial bond clusters into non-spatial species counts.",
+      "subdomain": "viva-composite-nfsim-caspule.vivaworkbench.org",
+      "data": "https://vivarium-collective.github.io/viva-composite-nfsim-caspule/workbench",
+      "tags": []
+    },
+    {
+      "slug": "viva-compucell3d-studies",
+      "name": "viva-compucell3d-studies",
+      "description": "Studies and investigations for viva-compucell3d (CompuCell3D cellular-Potts engine); the simulator is the pinned viva-compucell3d package. CPM demonstrations: sorting, chemotaxis, growth, invasion.",
+      "subdomain": "viva-compucell3d-studies.vivaworkbench.org",
+      "data": "https://vivarium-collective.github.io/viva-compucell3d-studies/workbench",
+      "tags": []
+    },
+    {
+      "slug": "viva-dynamic-networks",
+      "name": "viva-dynamic-networks",
+      "description": "Dynamic networks as process-bigraph reactions: a catalog of network-reconfiguring rules + SBML reactors on evolving networks",
+      "subdomain": "viva-dynamic-networks.vivaworkbench.org",
+      "data": "https://vivarium-collective.github.io/viva-dynamic-networks/workbench",
+      "tags": []
+    },
+    {
+      "slug": "viva-hybrid",
+      "name": "viva-hybrid",
+      "description": "Trial: pure-Rust hybrid ODE/SSA engine (SBML + partition metadata) vs Python baselines",
+      "subdomain": "viva-hybrid.vivaworkbench.org",
+      "data": "https://vivarium-collective.github.io/viva-hybrid/workbench",
+      "tags": []
+    },
+    {
+      "slug": "viva-iirabm",
+      "name": "viva-iirabm",
+      "description": "Process-bigraph wrapper for the An & Cockrell IIRABM; reproduces the 2018 sepsis-controllability paper (PLoS Comput Biol e1005876)",
+      "subdomain": "viva-iirabm.vivaworkbench.org",
+      "data": "https://viva-iirabm.vivaworkbench.org",
+      "tags": []
+    },
+    {
+      "slug": "viva-membrane-actin-composite",
+      "name": "viva-membrane-actin-composite",
+      "description": "Process-bigraph composite: pbg-mem3dg + pbg-readdy as a Brownian ratchet (actin pushing on membrane, closed-loop)",
+      "subdomain": "viva-membrane-actin-composite.vivaworkbench.org",
+      "data": "https://vivarium-collective.github.io/viva-membrane-actin-composite/workbench",
+      "tags": []
+    },
+    {
+      "slug": "viva-multiscale-nfkb",
+      "name": "viva-multiscale-nfkb",
+      "description": "Multiscale process-bigraph composite: Boolean cell fate (MaBoSS), NF-kB kinetics (Lipniacki 2004, Tellurium), extracellular TNF field (viva-pde-particle)",
+      "subdomain": "viva-multiscale-nfkb.vivaworkbench.org",
+      "data": "https://vivarium-collective.github.io/viva-multiscale-nfkb/workbench",
+      "tags": []
+    },
+    {
+      "slug": "viva-pennylane-data-reuploading",
+      "name": "viva-pennylane-data-reuploading",
+      "description": "",
+      "subdomain": "viva-pennylane-data-reuploading.vivaworkbench.org",
+      "data": "https://vivarium-collective.github.io/viva-pennylane-data-reuploading/workbench",
+      "tags": []
+    },
+    {
+      "slug": "viva-vcell-fvsolver",
+      "name": "viva-vcell-fvsolver",
+      "description": "process-bigraph wrapper around pyvcell / pyvcell-fvsolver — VCell's finite-volume 3D reaction-diffusion PDE solver as a PBG Process",
+      "subdomain": "viva-vcell-fvsolver.vivaworkbench.org",
+      "data": "https://vivarium-collective.github.io/viva-vcell-fvsolver/workbench",
+      "tags": []
     }
   ]
 }

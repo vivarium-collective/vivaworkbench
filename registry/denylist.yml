@@ -1,8 +1,11 @@
-# Repositories to EXCLUDE from auto-discovery even when they are otherwise eligible
-# (abuse, spam, broken, or a deliberate hold). A denylisted repo is dropped from the
-# directory on the next registry rebuild. Entries are matched case-insensitively.
+# Repositories to EXCLUDE from the directory even when the catalog lists them as
+# published workspaces (demos, test fixtures, duplicates, or a deliberate hold).
+# The directory is open by default, so this is the curation lever for the public
+# front page. Matched case-insensitively.
 #
-# `slugs`  — by repository name (the directory slug), e.g. "viva-example"
-# `repos`  — by "owner/repo" when the slug alone is ambiguous
-slugs: []
+# `slugs` — by repository name (the directory slug)
+# `repos` — by "owner/repo" when the slug alone is ambiguous
+slugs:
+  - discovery-showcase       # engine/skill demo, not a standalone workspace
+  - viva-showcase            # publishing demo fixture
 repos: []

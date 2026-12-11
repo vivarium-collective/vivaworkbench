@@ -1,14 +1,17 @@
-# Rebuild the vivaworkbench.org workspace directory from self-published repos.
+# Rebuild the vivaworkbench.org workspace directory as a view over the viva-catalog
+# ecosystem ledger.
 #
-# Sources (see registry/): pins.yml (curated, always kept) + auto-discovery of
-# repos that carry the `vivaworkbench` GitHub topic AND whose owner is in
-# allowlist.yml AND that have a reachable published bundle, minus denylist.yml.
+# Sources (see registry/): pins.yml (curated, always kept) + every ledger entry the
+# catalog tags `kind: workspace` with a reachable published bundle (open by default),
+# minus denylist.yml and `hub.publish:false` opt-outs. The catalog (viva-catalog) is
+# the single discovery engine; this job just reads its published ecosystem-index.json
+# and maps the workspace subset into the directory shape.
 #
 # Triggers:
-#   - schedule     : the safety-net crawl (every 3h), so a newly-tagged repo
-#                    appears without anyone doing anything.
-#   - repository_dispatch (type: publish): the "instant push" — a workspace repo
-#                    fires this from its own publish workflow to refresh immediately.
+#   - schedule     : the safety-net rebuild (every 3h), so a newly-published
+#                    workspace appears without anyone doing anything.
+#   - repository_dispatch (type: publish): the "instant push" — a workspace repo (or
+#                    viva-catalog) fires this to refresh the directory immediately.
 #   - workflow_dispatch: a manual "refresh now" button.
 #
 # The job regenerates workspaces.json and commits only when it actually changed;
@@ -39,9 +42,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pyyaml
-      - name: Rebuild workspaces.json
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Rebuild workspaces.json (view over the viva-catalog ledger)
         run: python scripts/build_registry.py --write
       - name: Commit if changed
         run: |

@@ -1,21 +1,25 @@
 #!/usr/bin/env python3
-"""Rebuild workspaces.json for the vivaworkbench.org directory.
+"""Rebuild workspaces.json — the vivaworkbench.org directory — as a view over the
+viva-catalog ecosystem ledger.
 
-Self-publish model: a repository appears in the directory when it carries the
-GitHub topic ``vivaworkbench``, its owner is listed in ``registry/allowlist.yml``,
-and it has a reachable published read-only bundle at
-``https://<owner>.github.io/<repo>/workbench``. Curated entries in
-``registry/pins.yml`` are always kept; ``registry/denylist.yml`` excludes repos.
+The ecosystem catalog (viva-catalog) is the single discovery engine: it crawls the
+org by the ``viva-marketplace`` topic and publishes ``ecosystem-index.json``, tagging
+each repo ``kind: workspace`` vs ``simulator`` and recording each workspace's
+``dashboard_url`` (its published read-only bundle). The directory is the SUBSET of
+that ledger that is a published workspace — open by default:
 
-The final directory = pins (verbatim, in order) + discovered (deduped by slug,
-a pin always wins), minus the denylist.
+    directory = pins (curated, always kept)
+              + every ledger `kind: workspace` with a reachable `dashboard_url`
+              - denylist / `hub.publish: false` opt-out
+    (deduped by slug; a pin always wins)
 
-SECURITY — owner-supplied metadata is display-only and sanitized. The things that
-decide *where the hub points* — ``slug``, ``data`` (bundle URL) and ``subdomain``
-— are DERIVED from the repository identity, never read from the repo's own
-``hub.json``. So a crafted ``hub.json`` can at worst change the shown name/blurb/
-tags/avatar (all length-capped and markup-stripped), never redirect a listing to
-an arbitrary origin.
+So a repo is listed automatically once it's a published workspace in the catalog —
+no extra topic, no opt-in form. It opts OUT with ``hub: { publish: false }`` in its
+workspace.yaml (baked into the bundle's hub.json) or via registry/denylist.yml.
+
+SECURITY — ``slug``, ``data`` (bundle URL) and ``subdomain`` are DERIVED from the
+repo identity / the catalog's resolved URL, never from the repo's own hub.json, so a
+crafted hub.json can only change the shown name/blurb/tags/avatar (all sanitized).
 
 Usage:
     python scripts/build_registry.py             # dry-run: print the diff, write nothing
@@ -27,10 +31,9 @@ from __future__ import annotations
 import argparse
 import difflib
 import json
+import os
 import re
-import subprocess
 import sys
-import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -39,38 +42,24 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 REG = ROOT / "registry"
 OUT = ROOT / "workspaces.json"
-TOPIC = "vivaworkbench"
 
-# Display-text caps (sanitization).
-NAME_CAP = 60
-DESC_CAP = 240
-TAG_CAP = 24
-MAX_TAGS = 6
+# The catalog's published ledger (override for testing via VIVA_CATALOG_LEDGER).
+LEDGER_URL = os.environ.get(
+    "VIVA_CATALOG_LEDGER",
+    "https://vivarium-collective.github.io/viva-catalog/ecosystem-index.json",
+)
+
+NAME_CAP, DESC_CAP, TAG_CAP, MAX_TAGS = 60, 240, 24, 6
 HTTP_TIMEOUT = 12
-
-# Canonical entry key order, matching the hand-written file.
 KEY_ORDER = ["slug", "name", "description", "subdomain", "data", "avatar", "tags"]
 
 
-# ── small IO helpers ────────────────────────────────────────────────────────
-def gh_api(path: str) -> dict:
-    """GET a GitHub API path via the gh CLI (authenticated by GH_TOKEN in CI)."""
-    out = subprocess.run(
-        ["gh", "api", "-H", "Accept: application/vnd.github+json", path],
-        capture_output=True, text=True,
-    )
-    if out.returncode != 0:
-        raise RuntimeError(f"gh api {path} failed: {out.stderr.strip()}")
-    return json.loads(out.stdout or "{}")
-
-
-def fetch_json(url: str) -> dict | None:
+# ── IO helpers ──────────────────────────────────────────────────────────────
+def fetch_json(url: str) -> dict | list | None:
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "vivaworkbench-registry"})
         with urllib.request.urlopen(req, timeout=HTTP_TIMEOUT) as r:
-            if r.status != 200:
-                return None
-            return json.loads(r.read().decode("utf-8"))
+            return json.loads(r.read().decode("utf-8")) if r.status == 200 else None
     except Exception:
         return None
 
@@ -85,10 +74,21 @@ def url_ok(url: str) -> bool:
         return False
 
 
+def resolve_dashboard_url(owner: str, repo: str) -> str:
+    """Fallback resolver (mirrors viva-catalog) for when the ledger entry predates the
+    `dashboard_url` field. Returns the first reachable published-bundle base, or ""."""
+    for base in (f"https://{repo}.vivaworkbench.org",
+                 f"https://{owner}.github.io/{repo}/workbench",
+                 f"https://{owner}.github.io/{repo}"):
+        if url_ok(base + "/api/workspace.json"):
+            return base
+    return ""
+
+
 # ── sanitization ────────────────────────────────────────────────────────────
 _CTRL = re.compile(r"[\x00-\x1f\x7f]")
 _TAGS = re.compile(r"<[^>]*>")
-_MDLINK = re.compile(r"\[([^\]]+)\]\([^)]*\)")  # [text](url) -> text
+_MDLINK = re.compile(r"\[([^\]]+)\]\([^)]*\)")
 _WS = re.compile(r"\s+")
 
 
@@ -98,21 +98,18 @@ def clean_text(s: object, cap: int) -> str:
     s = _TAGS.sub("", s)
     s = _CTRL.sub(" ", s)
     s = _WS.sub(" ", s).strip().strip("#*_`").strip()
-    if len(s) > cap:
-        s = s[: cap - 1].rstrip() + "…"
-    return s
+    return (s[: cap - 1].rstrip() + "…") if len(s) > cap else s
 
 
 def clean_tags(tags: object) -> list[str]:
-    if not isinstance(tags, (list, tuple)):
-        return []
     out: list[str] = []
-    for t in tags:
-        t = clean_text(t, TAG_CAP).lower()
-        if t and t != TOPIC and t not in out:
-            out.append(t)
-        if len(out) >= MAX_TAGS:
-            break
+    if isinstance(tags, (list, tuple)):
+        for t in tags:
+            t = clean_text(t, TAG_CAP).lower()
+            if t and t not in out:
+                out.append(t)
+            if len(out) >= MAX_TAGS:
+                break
     return out
 
 
@@ -126,55 +123,55 @@ def load_yaml(name: str) -> dict:
     return (yaml.safe_load(p.read_text(encoding="utf-8")) or {}) if p.exists() else {}
 
 
-# ── discovery ───────────────────────────────────────────────────────────────
-def discover() -> list[dict]:
-    """All topic-tagged repos owned by an allowlisted org/user (deduped)."""
-    allow = load_yaml("allowlist.yml")
-    scopes = [f"org:{o}" for o in (allow.get("orgs") or [])]
-    scopes += [f"user:{u}" for u in (allow.get("users") or [])]
-    seen: dict[str, dict] = {}
-    for scope in scopes:
-        q = f"{scope} topic:{TOPIC}"
-        page = 1
-        while True:
-            res = gh_api(f"search/repositories?q={urllib.parse.quote(q)}&per_page=100&page={page}")
-            items = res.get("items") or []
-            for it in items:
-                seen[it["full_name"].lower()] = it
-            if len(items) < 100:
-                break
-            page += 1
-    return list(seen.values())
+def owner_repo(source: str) -> tuple[str, str]:
+    s = re.sub(r"\.git$", "", (source or "").rstrip("/"))
+    parts = s.split("/")
+    return (parts[-2], parts[-1]) if len(parts) >= 2 else ("vivarium-collective", s)
 
 
-def build_entry(repo_item: dict) -> dict | None:
-    owner = repo_item["owner"]["login"]
-    repo = repo_item["name"]
-    bundle = f"https://{owner}.github.io/{repo}/workbench"
+# ── build ───────────────────────────────────────────────────────────────────
+def ledger_entries() -> list[dict]:
+    data = fetch_json(LEDGER_URL)
+    if data is None:
+        raise RuntimeError(f"could not fetch catalog ledger: {LEDGER_URL}")
+    if isinstance(data, dict):
+        data = data.get("repos") or data.get("modules") or data.get("entries") or []
+    return data
 
-    # Owner metadata (optional, display-only). hub.json is the owner's richer block;
-    # workspace.json is what every bundle already ships.
-    hub = fetch_json(f"{bundle}/hub.json") or {}
-    if hub.get("publish") is False:   # explicit opt-out wins over the topic
+
+def build_entry(led: dict, allow: dict) -> dict | None:
+    if led.get("kind") != "workspace":
         return None
-    ws = fetch_json(f"{bundle}/api/workspace.json")
-    if ws is None:                    # no reachable published bundle -> not listable yet
-        return None
+    owner, repo = owner_repo(led.get("source") or led.get("homepage") or "")
 
-    name = clean_text(hub.get("name") or ws.get("name") or prettify(repo), NAME_CAP) or prettify(repo)
-    desc = clean_text(hub.get("blurb") or ws.get("description") or repo_item.get("description"), DESC_CAP)
-    tags = clean_tags(hub.get("tags") or repo_item.get("topics"))
+    orgs = {o.lower() for o in (allow.get("orgs") or [])}
+    users = {u.lower() for u in (allow.get("users") or [])}
+    if (orgs or users) and owner.lower() not in orgs and owner.lower() not in users:
+        return None  # allowlist is enforced only when non-empty (empty = open)
+
+    data = led.get("dashboard_url") or resolve_dashboard_url(owner, repo)
+    if not data:
+        return None  # no reachable published bundle -> not listable yet
+
+    hub = fetch_json(f"{data}/hub.json") or {}
+    if hub.get("publish") is False:          # explicit opt-out
+        return None
+    ws = fetch_json(f"{data}/api/workspace.json") or {}
+
+    name = clean_text(hub.get("name") or led.get("name") or ws.get("name") or prettify(repo),
+                      NAME_CAP) or prettify(repo)
+    desc = clean_text(hub.get("blurb") or led.get("description") or ws.get("description"),
+                      DESC_CAP)
+    tags = clean_tags(hub.get("tags") or led.get("tags"))
 
     entry = {
         "slug": repo,
         "name": name,
         "description": desc,
-        "subdomain": f"{repo}.vivaworkbench.org",   # marker for future DNS; data wins today
-        "data": bundle,                              # DERIVED, never owner-supplied
+        "subdomain": f"{repo}.vivaworkbench.org",
+        "data": data,                          # catalog-resolved, never owner-supplied
         "tags": tags,
     }
-
-    # Avatar: only a repo-relative path, resolved to a raw.githubusercontent URL we build.
     av = hub.get("avatar")
     if isinstance(av, str) and av and "://" not in av and ".." not in av:
         raw = f"https://raw.githubusercontent.com/{owner}/{repo}/HEAD/{av.lstrip('/')}"
@@ -183,13 +180,13 @@ def build_entry(repo_item: dict) -> dict | None:
     return entry
 
 
-# ── assembly ────────────────────────────────────────────────────────────────
 def ordered(entry: dict) -> dict:
     return {k: entry[k] for k in KEY_ORDER if k in entry}
 
 
 def build() -> list[dict]:
-    pins = (load_yaml("pins.yml").get("pins") or [])
+    allow = load_yaml("allowlist.yml")
+    pins = load_yaml("pins.yml").get("pins") or []
     deny = load_yaml("denylist.yml")
     deny_slugs = {str(s).lower() for s in (deny.get("slugs") or [])}
     deny_repos = {str(r).lower() for r in (deny.get("repos") or [])}
@@ -198,15 +195,15 @@ def build() -> list[dict]:
     taken = {e["slug"].lower() for e in result}
 
     discovered: list[dict] = []
-    for item in discover():
-        full = item["full_name"].lower()
-        slug = item["name"].lower()
-        if slug in taken or slug in deny_slugs or full in deny_repos:
+    for led in ledger_entries():
+        owner, repo = owner_repo(led.get("source") or led.get("homepage") or "")
+        if (repo.lower() in taken or repo.lower() in deny_slugs
+                or f"{owner}/{repo}".lower() in deny_repos):
             continue
-        entry = build_entry(item)
+        entry = build_entry(led, allow)
         if entry:
             discovered.append(entry)
-            taken.add(slug)
+            taken.add(repo.lower())
     discovered.sort(key=lambda e: e["name"].lower())
     result.extend(ordered(e) for e in discovered)
     return result
@@ -228,7 +225,7 @@ def main() -> int:
     if args.write:
         if new != old:
             OUT.write_text(new, encoding="utf-8")
-            print(f"workspaces.json updated ({new.count(chr(123))-1} entries).")
+            print("workspaces.json updated.")
         else:
             print("workspaces.json already current.")
         return 0
@@ -236,10 +233,9 @@ def main() -> int:
     if new == old:
         print("workspaces.json is up to date — no changes.")
         return 0
-
-    diff = difflib.unified_diff(old.splitlines(True), new.splitlines(True),
-                                "workspaces.json (current)", "workspaces.json (rebuilt)")
-    sys.stdout.writelines(diff)
+    sys.stdout.writelines(difflib.unified_diff(
+        old.splitlines(True), new.splitlines(True),
+        "workspaces.json (current)", "workspaces.json (rebuilt)"))
     if args.check:
         print("\nworkspaces.json is STALE — run build_registry.py --write.", file=sys.stderr)
         return 1

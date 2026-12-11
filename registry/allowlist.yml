@@ -1,20 +1,17 @@
-# Who may self-publish to the vivaworkbench.org directory.
+# Optional owner filter for the vivaworkbench.org directory.
 #
-# A repository is auto-listed when ALL of these hold:
-#   1. it carries the GitHub topic `vivaworkbench` (the "tag for publication"),
-#   2. its OWNER (org or user) appears below,
-#   3. it has a reachable published read-only bundle at
-#      https://<owner>.github.io/<repo>/workbench,
-#   4. it has not opted out (a `hub: { publish: false }` block in workspace.yaml,
-#      baked into the bundle's hub.json) and is not in registry/denylist.yml.
+# The directory is a VIEW over the viva-catalog ecosystem ledger: every repo the
+# catalog tags `kind: workspace` with a reachable published bundle is listed
+# automatically (open by default). The catalog already gates discovery to the
+# ecosystem (the `viva-marketplace` topic), so this file is an EXTRA restriction,
+# not the primary gate.
 #
-# Trust model: the topic alone is not enough — the owner must be allowlisted here.
-# This keeps the public directory to vetted sources while still being self-service
-# for anyone we add. Add an org or a GitHub login, then they can list repos just by
-# tagging + publishing.
+#   - Leave both lists empty  -> fully open: list every published workspace the
+#     catalog knows about (minus denylist / opt-outs).
+#   - Populate them           -> restrict the directory to these owners only.
+#
+# Listed here = vivarium-collective, matching the catalog's own scope today. Add a
+# GitHub org or login to let their published workspaces onto the directory.
 orgs:
   - vivarium-collective
-# Individual GitHub logins (for contributors outside the org). Example:
-# users:
-#   - eagmon
 users: []
