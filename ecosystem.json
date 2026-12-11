@@ -1,0 +1,3594 @@
+{
+  "generated_at": "2026-12-11T14:20:57Z",
+  "method_axes": {
+    "formalism": {
+      "order": [
+        "ode",
+        "pde",
+        "fba",
+        "ssa",
+        "rule",
+        "boolean",
+        "particle_rd",
+        "md",
+        "mechanical",
+        "cpm",
+        "abm",
+        "cfd",
+        "hybrid_de",
+        "thermo",
+        "inverse",
+        "uq",
+        "popgen",
+        "electrophysiology",
+        "petri",
+        "surrogate",
+        "structural",
+        "quantum_ml"
+      ],
+      "labels": {
+        "ode": "ODE / DAE kinetics",
+        "pde": "PDE / continuum",
+        "fba": "Constraint-based (FBA)",
+        "ssa": "Stochastic kinetics (SSA)",
+        "rule": "Rule-based networks",
+        "boolean": "Boolean / logical",
+        "particle_rd": "Particle reaction–diffusion",
+        "md": "Molecular dynamics",
+        "mechanical": "Vertex / membrane mechanics",
+        "cpm": "Cellular Potts",
+        "abm": "Agent-based / off-lattice",
+        "cfd": "CFD / fluid dynamics",
+        "hybrid_de": "Hybrid / discrete-event",
+        "thermo": "Thermodynamic / geochemical",
+        "inverse": "Inverse / estimation",
+        "uq": "Uncertainty quantification",
+        "popgen": "Population genetics / evolutionary",
+        "electrophysiology": "Electrophysiology / cable",
+        "petri": "Petri nets / qualitative",
+        "surrogate": "Surrogate / ML",
+        "structural": "Structural",
+        "quantum_ml": "Quantum ML"
+      }
+    },
+    "scale": {
+      "order": [
+        "molecular",
+        "network",
+        "cell",
+        "tissue",
+        "population",
+        "physiological"
+      ],
+      "labels": {
+        "molecular": "Molecular / structural",
+        "network": "Reaction network",
+        "cell": "Single cell",
+        "tissue": "Multicellular / tissue",
+        "population": "Population / ecosystem",
+        "physiological": "Physiological / organ"
+      }
+    },
+    "space": {
+      "order": [
+        "none",
+        "compartmental",
+        "mesh",
+        "lattice",
+        "offlattice",
+        "molecular"
+      ],
+      "labels": {
+        "none": "Non-spatial (0D)",
+        "compartmental": "Compartmental",
+        "mesh": "Continuum mesh",
+        "lattice": "Lattice / grid",
+        "offlattice": "Off-lattice",
+        "molecular": "Molecular coords"
+      }
+    },
+    "stoch": {
+      "order": [
+        "det",
+        "stoch",
+        "hybrid"
+      ],
+      "labels": {
+        "det": "Deterministic",
+        "stoch": "Stochastic",
+        "hybrid": "Hybrid"
+      }
+    }
+  },
+  "repos": [
+    {
+      "slug": "cdFBA",
+      "name": "cdFBA",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/cdFBA",
+      "description": "Community Dynamic Flux Balance Analysis using process-bigraph",
+      "methods": {
+        "formalism": [
+          "fba"
+        ],
+        "space": [
+          "compartmental"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "network",
+          "population"
+        ]
+      },
+      "counts": {
+        "processes": 4,
+        "steps": 2,
+        "composites": 0,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "CRM-FBA",
+      "name": "CRM-FBA",
+      "kind": "workspace",
+      "published": true,
+      "dashboard_url": "https://vivarium-collective.github.io/CRM-FBA/workbench",
+      "source": "https://github.com/vivarium-collective/CRM-FBA",
+      "description": "Consumer Resource Model-coupled dynamic Flux Balance Analysis as process-bigraph composite simulations.",
+      "methods": {},
+      "counts": {
+        "processes": 2,
+        "steps": 0,
+        "composites": 1,
+        "studies": 1,
+        "investigations": 1
+      },
+      "reuses": [
+        "viva-cobra"
+      ],
+      "simulator_refs": [],
+      "studies": [
+        "two-species-community"
+      ],
+      "investigations": [
+        "community-cross-feeding"
+      ]
+    },
+    {
+      "slug": "discovery-showcase",
+      "name": "discovery-showcase",
+      "kind": "workspace",
+      "published": true,
+      "dashboard_url": "https://vivarium-collective.github.io/discovery-showcase/workbench",
+      "source": "https://github.com/vivarium-collective/discovery-showcase",
+      "description": "Discovery Engine showcase: example-led development program (Episodes 01-10) for A discovery engine for multiscale systems biology.",
+      "methods": {},
+      "counts": {
+        "processes": 2,
+        "steps": 0,
+        "composites": 2,
+        "studies": 4,
+        "investigations": 4
+      },
+      "reuses": [
+        "spatio-flux"
+      ],
+      "simulator_refs": [],
+      "studies": [
+        "growth-plateau",
+        "particle-colony",
+        "pathway-revision",
+        "spatial-colony"
+      ],
+      "investigations": [
+        "agent-based-colony",
+        "metabolic-feedback",
+        "spatial-metabolism",
+        "growth-limitation"
+      ]
+    },
+    {
+      "slug": "engine-core",
+      "name": "engine-core",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/engine-core",
+      "description": "",
+      "methods": {},
+      "counts": {
+        "processes": 1,
+        "steps": 2,
+        "composites": 0,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "inflect-sim-core",
+      "name": "inflect-sim-core",
+      "kind": "workspace",
+      "published": true,
+      "dashboard_url": "https://INFLECT-Praenora.github.io/inflect-sim-core/workbench",
+      "source": "https://github.com/INFLECT-Praenora/inflect-sim-core",
+      "description": "wrap any simulator as a module behind one typed API, compose and orchestrate them into simulations and workflows, and swap engines over shared port contracts.",
+      "methods": {},
+      "counts": {
+        "processes": 6,
+        "steps": 1,
+        "composites": 5,
+        "studies": 13,
+        "investigations": 2
+      },
+      "reuses": [
+        "viva-amici",
+        "viva-biogears",
+        "viva-copasi",
+        "viva-core",
+        "viva-emitters",
+        "viva-impulse",
+        "viva-julia-diffeqs",
+        "viva-pysces",
+        "viva-tellurium",
+        "viva-torch"
+      ],
+      "simulator_refs": [],
+      "studies": [
+        "00-contract",
+        "01-curated-models",
+        "03-workflows",
+        "09-event-architecture",
+        "05-fidelity",
+        "06-cosimulation",
+        "10-methods-comparison",
+        "04-performance",
+        "01-composition",
+        "02-ensembles",
+        "08-reduced-model",
+        "00-simulation-core",
+        "07-evidence"
+      ],
+      "investigations": [
+        "simulation-core-contract",
+        "biogears-sbml-sepsis"
+      ]
+    },
+    {
+      "slug": "mosaic-compose",
+      "name": "mosaic-compose",
+      "kind": "workspace",
+      "published": true,
+      "dashboard_url": "https://mosaic-compose.vivaworkbench.org",
+      "source": "https://github.com/vivarium-collective/mosaic-compose",
+      "description": "MOSAIC — composition layer coupling metabolic, microbiome-community, PKPD, and agent-based models through hormone homeostasis (BV + MASLD)",
+      "methods": {},
+      "counts": {
+        "processes": 0,
+        "steps": 0,
+        "composites": 0,
+        "studies": 7,
+        "investigations": 2
+      },
+      "reuses": [
+        "mosaic-compose-sim",
+        "viva-cobra",
+        "viva-munk",
+        "viva-tellurium"
+      ],
+      "simulator_refs": [
+        {
+          "repo": "mosaic-compose-sim",
+          "ref": "0.1.0"
+        }
+      ],
+      "studies": [
+        "mosaic_estrogen_enterohepatic",
+        "mosaic_amine_crossfeeding",
+        "mosaic_biofilm_colony",
+        "mosaic_dfba_lactobacillus",
+        "mosaic_glv_vaginal",
+        "mosaic_dfba_coculture",
+        "mosaic_onecarbon_cycle"
+      ],
+      "investigations": [
+        "mosaic-foundations",
+        "paper-derived-models"
+      ]
+    },
+    {
+      "slug": "mosaic-compose-sim",
+      "name": "mosaic-compose-sim",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/mosaic-compose-sim",
+      "description": "Simulator (composition layer) for MOSAIC — couples dFBA/gLV/PKPD/ABM models; extracted from mosaic-compose, installs as the mosaic_compose package.",
+      "methods": {},
+      "counts": {
+        "processes": 0,
+        "steps": 11,
+        "composites": 9,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [
+        "viva-cobra",
+        "viva-munk",
+        "viva-tellurium"
+      ],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "spatio-flux",
+      "name": "spatio-flux",
+      "kind": "workspace",
+      "published": true,
+      "dashboard_url": "https://vivarium-collective.github.io/spatio-flux/workbench",
+      "source": "https://github.com/vivarium-collective/spatio-flux",
+      "description": "spatio-temporal microbial simulations with Vivarium 2.0",
+      "methods": {},
+      "counts": {
+        "processes": 34,
+        "steps": 8,
+        "composites": 22,
+        "studies": 30,
+        "investigations": 2
+      },
+      "reuses": [
+        "viva-cobra",
+        "viva-emitters",
+        "viva-fipy",
+        "viva-munk"
+      ],
+      "simulator_refs": [],
+      "studies": [
+        "monod_kinetics",
+        "spatial_cross_feeding_bridge",
+        "ecoli_core_dfba",
+        "community_dfba",
+        "fig-07",
+        "comets_nt_particles_dfba",
+        "fig-08",
+        "ecoli_dfba",
+        "spatial_dfba_process",
+        "fig-02",
+        "comets_br_particles_kinetics",
+        "fig-06",
+        "fig-04",
+        "comets_diffusion",
+        "fig-03",
+        "newtonian_particles",
+        "brownian_particles",
+        "yeast_dfba",
+        "comets_br_particles_dfba",
+        "reference_demo_x2y2",
+        "spatioflux_reference_demo",
+        "nutrient_starvation_control",
+        "spatial_many_dfba",
+        "fig-05",
+        "biofilm_settling_metabolism",
+        "br_particles_dfba",
+        "diffusion_process",
+        "fig-01",
+        "br_particles_kinetics",
+        "dfba_kinetics_community"
+      ],
+      "investigations": [
+        "spatio-flux-test-suite",
+        "paper-figures"
+      ]
+    },
+    {
+      "slug": "spatio-flux-studies",
+      "name": "spatio-flux-studies",
+      "kind": "workspace",
+      "published": true,
+      "dashboard_url": "https://vivarium-collective.github.io/spatio-flux-studies/workbench",
+      "source": "https://github.com/vivarium-collective/spatio-flux-studies",
+      "description": "Studies and investigations for spatio-flux — the scientific workspace pinning the spatio-flux simulator package (inverted sim/studies split, mirrors viva-munk-studies).",
+      "methods": {},
+      "counts": {
+        "processes": 0,
+        "steps": 0,
+        "composites": 0,
+        "studies": 30,
+        "investigations": 2
+      },
+      "reuses": [
+        "spatio-flux"
+      ],
+      "simulator_refs": [
+        {
+          "repo": "spatio-flux",
+          "ref": "1.5.5"
+        }
+      ],
+      "studies": [
+        "monod_kinetics",
+        "spatial_cross_feeding_bridge",
+        "ecoli_core_dfba",
+        "community_dfba",
+        "fig-07",
+        "comets_nt_particles_dfba",
+        "fig-08",
+        "ecoli_dfba",
+        "spatial_dfba_process",
+        "fig-02",
+        "comets_br_particles_kinetics",
+        "fig-06",
+        "fig-04",
+        "comets_diffusion",
+        "fig-03",
+        "newtonian_particles",
+        "brownian_particles",
+        "yeast_dfba",
+        "comets_br_particles_dfba",
+        "reference_demo_x2y2",
+        "spatioflux_reference_demo",
+        "nutrient_starvation_control",
+        "spatial_many_dfba",
+        "fig-05",
+        "biofilm_settling_metabolism",
+        "br_particles_dfba",
+        "diffusion_process",
+        "fig-01",
+        "br_particles_kinetics",
+        "dfba_kinetics_community"
+      ],
+      "investigations": [
+        "spatio-flux-test-suite",
+        "paper-figures"
+      ]
+    },
+    {
+      "slug": "viva-amici",
+      "name": "viva-amici",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-amici",
+      "description": "Process-bigraph wrapper for AMICI (CVODES-based ODE/DAE simulator). Real bridge to https://github.com/AMICI-dev/AMICI.",
+      "methods": {
+        "formalism": [
+          "ode"
+        ],
+        "space": [
+          "none"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "network"
+        ]
+      },
+      "counts": {
+        "processes": 1,
+        "steps": 3,
+        "composites": 3,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [
+        "engine-core"
+      ],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-arbor",
+      "name": "viva-arbor",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-arbor",
+      "description": "Process-bigraph bridge to Arbor — cable-neuron electrophysiology simulation",
+      "methods": {
+        "formalism": [
+          "electrophysiology"
+        ],
+        "space": [
+          "compartmental"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "cell"
+        ]
+      },
+      "counts": {
+        "processes": 0,
+        "steps": 1,
+        "composites": 0,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-artistoo",
+      "name": "viva-artistoo",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-artistoo",
+      "description": "Process-bigraph wrapper for the Artistoo Cellular Potts Model (real simulator via a Node.js bridge)",
+      "methods": {
+        "formalism": [
+          "cpm"
+        ],
+        "space": [
+          "lattice"
+        ],
+        "stoch": [
+          "stoch"
+        ],
+        "scale": [
+          "cell",
+          "tissue"
+        ]
+      },
+      "counts": {
+        "processes": 2,
+        "steps": 0,
+        "composites": 5,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-basic-processes",
+      "name": "viva-basic-processes",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-basic-processes",
+      "description": "Reusable, composite-agnostic process-bigraph processes (Clock, Intervention, MathExpression) that auto-register into any pbg workspace",
+      "methods": {},
+      "counts": {
+        "processes": 3,
+        "steps": 2,
+        "composites": 0,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-bbe-systems",
+      "name": "viva-bbe-systems",
+      "kind": "workspace",
+      "published": true,
+      "dashboard_url": "https://vivarium-collective.github.io/viva-bbe-systems/workbench",
+      "source": "https://github.com/vivarium-collective/viva-bbe-systems",
+      "description": "Minimal brain-body-environment models reproduced as runnable process-bigraph composites",
+      "methods": {},
+      "counts": {
+        "processes": 6,
+        "steps": 0,
+        "composites": 5,
+        "studies": 14,
+        "investigations": 5
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [
+        "cat-catch-and-avoid",
+        "cat-categorization-map",
+        "cat-decision-dynamics",
+        "gait-and-velocity",
+        "walk-forward",
+        "cpg-limit-cycle",
+        "param-space-codim2-structure",
+        "param-space-equilibria-and-nullclines",
+        "param-space-codim1-bifurcations",
+        "relative-size-discrimination",
+        "memory-dynamics",
+        "as-switching-dynamics",
+        "as-forage-and-survival",
+        "as-morphology-comparison"
+      ],
+      "investigations": [
+        "active-categorical-perception",
+        "legged-locomotion",
+        "ctrnn-parameter-space",
+        "relational-categorization",
+        "action-switching"
+      ]
+    },
+    {
+      "slug": "viva-biofilm",
+      "name": "viva-biofilm",
+      "kind": "workspace",
+      "published": true,
+      "dashboard_url": "https://vivarium-collective.github.io/viva-biofilm/workbench",
+      "source": "https://github.com/vivarium-collective/viva-biofilm",
+      "description": "Rust implementation of individual-based biofilm framework, for vivarium workspaces.",
+      "methods": {},
+      "counts": {
+        "processes": 3,
+        "steps": 0,
+        "composites": 4,
+        "studies": 5,
+        "investigations": 3
+      },
+      "reuses": [
+        "viva-emitters"
+      ],
+      "simulator_refs": [],
+      "studies": [
+        "fig5-rs-ys-competition",
+        "chemostat-equivalence",
+        "runtime-and-scaling",
+        "spatial-biofilm-growth",
+        "composability"
+      ],
+      "investigations": [
+        "rate-yield-strategist-competition",
+        "viva-biofilm-capabilities",
+        "viva-biofilm-equivalence"
+      ]
+    },
+    {
+      "slug": "viva-biogears",
+      "name": "viva-biogears",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-biogears",
+      "description": "",
+      "methods": {
+        "formalism": [
+          "ode"
+        ],
+        "space": [
+          "compartmental"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "physiological"
+        ],
+        "home": "workspace"
+      },
+      "counts": {
+        "processes": 3,
+        "steps": 9,
+        "composites": 10,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-biogears-studies",
+      "name": "viva-biogears-studies",
+      "kind": "workspace",
+      "published": true,
+      "dashboard_url": "https://viva-biogears-studies.vivaworkbench.org",
+      "source": "https://github.com/vivarium-collective/viva-biogears-studies",
+      "description": "",
+      "methods": {},
+      "counts": {
+        "processes": 0,
+        "steps": 0,
+        "composites": 0,
+        "studies": 8,
+        "investigations": 3
+      },
+      "reuses": [
+        "viva-biogears"
+      ],
+      "simulator_refs": [
+        {
+          "repo": "viva-biogears",
+          "ref": "0.1.0"
+        }
+      ],
+      "studies": [
+        "timestep-sepsis",
+        "mcdaniel-2019-refresh",
+        "hemorrhage-severity-sweep",
+        "timestep-hemorrhage",
+        "fluid-resuscitation",
+        "patient-cohort",
+        "mcdaniel-2019-treatment",
+        "mcdaniel-2019-sepsis"
+      ],
+      "investigations": [
+        "biogears-hemorrhage",
+        "mcdaniel-2019",
+        "biogears-timestep"
+      ]
+    },
+    {
+      "slug": "viva-biomodels",
+      "name": "viva-biomodels",
+      "kind": "workspace",
+      "published": true,
+      "dashboard_url": "https://viva-biomodels.vivaworkbench.org",
+      "source": "https://github.com/vivarium-collective/viva-biomodels",
+      "description": "BIOMODELS regression — drives investigations against the BioModels corpus",
+      "methods": {},
+      "counts": {
+        "processes": 0,
+        "steps": 14,
+        "composites": 4,
+        "studies": 2,
+        "investigations": 1
+      },
+      "reuses": [
+        "engine-core",
+        "viva-amici",
+        "viva-basic-processes",
+        "viva-copasi",
+        "viva-emitters",
+        "viva-pysces",
+        "viva-simbio",
+        "viva-tellurium"
+      ],
+      "simulator_refs": [],
+      "studies": [
+        "repeat-matching",
+        "full-corpus-reproduction"
+      ],
+      "investigations": [
+        "corpus-reproduction"
+      ]
+    },
+    {
+      "slug": "viva-bioreactordesign",
+      "name": "viva-bioreactordesign",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-bioreactordesign",
+      "description": "Process-bigraph wrapper for BioReactorDesign (BiRD) bioreactor simulation",
+      "methods": {
+        "formalism": [
+          "cfd"
+        ],
+        "space": [
+          "mesh",
+          "compartmental"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "physiological",
+          "population"
+        ]
+      },
+      "counts": {
+        "processes": 4,
+        "steps": 1,
+        "composites": 5,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-bioreactordesign-studies",
+      "name": "viva-bioreactordesign-studies",
+      "kind": "workspace",
+      "published": true,
+      "dashboard_url": "https://vivarium-collective.github.io/viva-bioreactordesign-studies/workbench",
+      "source": "https://github.com/vivarium-collective/viva-bioreactordesign-studies",
+      "description": "Studies and investigations for viva-bioreactordesign (BiRD bioreactor engine); the simulator is the pinned viva-bioreactordesign package. bird-transport: cell-engine coupling for v2ecoli mbp.",
+      "methods": {},
+      "counts": {
+        "processes": 0,
+        "steps": 0,
+        "composites": 0,
+        "studies": 4,
+        "investigations": 1
+      },
+      "reuses": [
+        "viva-bioreactordesign"
+      ],
+      "simulator_refs": [
+        {
+          "repo": "viva-bioreactordesign",
+          "ref": "0.1.0"
+        }
+      ],
+      "studies": [
+        "bird-02-closed-loop-liveness",
+        "bird-04-reactor-geometry",
+        "bird-03-coupling-interval",
+        "bird-01-transport-process"
+      ],
+      "investigations": [
+        "bird-transport"
+      ]
+    },
+    {
+      "slug": "viva-caspule",
+      "name": "viva-caspule",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-caspule",
+      "description": "Process-bigraph wrapper for CASPULE (a LAMMPS variant with dynamic bond formation/breaking)",
+      "methods": {
+        "formalism": [
+          "md"
+        ],
+        "space": [
+          "molecular"
+        ],
+        "stoch": [
+          "stoch"
+        ],
+        "scale": [
+          "molecular"
+        ]
+      },
+      "counts": {
+        "processes": 1,
+        "steps": 2,
+        "composites": 2,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-chaste",
+      "name": "viva-chaste",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-chaste",
+      "description": "Process-bigraph wrapper for the Chaste cell-based simulator, run via the chaste/pychaste Docker image.",
+      "methods": {
+        "formalism": [
+          "cpm",
+          "mechanical",
+          "abm"
+        ],
+        "space": [
+          "lattice",
+          "offlattice"
+        ],
+        "stoch": [
+          "stoch"
+        ],
+        "scale": [
+          "cell",
+          "tissue"
+        ]
+      },
+      "counts": {
+        "processes": 2,
+        "steps": 0,
+        "composites": 11,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-chaste-studies",
+      "name": "viva-chaste-studies",
+      "kind": "workspace",
+      "published": true,
+      "dashboard_url": "https://vivarium-collective.github.io/viva-chaste-studies/workbench",
+      "source": "https://github.com/vivarium-collective/viva-chaste-studies",
+      "description": "Studies and investigations for viva-chaste (Chaste cell-based engine); the simulator is the pinned pbg-chaste package. Osborne-2017 cell-based-comparison reproduction.",
+      "methods": {},
+      "counts": {
+        "processes": 0,
+        "steps": 0,
+        "composites": 0,
+        "studies": 4,
+        "investigations": 1
+      },
+      "reuses": [
+        "viva-chaste"
+      ],
+      "simulator_refs": [
+        {
+          "repo": "viva-chaste",
+          "ref": "0.1.0"
+        }
+      ],
+      "studies": [
+        "cbc-01-cxx-reference-baseline",
+        "cbc-02-onlattice-wrapper-extension",
+        "cbc-03-random-motion-equivalence",
+        "cbc-04-cell-sorting-reproduction"
+      ],
+      "investigations": [
+        "cellbased-comparison-2017"
+      ]
+    },
+    {
+      "slug": "viva-cobra",
+      "name": "viva-cobra",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-cobra",
+      "description": "COBRApy flux-balance analysis as process-bigraph components: FBA step, Michaelis-Menten uptake process, and a dynamic-FBA composite.",
+      "methods": {
+        "formalism": [
+          "fba"
+        ],
+        "space": [
+          "none"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "network"
+        ]
+      },
+      "counts": {
+        "processes": 2,
+        "steps": 1,
+        "composites": 0,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-comets",
+      "name": "viva-comets",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-comets",
+      "description": "Process-bigraph wrapper for COMETS (dynamic FBA + 2D spatial microbial ecosystems)",
+      "methods": {
+        "formalism": [
+          "fba"
+        ],
+        "space": [
+          "lattice"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "network",
+          "population"
+        ]
+      },
+      "counts": {
+        "processes": 3,
+        "steps": 1,
+        "composites": 2,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-composite-nfsim-caspule",
+      "name": "viva-composite-nfsim-caspule",
+      "kind": "workspace",
+      "published": true,
+      "dashboard_url": "https://vivarium-collective.github.io/viva-composite-nfsim-caspule/workbench",
+      "source": "https://github.com/vivarium-collective/viva-composite-nfsim-caspule",
+      "description": "Process-bigraph composite: CASPULE bond-aware MD coupled to NFSim rule-based kinetics through a configurable observable detector that converts spatial bond clusters into non-spatial species counts.",
+      "methods": {},
+      "counts": {
+        "processes": 0,
+        "steps": 2,
+        "composites": 2,
+        "studies": 2,
+        "investigations": 1
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [
+        "caspule-nfsim-dimer",
+        "caspule-nfsim-polymer"
+      ],
+      "investigations": [
+        "caspule-nfsim-multi-scale-coupling"
+      ]
+    },
+    {
+      "slug": "viva-compucell3d",
+      "name": "viva-compucell3d",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-compucell3d",
+      "description": "Process-bigraph wrapper for the CompuCell3D multicellular simulation environment",
+      "methods": {
+        "formalism": [
+          "cpm"
+        ],
+        "space": [
+          "lattice"
+        ],
+        "stoch": [
+          "stoch"
+        ],
+        "scale": [
+          "cell",
+          "tissue"
+        ]
+      },
+      "counts": {
+        "processes": 1,
+        "steps": 1,
+        "composites": 5,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-compucell3d-studies",
+      "name": "viva-compucell3d-studies",
+      "kind": "workspace",
+      "published": true,
+      "dashboard_url": "https://vivarium-collective.github.io/viva-compucell3d-studies/workbench",
+      "source": "https://github.com/vivarium-collective/viva-compucell3d-studies",
+      "description": "Studies and investigations for viva-compucell3d (CompuCell3D cellular-Potts engine); the simulator is the pinned viva-compucell3d package. CPM demonstrations: sorting, chemotaxis, growth, invasion.",
+      "methods": {},
+      "counts": {
+        "processes": 0,
+        "steps": 0,
+        "composites": 0,
+        "studies": 4,
+        "investigations": 1
+      },
+      "reuses": [
+        "viva-compucell3d"
+      ],
+      "simulator_refs": [
+        {
+          "repo": "viva-compucell3d",
+          "ref": "0.1.0"
+        }
+      ],
+      "studies": [
+        "spheroid-invasion",
+        "growth-division",
+        "chemotaxis",
+        "cell-sorting"
+      ],
+      "investigations": [
+        "cpm-demonstrations"
+      ]
+    },
+    {
+      "slug": "viva-copasi",
+      "name": "viva-copasi",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-copasi",
+      "description": "process-bigraph-compatible COPASI Steps and Processes for SBML simulation",
+      "methods": {
+        "formalism": [
+          "ode"
+        ],
+        "space": [
+          "none"
+        ],
+        "stoch": [
+          "det",
+          "stoch"
+        ],
+        "scale": [
+          "network"
+        ]
+      },
+      "counts": {
+        "processes": 1,
+        "steps": 5,
+        "composites": 3,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [
+        "engine-core"
+      ],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-core",
+      "name": "viva-core",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-core",
+      "description": "General-purpose Rust engine for bigraph-schema + process-bigraph, byte-compatible with the JSON contract; bidirectional Python<->Rust interchangeability",
+      "methods": {},
+      "counts": {
+        "processes": 12,
+        "steps": 7,
+        "composites": 0,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-cpm",
+      "name": "viva-cpm",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-cpm",
+      "description": "Vivarium-native Cellular Potts Model framework — with a fast Rust core",
+      "methods": {
+        "formalism": [
+          "cpm"
+        ],
+        "space": [
+          "lattice"
+        ],
+        "stoch": [
+          "stoch"
+        ],
+        "scale": [
+          "cell",
+          "tissue"
+        ]
+      },
+      "counts": {
+        "processes": 5,
+        "steps": 0,
+        "composites": 0,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [
+        "viva-tellurium"
+      ],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-cpm-studies",
+      "name": "viva-cpm-studies",
+      "kind": "workspace",
+      "published": true,
+      "dashboard_url": "https://viva-cpm-studies.vivaworkbench.org",
+      "source": "https://github.com/vivarium-collective/viva-cpm-studies",
+      "description": "Studies and investigations built on viva-cpm (Rust-core Cellular Potts engine), pinned per study for reproducibility.",
+      "methods": {},
+      "counts": {
+        "processes": 5,
+        "steps": 0,
+        "composites": 12,
+        "studies": 32,
+        "investigations": 5
+      },
+      "reuses": [
+        "viva-cpm"
+      ],
+      "simulator_refs": [
+        {
+          "repo": "viva-cpm",
+          "ref": "0.1.3"
+        }
+      ],
+      "studies": [
+        "dispersal_sloughing",
+        "savill-hogeweg-1997",
+        "s3-protrusion-enclosure",
+        "maree-fruiting-body-2001",
+        "virus-field-infection",
+        "global-coupling",
+        "global_equilibration",
+        "recruitment-receptor-blocked",
+        "epithelial-sheet-baseline",
+        "repro-fig5-viral-load",
+        "dispersal_separate",
+        "immune-response",
+        "recruitment-inhibited",
+        "annealing",
+        "recruitment-baseline",
+        "maree-phototaxis-1999",
+        "cell_sorting",
+        "repro-fig3b",
+        "parameter-provenance",
+        "partial_sorting",
+        "vacancy_cavity",
+        "position_reversal",
+        "dispersal_no_separate",
+        "recruitment-receptor-baseline",
+        "culmination-signal-gated",
+        "repro-fig7-infection-fraction",
+        "recruitment-adversarial",
+        "checkerboard",
+        "recruitment-adaptive",
+        "engulfment",
+        "ifn-resistance",
+        "epithelial-fate"
+      ],
+      "investigations": [
+        "glazier-graner-1993",
+        "chemotactic-recruitment",
+        "dictyostelium",
+        "endosymbiosis",
+        "influenza-sego2022"
+      ]
+    },
+    {
+      "slug": "viva-dynamic-networks",
+      "name": "viva-dynamic-networks",
+      "kind": "workspace",
+      "published": true,
+      "dashboard_url": "https://vivarium-collective.github.io/viva-dynamic-networks/workbench",
+      "source": "https://github.com/vivarium-collective/viva-dynamic-networks",
+      "description": "Dynamic networks as process-bigraph reactions: a catalog of network-reconfiguring rules + SBML reactors on evolving networks",
+      "methods": {},
+      "counts": {
+        "processes": 5,
+        "steps": 1,
+        "composites": 12,
+        "studies": 15,
+        "investigations": 1
+      },
+      "reuses": [
+        "viva-copasi"
+      ],
+      "simulator_refs": [],
+      "studies": [
+        "11-coevolving-growing-network",
+        "06-forest-fire-densification",
+        "02-preferential-attachment",
+        "10-sbml-nodes-uncoupled",
+        "08-activity-driven-temporal",
+        "07-adaptive-coevolution",
+        "09-sbml-nodes-coupled",
+        "01-erdos-renyi-random-growth",
+        "03-small-world-rewiring",
+        "15-sbml-adaptive-coevolution",
+        "05-duplication-divergence",
+        "12-coevolving-rewiring-network",
+        "14-brusselator-model-agnostic",
+        "04-fitness-condensation",
+        "13-quorum-sensing-coupling"
+      ],
+      "investigations": [
+        "dynamic-networks"
+      ]
+    },
+    {
+      "slug": "viva-emitters",
+      "name": "viva-emitters",
+      "kind": "other",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-emitters",
+      "description": "emitter library for vivarium simulations",
+      "methods": {},
+      "counts": {
+        "processes": 0,
+        "steps": 5,
+        "composites": 0,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-equilibrator",
+      "name": "viva-equilibrator",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-equilibrator",
+      "description": "Process-bigraph wrapper for eQuilibrator (component-contribution transformed Gibbs energies)",
+      "methods": {
+        "formalism": [
+          "thermo"
+        ],
+        "space": [
+          "none"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "network"
+        ]
+      },
+      "counts": {
+        "processes": 0,
+        "steps": 1,
+        "composites": 1,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-expressions",
+      "name": "viva-expressions",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-expressions",
+      "description": "Assemble process-bigraph models of dynamical systems from expected outputs and behavior",
+      "methods": {},
+      "counts": {
+        "processes": 1,
+        "steps": 1,
+        "composites": 4,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [
+        "viva-biomodels",
+        "viva-tellurium"
+      ],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-expressions-studies",
+      "name": "viva-expressions-studies",
+      "kind": "workspace",
+      "published": true,
+      "dashboard_url": "https://viva-expressions-studies.vivaworkbench.org",
+      "source": "https://github.com/vivarium-collective/viva-expressions-studies",
+      "description": "Studies and investigations for viva-expressions (expression-defined process-bigraph ODE models); the simulator is pinned per study for reproducibility.",
+      "methods": {},
+      "counts": {
+        "processes": 0,
+        "steps": 0,
+        "composites": 0,
+        "studies": 1,
+        "investigations": 1
+      },
+      "reuses": [
+        "viva-expressions"
+      ],
+      "simulator_refs": [
+        {
+          "repo": "viva-expressions",
+          "ref": "0.4.0"
+        }
+      ],
+      "studies": [
+        "expression-kinetics-analytic"
+      ],
+      "investigations": [
+        "simulator-benchmarking"
+      ]
+    },
+    {
+      "slug": "viva-fenics",
+      "name": "viva-fenics",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-fenics",
+      "description": "Process-bigraph wrapper for FEniCSx (dolfinx)",
+      "methods": {
+        "formalism": [
+          "pde"
+        ],
+        "space": [
+          "mesh"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "cell",
+          "tissue"
+        ]
+      },
+      "counts": {
+        "processes": 14,
+        "steps": 4,
+        "composites": 15,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-fipy",
+      "name": "viva-fipy",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-fipy",
+      "description": "Genuine FiPy finite-volume engine as reusable primitives + a general reaction-advection-diffusion process-bigraph process.",
+      "methods": {
+        "formalism": [
+          "pde"
+        ],
+        "space": [
+          "mesh"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "network",
+          "cell"
+        ]
+      },
+      "counts": {
+        "processes": 1,
+        "steps": 0,
+        "composites": 0,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-genesis",
+      "name": "viva-genesis",
+      "kind": "workspace",
+      "published": true,
+      "dashboard_url": "https://viva-genesis.vivaworkbench.org",
+      "source": "https://github.com/vivarium-collective/viva-genesis",
+      "description": "Origins-of-life simulation campaigns in Vivarium",
+      "methods": {},
+      "counts": {
+        "processes": 81,
+        "steps": 121,
+        "composites": 69,
+        "studies": 49,
+        "investigations": 3
+      },
+      "reuses": [
+        "viva-basic-processes",
+        "viva-cpm",
+        "viva-equilibrator",
+        "viva-fenics",
+        "viva-fipy",
+        "viva-openmm",
+        "viva-phreeqc",
+        "viva-tellurium"
+      ],
+      "simulator_refs": [],
+      "studies": [
+        "og-self-maintaining-individual",
+        "og-ecology",
+        "s02-ecological-selection",
+        "og-evolvability",
+        "og-network-rescue",
+        "s5-symbiont-to-organelle",
+        "og-autocatalysis-a2",
+        "og-carbon-fixation",
+        "s04-morphomechanics",
+        "s12-physiological-transport",
+        "s4-compartmental-energetic-coupling",
+        "og-precursor-pool",
+        "og-nutrient-bottlenecks",
+        "s14-diversification",
+        "og-reproduction",
+        "og-network-persistence",
+        "study-enclosure-mechanics",
+        "mw-s3-emergent-capability-vs-additive-benefit",
+        "s10-cooperation",
+        "s06-individuality",
+        "og-spatial-concentration",
+        "s05-differentiation",
+        "study-contact-to-enclosure-coupling",
+        "og-operating-window",
+        "mw-s5-division-sync-and-conflict-suppression",
+        "og-vent-environment",
+        "og-vent-interface",
+        "og-vent-specificity",
+        "s13-individuality-conflict",
+        "og-evolvable-lineages",
+        "s11-developmental-regulation",
+        "og-heredity",
+        "og-energetics",
+        "mw-s1-wall-rupture-deformability-tradeoff",
+        "s2-ecology-to-proximity",
+        "s09-metabolic-scales",
+        "study-spatial-exchange-proximity",
+        "s3-protrusions-to-enclosure",
+        "study-selection-for-proximity",
+        "og-self-compartmentation",
+        "s03-transport-limits",
+        "mem-m4-growth-division-propensity",
+        "study-vertical-transmission-stability",
+        "study-bidirectional-syntrophy",
+        "s07-life-cycle",
+        "s1-metabolic-partnership",
+        "s01-formation",
+        "og-independence",
+        "s08-architecture"
+      ],
+      "investigations": [
+        "origins-of-life-vent",
+        "multicellularity",
+        "eukaryogenesis"
+      ]
+    },
+    {
+      "slug": "viva-grammar",
+      "name": "viva-grammar",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-grammar",
+      "description": "Generic, ABM-agnostic implementation of the Macklin/PhysiCell cell-behavior hypothesis grammar (Cell 2025) as a process-bigraph module",
+      "methods": {
+        "formalism": [
+          "abm"
+        ],
+        "space": [
+          "offlattice"
+        ],
+        "stoch": [
+          "det",
+          "stoch"
+        ],
+        "scale": [
+          "cell",
+          "tissue"
+        ]
+      },
+      "counts": {
+        "processes": 3,
+        "steps": 0,
+        "composites": 1,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-human-atlas",
+      "name": "viva-human-atlas",
+      "kind": "workspace",
+      "published": true,
+      "dashboard_url": "https://viva-human-atlas.vivaworkbench.org",
+      "source": "https://github.com/vivarium-collective/viva-human-atlas",
+      "description": "HRA/WPP modeling workspace",
+      "methods": {},
+      "counts": {
+        "processes": 2,
+        "steps": 27,
+        "composites": 8,
+        "studies": 21,
+        "investigations": 4
+      },
+      "reuses": [
+        "viva-biomodels",
+        "viva-copasi",
+        "viva-tellurium"
+      ],
+      "simulator_refs": [],
+      "studies": [
+        "corpus-coverage",
+        "hra-anatomical-structures",
+        "ftu-glomerulus",
+        "hra-reference-organs",
+        "hra-atlas-browser",
+        "annotation-recall-gain",
+        "model-connectivity",
+        "model-harvest",
+        "spatial-linkage",
+        "biomodel-hra-map",
+        "glucose-biomodel-do",
+        "hra-3d-crosswalk",
+        "blood-vasculature-network",
+        "kidney-model-simulation",
+        "hra-cell-types",
+        "model-coverage-3d",
+        "annotation-organ-matching",
+        "atlas-pipeline",
+        "ftu-model-coverage",
+        "glucose-regulation",
+        "ctpop-islet-parameterization"
+      ],
+      "investigations": [
+        "model-connectivity",
+        "hra-3d",
+        "glucose-regulation",
+        "hra-integration"
+      ]
+    },
+    {
+      "slug": "viva-hybrid",
+      "name": "viva-hybrid",
+      "kind": "workspace",
+      "published": true,
+      "dashboard_url": "https://vivarium-collective.github.io/viva-hybrid/workbench",
+      "source": "https://github.com/vivarium-collective/viva-hybrid",
+      "description": "Trial: pure-Rust hybrid ODE/SSA engine (SBML + partition metadata) vs Python baselines",
+      "methods": {},
+      "counts": {
+        "processes": 0,
+        "steps": 1,
+        "composites": 1,
+        "studies": 4,
+        "investigations": 1
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [
+        "rust-engine-in-workbench",
+        "regime-frontier",
+        "speedup-landscape",
+        "copy-number-frontier"
+      ],
+      "investigations": [
+        "rust-hybrid-regime-map"
+      ]
+    },
+    {
+      "slug": "viva-iirabm",
+      "name": "viva-iirabm",
+      "kind": "workspace",
+      "published": true,
+      "dashboard_url": "https://viva-iirabm.vivaworkbench.org",
+      "source": "https://github.com/vivarium-collective/viva-iirabm",
+      "description": "Process-bigraph wrapper for the An & Cockrell IIRABM; reproduces the 2018 sepsis-controllability paper (PLoS Comput Biol e1005876)",
+      "methods": {},
+      "counts": {
+        "processes": 1,
+        "steps": 0,
+        "composites": 2,
+        "studies": 4,
+        "investigations": 1
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [
+        "fig3-generalizability",
+        "fig6-stochastic-trajectories",
+        "fig2-ga-intervention",
+        "fig4-nonresponder-dynamics"
+      ],
+      "investigations": [
+        "iirabm"
+      ]
+    },
+    {
+      "slug": "viva-impulse",
+      "name": "viva-impulse",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-impulse",
+      "description": "A vivarium-native hybrid (continuous + discrete-event) simulator: discrete events as first-class process-bigraph constructs",
+      "methods": {
+        "formalism": [
+          "hybrid_de"
+        ],
+        "space": [
+          "none"
+        ],
+        "stoch": [
+          "hybrid"
+        ],
+        "scale": [
+          "network",
+          "cell"
+        ]
+      },
+      "counts": {
+        "processes": 1,
+        "steps": 5,
+        "composites": 3,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-island-biogeography",
+      "name": "viva-island-biogeography",
+      "kind": "workspace",
+      "published": true,
+      "dashboard_url": "https://viva-island-biogeography.vivaworkbench.org",
+      "source": "https://github.com/vivarium-collective/viva-island-biogeography",
+      "description": "Process-bigraph port of the island-biogeography Lotka-Volterra metacommunity model",
+      "methods": {},
+      "counts": {
+        "processes": 6,
+        "steps": 0,
+        "composites": 7,
+        "studies": 9,
+        "investigations": 1
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [
+        "island-food-web",
+        "neutral-vs-equilibrium",
+        "rescue-effect",
+        "general-dynamic-model",
+        "microbial-island-biogeography",
+        "mw-equilibrium-reproduction",
+        "species-area-and-isolation",
+        "island-archipelago",
+        "distance-immigration"
+      ],
+      "investigations": [
+        "island-biogeography"
+      ]
+    },
+    {
+      "slug": "viva-julia-diffeqs",
+      "name": "viva-julia-diffeqs",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-julia-diffeqs",
+      "description": "Process-bigraph wrapper for Julia's DifferentialEquations.jl SBML simulation — the Julia counterpart to viva-tellurium and viva-copasi",
+      "methods": {
+        "formalism": [
+          "ode"
+        ],
+        "space": [
+          "none"
+        ],
+        "stoch": [
+          "det",
+          "stoch"
+        ],
+        "scale": [
+          "network"
+        ]
+      },
+      "counts": {
+        "processes": 1,
+        "steps": 1,
+        "composites": 0,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-ketchup",
+      "name": "viva-ketchup",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-ketchup",
+      "description": "Process-bigraph wrapper for KETCHUP kinetic parameter estimation (real ktools/IPOPT bridge; k-ecoli74/307 steady-state + FDH/BDH time-series)",
+      "methods": {
+        "formalism": [
+          "inverse"
+        ],
+        "space": [
+          "none"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "network"
+        ]
+      },
+      "counts": {
+        "processes": 0,
+        "steps": 2,
+        "composites": 3,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-lammps",
+      "name": "viva-lammps",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-lammps",
+      "description": "Process-bigraph wrapper for the LAMMPS molecular dynamics simulator",
+      "methods": {
+        "formalism": [
+          "md"
+        ],
+        "space": [
+          "molecular"
+        ],
+        "stoch": [
+          "det",
+          "stoch"
+        ],
+        "scale": [
+          "molecular"
+        ]
+      },
+      "counts": {
+        "processes": 5,
+        "steps": 1,
+        "composites": 3,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-lbmpy",
+      "name": "viva-lbmpy",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-lbmpy",
+      "description": "Process-bigraph bridge to lbmpy — lattice-Boltzmann fluid dynamics (CFD)",
+      "methods": {
+        "formalism": [
+          "cfd"
+        ],
+        "space": [
+          "lattice"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "tissue",
+          "physiological"
+        ]
+      },
+      "counts": {
+        "processes": 1,
+        "steps": 0,
+        "composites": 0,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-lumenoid",
+      "name": "viva-lumenoid",
+      "kind": "workspace",
+      "published": true,
+      "dashboard_url": "https://viva-lumenoid.vivaworkbench.org",
+      "source": "https://github.com/vivarium-collective/viva-lumenoid",
+      "description": "collagen IV basement-membrane network (AICS Lumenoids v1)",
+      "methods": {},
+      "counts": {
+        "processes": 6,
+        "steps": 2,
+        "composites": 13,
+        "studies": 15,
+        "investigations": 1
+      },
+      "reuses": [
+        "viva-lammps",
+        "viva-simularium",
+        "viva-smoldyn"
+      ],
+      "simulator_refs": [],
+      "studies": [
+        "bm-e3-closed-3d-lumenoid",
+        "bm-e1-actomyosin-cortex",
+        "bm-r5-explicit-3d-confinement",
+        "bm-r6-perlecan-growth-perturbations",
+        "bm-r2-collagen-network-rheology",
+        "bm-v3-junction-bending-rigidity",
+        "bm-v4-junction-bending",
+        "bm-v5-porosity-bundling",
+        "bm-e2-actin-adhesion-collagen",
+        "bm-v2-stress-vs-strainrate",
+        "bm-v1-stage1-modulus-remodelling",
+        "bm-r3-network-expansion-supply",
+        "bm-r1-published-tissue-baseline",
+        "bm-r4-coupled-2d-epithelium",
+        "bm-e4-feedback-predictions"
+      ],
+      "investigations": [
+        "basement-membrane-v1"
+      ]
+    },
+    {
+      "slug": "viva-maboss",
+      "name": "viva-maboss",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-maboss",
+      "description": "Process-bigraph wrapper for MaBoSS: stochastic Boolean network simulation (cmaboss), the Boolean layer for multiscale composites",
+      "methods": {
+        "formalism": [
+          "boolean"
+        ],
+        "space": [
+          "none"
+        ],
+        "stoch": [
+          "stoch"
+        ],
+        "scale": [
+          "network",
+          "cell"
+        ]
+      },
+      "counts": {
+        "processes": 1,
+        "steps": 0,
+        "composites": 1,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-martini",
+      "name": "viva-martini",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-martini",
+      "description": "Process-bigraph wrapper for the Martini coarse-grained force field — membrane systems, micelles, protein-lipid complexes, and vesicles",
+      "methods": {
+        "formalism": [
+          "md"
+        ],
+        "space": [
+          "molecular"
+        ],
+        "stoch": [
+          "stoch"
+        ],
+        "scale": [
+          "molecular"
+        ]
+      },
+      "counts": {
+        "processes": 0,
+        "steps": 6,
+        "composites": 2,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-medyan",
+      "name": "viva-medyan",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-medyan",
+      "description": "Process-bigraph wrapper for the MEDYAN cytoskeleton simulator: pure-Python re-implementation + a subprocess-driven bridge to the real MEDYAN C++ binary (with checkpoint-restart and HDF5 vesicle support).",
+      "methods": {
+        "formalism": [
+          "md"
+        ],
+        "space": [
+          "offlattice",
+          "molecular"
+        ],
+        "stoch": [
+          "stoch"
+        ],
+        "scale": [
+          "molecular",
+          "cell"
+        ]
+      },
+      "counts": {
+        "processes": 2,
+        "steps": 1,
+        "composites": 2,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-mem3dg",
+      "name": "viva-mem3dg",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-mem3dg",
+      "description": "Process-bigraph wrapper for Mem3DG membrane mechanics simulator",
+      "methods": {
+        "formalism": [
+          "mechanical"
+        ],
+        "space": [
+          "mesh"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "molecular",
+          "cell"
+        ]
+      },
+      "counts": {
+        "processes": 1,
+        "steps": 2,
+        "composites": 5,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-membrane-actin-composite",
+      "name": "viva-membrane-actin-composite",
+      "kind": "workspace",
+      "published": true,
+      "dashboard_url": "https://vivarium-collective.github.io/viva-membrane-actin-composite/workbench",
+      "source": "https://github.com/vivarium-collective/viva-membrane-actin-composite",
+      "description": "Process-bigraph composite: pbg-mem3dg + pbg-readdy as a Brownian ratchet (actin pushing on membrane, closed-loop)",
+      "methods": {},
+      "counts": {
+        "processes": 1,
+        "steps": 14,
+        "composites": 6,
+        "studies": 6,
+        "investigations": 1
+      },
+      "reuses": [
+        "viva-mem3dg",
+        "viva-readdy"
+      ],
+      "simulator_refs": [],
+      "studies": [
+        "coupled-ratchet-cycle-fv-reproduction",
+        "membrane-to-actin-displacement-feedback",
+        "flexible-mem3dg-boundary",
+        "rigid-movable-boundary",
+        "actin-to-membrane-force-handshake",
+        "fixed-boundary"
+      ],
+      "investigations": [
+        "membrane-actin-ratchet"
+      ]
+    },
+    {
+      "slug": "viva-mgen",
+      "name": "viva-mgen",
+      "kind": "workspace",
+      "published": true,
+      "dashboard_url": "https://viva-mgen.vivaworkbench.org",
+      "source": "https://github.com/vivarium-collective/viva-mgen",
+      "description": "Viva-native (process-bigraph) reproduction of the Karr et al. 2012 Mycoplasma genitalium whole-cell model",
+      "methods": {},
+      "counts": {
+        "processes": 31,
+        "steps": 1,
+        "composites": 3,
+        "studies": 10,
+        "investigations": 2
+      },
+      "reuses": [
+        "viva-parsimony"
+      ],
+      "simulator_refs": [],
+      "studies": [
+        "parca-parameter-fitting",
+        "fig5-energy",
+        "s01-maritan-baseline",
+        "fig1-architecture",
+        "fig3-expression",
+        "fig4-cell-cycle",
+        "fig7-kinetic-parameters",
+        "fig6-gene-essentiality",
+        "fig2-growth",
+        "s02-reproduction-driven"
+      ],
+      "investigations": [
+        "structural-model",
+        "mgen"
+      ]
+    },
+    {
+      "slug": "viva-msprime",
+      "name": "viva-msprime",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-msprime",
+      "description": "Process-bigraph bridge to msprime — coalescent population-genetic simulation",
+      "methods": {
+        "formalism": [
+          "popgen"
+        ],
+        "space": [
+          "none"
+        ],
+        "stoch": [
+          "stoch"
+        ],
+        "scale": [
+          "population"
+        ]
+      },
+      "counts": {
+        "processes": 0,
+        "steps": 1,
+        "composites": 0,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-multicell-blueprint",
+      "name": "viva-multicell-blueprint",
+      "kind": "workspace",
+      "published": true,
+      "dashboard_url": "https://viva-multicell-blueprint.vivaworkbench.org",
+      "source": "https://github.com/vivarium-collective/viva-multicell-blueprint",
+      "description": "",
+      "methods": {},
+      "counts": {
+        "processes": 0,
+        "steps": 0,
+        "composites": 0,
+        "studies": 19,
+        "investigations": 2
+      },
+      "reuses": [
+        "viva-cpm",
+        "viva-multicell-blueprint-sim",
+        "viva-munk",
+        "viva-tellurium",
+        "vivarium-tyssue"
+      ],
+      "simulator_refs": [
+        {
+          "repo": "viva-multicell-blueprint-sim",
+          "ref": "0.1.0"
+        }
+      ],
+      "studies": [
+        "scene-model-mixed-formalism",
+        "fateful-tissue",
+        "particles-in-consensus",
+        "mibitof-tricoupled-consensus",
+        "cross-paradigm-equivalence",
+        "bounded-particles-munk",
+        "dose-response-crossparadigm",
+        "coupled-fate-oscillator",
+        "paradigm-divergence-mibitof",
+        "blueprint-pipeline-fidelity",
+        "coupled-triple-cell",
+        "heterotypic-regions",
+        "coupled-particle-catalysis",
+        "tri-coupled-consensus",
+        "bounded-particles-vertex",
+        "fateful-consensus",
+        "substrate-behavior-at-scale",
+        "bounded-particles-cpm",
+        "subcellular-layer-grow-divide"
+      ],
+      "investigations": [
+        "composition-atlas",
+        "influenza-crossparadigm"
+      ]
+    },
+    {
+      "slug": "viva-multicell-blueprint-sim",
+      "name": "viva-multicell-blueprint-sim",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-multicell-blueprint-sim",
+      "description": "Simulator for the viva-multicell-blueprint research program — backend-neutral multicellular blueprint engine (CPM / vertex / center-based / particle / subcellular ODE + Boolean). Extracted from viva-multicell-blueprint; installs as the viva_multicell_blueprint package.",
+      "methods": {},
+      "counts": {
+        "processes": 14,
+        "steps": 10,
+        "composites": 15,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [
+        "viva-cpm",
+        "viva-grammar",
+        "viva-maboss",
+        "viva-munk",
+        "viva-tellurium",
+        "vivarium-tyssue"
+      ],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-multiscale-nfkb",
+      "name": "viva-multiscale-nfkb",
+      "kind": "workspace",
+      "published": true,
+      "dashboard_url": "https://vivarium-collective.github.io/viva-multiscale-nfkb/workbench",
+      "source": "https://github.com/vivarium-collective/viva-multiscale-nfkb",
+      "description": "Multiscale process-bigraph composite: Boolean cell fate (MaBoSS), NF-kB kinetics (Lipniacki 2004, Tellurium), extracellular TNF field (viva-pde-particle)",
+      "methods": {},
+      "counts": {
+        "processes": 0,
+        "steps": 0,
+        "composites": 0,
+        "studies": 4,
+        "investigations": 1
+      },
+      "reuses": [
+        "viva-basic-processes",
+        "viva-maboss",
+        "viva-pde-particle",
+        "viva-tellurium"
+      ],
+      "simulator_refs": [],
+      "studies": [
+        "s0-coupling-calibration",
+        "s3-distance",
+        "s2-dose",
+        "s1-survival-validation"
+      ],
+      "investigations": [
+        "tnf-fate-in-space"
+      ]
+    },
+    {
+      "slug": "viva-munk",
+      "name": "viva-munk",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-munk",
+      "description": "vivarium wrapper for pymunk",
+      "methods": {
+        "formalism": [
+          "abm"
+        ],
+        "space": [
+          "offlattice"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "cell",
+          "tissue"
+        ]
+      },
+      "counts": {
+        "processes": 11,
+        "steps": 4,
+        "composites": 9,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [
+        "viva-emitters"
+      ],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-munk-studies",
+      "name": "viva-munk-studies",
+      "kind": "workspace",
+      "published": true,
+      "dashboard_url": "https://vivarium-collective.github.io/viva-munk-studies/workbench",
+      "source": "https://github.com/vivarium-collective/viva-munk-studies",
+      "description": "Studies and investigations for viva-munk (pymunk 2D multi-cell physics); the simulator is the pinned viva-munk package. Onboarding to the vivarium-workbench.",
+      "methods": {},
+      "counts": {
+        "processes": 0,
+        "steps": 0,
+        "composites": 0,
+        "studies": 9,
+        "investigations": 1
+      },
+      "reuses": [
+        "viva-munk"
+      ],
+      "simulator_refs": [
+        {
+          "repo": "viva-munk",
+          "ref": "0.1.0"
+        }
+      ],
+      "studies": [
+        "biofilm",
+        "inclusion-bodies",
+        "bending-pressure",
+        "attachment",
+        "mother-machine",
+        "daughter-machine",
+        "glucose-growth",
+        "chemotaxis",
+        "quorum-sensing"
+      ],
+      "investigations": [
+        "composite-gallery"
+      ]
+    },
+    {
+      "slug": "viva-nfsim",
+      "name": "viva-nfsim",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-nfsim",
+      "description": "A process-bigraph wrapper for BioNetGen/NFSim",
+      "methods": {
+        "formalism": [
+          "rule"
+        ],
+        "space": [
+          "none"
+        ],
+        "stoch": [
+          "stoch"
+        ],
+        "scale": [
+          "network"
+        ]
+      },
+      "counts": {
+        "processes": 2,
+        "steps": 1,
+        "composites": 2,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-opencor",
+      "name": "viva-opencor",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-opencor",
+      "description": "Process-bigraph wrappers for OpenCOR / CellML (Physiome models) via libOpenCOR — the CellML counterpart to viva-copasi / viva-tellurium",
+      "methods": {
+        "formalism": [
+          "ode"
+        ],
+        "space": [
+          "none",
+          "compartmental"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "network",
+          "physiological"
+        ]
+      },
+      "counts": {
+        "processes": 1,
+        "steps": 3,
+        "composites": 2,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-openmm",
+      "name": "viva-openmm",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-openmm",
+      "description": "process-bigraph OpenMM MD wrapper (Martini CG + all-atom solvated relax)",
+      "methods": {
+        "formalism": [
+          "md"
+        ],
+        "space": [
+          "molecular"
+        ],
+        "stoch": [
+          "det",
+          "stoch"
+        ],
+        "scale": [
+          "molecular"
+        ]
+      },
+      "counts": {
+        "processes": 1,
+        "steps": 1,
+        "composites": 0,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-oxidizeme",
+      "name": "viva-oxidizeme",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-oxidizeme",
+      "description": "Process-bigraph wrapper for OxidizeME — a genome-scale ME-model of E. coli with ROS damage/repair (Yang et al. 2019 PNAS / Palsson lab)",
+      "methods": {
+        "formalism": [
+          "fba"
+        ],
+        "space": [
+          "none"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "network"
+        ]
+      },
+      "counts": {
+        "processes": 0,
+        "steps": 1,
+        "composites": 1,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-parsimony",
+      "name": "viva-parsimony",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-parsimony",
+      "description": "Reusable process-bigraph packing of 3D structural models (parsimony engine wrapper)",
+      "methods": {
+        "formalism": [
+          "structural"
+        ],
+        "space": [
+          "molecular"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "molecular"
+        ]
+      },
+      "counts": {
+        "processes": 0,
+        "steps": 2,
+        "composites": 1,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-pde-particle",
+      "name": "viva-pde-particle",
+      "kind": "workspace",
+      "published": true,
+      "dashboard_url": "https://vivarium-collective.github.io/viva-pde-particle/workbench",
+      "source": "https://github.com/vivarium-collective/viva-pde-particle",
+      "description": "PDE/particle hybrid co-simulation (FEniCSx/finite volume + Smoldyn) with process-bigraph, benchmarked against vcell-fvsolver's embedded hybrid solver",
+      "methods": {},
+      "counts": {
+        "processes": 8,
+        "steps": 6,
+        "composites": 8,
+        "studies": 18,
+        "investigations": 3
+      },
+      "reuses": [
+        "viva-fenics",
+        "viva-smoldyn"
+      ],
+      "simulator_refs": [],
+      "studies": [
+        "fenicsx-same-problem",
+        "sphere-cosim-vs-native",
+        "field-modulated-decay",
+        "unstructured-geometry",
+        "performance-scaling",
+        "splitting-schemes",
+        "separable-calcium-sparks",
+        "two-way-exchange",
+        "bimolecular-hybrid",
+        "coupled-sparks-fast-diffusion",
+        "single-channel-fokker-planck",
+        "dumbbell-three-ways",
+        "cosim-boundary-transfer",
+        "sbml-spatial-hybrid",
+        "vcell-geometry-cosim",
+        "near-membrane-fields",
+        "handoff-units-and-binning",
+        "coupling-interval-convergence"
+      ],
+      "investigations": [
+        "hybrid-generalizability",
+        "vcell-hybrid-paper-benchmarks",
+        "cosim-vs-embedded-hybrid"
+      ]
+    },
+    {
+      "slug": "viva-pennylane-adversarial",
+      "name": "viva-pennylane-adversarial",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-pennylane-adversarial",
+      "description": "",
+      "methods": {
+        "formalism": [
+          "quantum_ml"
+        ],
+        "space": [
+          "none"
+        ],
+        "stoch": [
+          "stoch"
+        ],
+        "scale": [
+          "network"
+        ]
+      },
+      "counts": {
+        "processes": 1,
+        "steps": 0,
+        "composites": 4,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-pennylane-data-reuploading",
+      "name": "viva-pennylane-data-reuploading",
+      "kind": "workspace",
+      "published": true,
+      "dashboard_url": "https://vivarium-collective.github.io/viva-pennylane-data-reuploading/workbench",
+      "source": "https://github.com/vivarium-collective/viva-pennylane-data-reuploading",
+      "description": "",
+      "methods": {},
+      "counts": {
+        "processes": 5,
+        "steps": 0,
+        "composites": 7,
+        "studies": 3,
+        "investigations": 1
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [
+        "quantum-classifier-evaluation",
+        "genotype-phenotype-baseline",
+        "v2ecoli-real-data"
+      ],
+      "investigations": [
+        "quantum-multi-omic-classifier"
+      ]
+    },
+    {
+      "slug": "viva-phreeqc",
+      "name": "viva-phreeqc",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-phreeqc",
+      "description": "Genuine USGS PHREEQC (IPhreeqc) engine as a reusable, config-driven process-bigraph bridge.",
+      "methods": {
+        "formalism": [
+          "thermo"
+        ],
+        "space": [
+          "none",
+          "compartmental"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "molecular",
+          "network"
+        ]
+      },
+      "counts": {
+        "processes": 1,
+        "steps": 0,
+        "composites": 0,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [
+        "engine-core"
+      ],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-pkpdsim",
+      "name": "viva-pkpdsim",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-pkpdsim",
+      "description": "Process-bigraph bridge to pbpk-lite — whole-body PBPK / PK-PD simulation",
+      "methods": {
+        "formalism": [
+          "ode"
+        ],
+        "space": [
+          "compartmental"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "physiological"
+        ]
+      },
+      "counts": {
+        "processes": 0,
+        "steps": 1,
+        "composites": 0,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-pyabc",
+      "name": "viva-pyabc",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-pyabc",
+      "description": "Process-bigraph bridge to pyABC — approximate Bayesian computation (ABC-SMC) for likelihood-free calibration",
+      "methods": {
+        "formalism": [
+          "inverse",
+          "uq"
+        ],
+        "space": [
+          "none"
+        ],
+        "stoch": [
+          "stoch"
+        ],
+        "scale": [
+          "network",
+          "cell"
+        ]
+      },
+      "counts": {
+        "processes": 0,
+        "steps": 1,
+        "composites": 0,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-pysces",
+      "name": "viva-pysces",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-pysces",
+      "description": "Process-bigraph wrapper for PySCeS (Python Simulator for Cellular Systems)",
+      "methods": {
+        "formalism": [
+          "ode"
+        ],
+        "space": [
+          "none"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "network"
+        ]
+      },
+      "counts": {
+        "processes": 1,
+        "steps": 3,
+        "composites": 0,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [
+        "engine-core"
+      ],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-reactive-system",
+      "name": "viva-reactive-system",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-reactive-system",
+      "description": "Process-bigraph wrapper for Milner-style Bigraphical Reactive Systems, with a worked MAPK signalling example.",
+      "methods": {
+        "formalism": [
+          "rule"
+        ],
+        "space": [
+          "none"
+        ],
+        "stoch": [
+          "det",
+          "stoch"
+        ],
+        "scale": [
+          "network"
+        ]
+      },
+      "counts": {
+        "processes": 1,
+        "steps": 3,
+        "composites": 1,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-readdy",
+      "name": "viva-readdy",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-readdy",
+      "description": "Process-bigraph wrapper for the ReaDDy particle-based reaction-diffusion simulator",
+      "methods": {
+        "formalism": [
+          "particle_rd"
+        ],
+        "space": [
+          "offlattice"
+        ],
+        "stoch": [
+          "stoch"
+        ],
+        "scale": [
+          "molecular",
+          "cell"
+        ]
+      },
+      "counts": {
+        "processes": 1,
+        "steps": 1,
+        "composites": 2,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-sbml-decomposition",
+      "name": "viva-sbml-decomposition",
+      "kind": "workspace",
+      "published": true,
+      "dashboard_url": "https://vivarium-collective.github.io/viva-sbml-decomposition/workbench",
+      "source": "https://github.com/vivarium-collective/viva-sbml-decomposition",
+      "description": "Methods investigation: SBML in Tellurium vs process-bigraph decomposition — speed x accuracy x composability tradeoffs",
+      "methods": {},
+      "counts": {
+        "processes": 6,
+        "steps": 27,
+        "composites": 7,
+        "studies": 22,
+        "investigations": 2
+      },
+      "reuses": [
+        "viva-tellurium"
+      ],
+      "simulator_refs": [],
+      "studies": [
+        "recover-stochastic-abm",
+        "recover-gene-switch-rational-laws",
+        "recover-enzyme-kinetics",
+        "recover-oscillator-data-richness",
+        "recover-oscillator",
+        "recoverability-frontier",
+        "bayesian-calibration",
+        "recover-gene-switch",
+        "recover-mass-action",
+        "recover-enzyme-moiety-aware",
+        "sensitivity-uq",
+        "sbml-in-tellurium",
+        "rust-engine-frontier",
+        "cross-engine-coupling",
+        "biological-modular-seam",
+        "decomposition-synthesis",
+        "cross-engine-validation",
+        "fully-native-pbg",
+        "ensemble-and-multirate",
+        "bigger-models-and-abm-limit",
+        "scaling-benchmarks",
+        "mechanical-split-cost"
+      ],
+      "investigations": [
+        "discovery-sbml-recovery",
+        "sbml-decomposition"
+      ]
+    },
+    {
+      "slug": "viva-showcase",
+      "name": "viva-showcase",
+      "kind": "workspace",
+      "published": true,
+      "dashboard_url": "https://vivarium-collective.github.io/viva-showcase/workbench",
+      "source": "https://github.com/vivarium-collective/viva-showcase",
+      "description": "Showcase of the viva ecosystem's simulators — one investigation per simulator demonstrating basic functionality.",
+      "methods": {},
+      "counts": {
+        "processes": 0,
+        "steps": 0,
+        "composites": 0,
+        "studies": 33,
+        "investigations": 17
+      },
+      "reuses": [
+        "viva-amici",
+        "viva-artistoo",
+        "viva-caspule",
+        "viva-comets",
+        "viva-copasi",
+        "viva-equilibrator",
+        "viva-fenics",
+        "viva-grammar",
+        "viva-lammps",
+        "viva-maboss",
+        "viva-medyan",
+        "viva-mem3dg",
+        "viva-reactive-system",
+        "viva-readdy",
+        "viva-simbio",
+        "viva-tellurium",
+        "viva-tstmd"
+      ],
+      "simulator_refs": [
+        {
+          "repo": "viva-mem3dg",
+          "ref": "0.1.1"
+        },
+        {
+          "repo": "viva-amici",
+          "ref": "63ce10b"
+        },
+        {
+          "repo": "viva-maboss",
+          "ref": "0.1.3"
+        },
+        {
+          "repo": "viva-reactive-system",
+          "ref": "0.1.0"
+        },
+        {
+          "repo": "viva-caspule",
+          "ref": "0.1.0"
+        },
+        {
+          "repo": "viva-fenics",
+          "ref": "0.3.0"
+        },
+        {
+          "repo": "viva-artistoo",
+          "ref": "0.1.0"
+        },
+        {
+          "repo": "viva-tellurium",
+          "ref": "0.2.4"
+        },
+        {
+          "repo": "viva-simbio",
+          "ref": "c43ecf0"
+        },
+        {
+          "repo": "viva-lammps",
+          "ref": "0.1.1"
+        },
+        {
+          "repo": "viva-comets",
+          "ref": "0.1.0"
+        },
+        {
+          "repo": "viva-copasi",
+          "ref": "0.2.2"
+        },
+        {
+          "repo": "viva-readdy",
+          "ref": "0.1.0"
+        },
+        {
+          "repo": "viva-tstmd",
+          "ref": "0.1.0"
+        },
+        {
+          "repo": "viva-grammar",
+          "ref": "0.1.0"
+        },
+        {
+          "repo": "viva-equilibrator",
+          "ref": "0.1.0"
+        },
+        {
+          "repo": "viva-medyan",
+          "ref": "0.1.0"
+        }
+      ],
+      "studies": [
+        "membrane-deflation",
+        "membrane-demo",
+        "membrane-patch",
+        "exponential-decay",
+        "toggle-switch",
+        "mapk-brs-basics",
+        "bond-network-demo",
+        "bond-network-with-viz",
+        "reaction-diffusion",
+        "moving-boundary",
+        "poisson-validation",
+        "complex-geometry",
+        "mesh-convergence",
+        "navier-stokes",
+        "transient-diffusion",
+        "gg-01-differential-adhesion-sorting",
+        "gg-02-sign-and-temperature-controls",
+        "decay-with-viz",
+        "steady-state",
+        "lotka-volterra",
+        "lj-nve-demo",
+        "lj-nve-demo-with-viz",
+        "dfba-textbook-with-viz",
+        "dfba-textbook-demo",
+        "repressilator-steady-state",
+        "readdy-demo",
+        "readdy-demo-with-viz",
+        "tstmd-contraction-reorientation",
+        "tstmd-network-connectivity",
+        "hypoxia-motility",
+        "vent-feasibility-gate",
+        "network-demo",
+        "network-demo-with-viz"
+      ],
+      "investigations": [
+        "mem3dg",
+        "amici",
+        "maboss",
+        "reactive-system",
+        "caspule",
+        "fenics",
+        "artistoo",
+        "tellurium",
+        "simbio",
+        "lammps",
+        "comets",
+        "copasi",
+        "readdy",
+        "tstmd",
+        "grammar",
+        "equilibrator",
+        "medyan"
+      ]
+    },
+    {
+      "slug": "viva-simbio",
+      "name": "viva-simbio",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-simbio",
+      "description": "Process-bigraph wrapper for simbio (Chemical Reaction Network simulation) — load models from Antimony, simulate with simbio",
+      "methods": {
+        "formalism": [
+          "ode"
+        ],
+        "space": [
+          "none"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "network"
+        ]
+      },
+      "counts": {
+        "processes": 2,
+        "steps": 3,
+        "composites": 3,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-simularium",
+      "name": "viva-simularium",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-simularium",
+      "description": "Generic Simularium adapters for viva / process-bigraph: emitted trajectories -> .simularium",
+      "methods": {},
+      "counts": {
+        "processes": 0,
+        "steps": 1,
+        "composites": 0,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-slim",
+      "name": "viva-slim",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-slim",
+      "description": "Process-bigraph bridge to SLiM — forward-time population-genetic simulation (selection)",
+      "methods": {
+        "formalism": [
+          "popgen"
+        ],
+        "space": [
+          "none"
+        ],
+        "stoch": [
+          "stoch"
+        ],
+        "scale": [
+          "population"
+        ]
+      },
+      "counts": {
+        "processes": 0,
+        "steps": 1,
+        "composites": 0,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-smoldyn",
+      "name": "viva-smoldyn",
+      "kind": "workspace",
+      "published": true,
+      "dashboard_url": "https://vivarium-collective.github.io/viva-smoldyn",
+      "source": "https://github.com/vivarium-collective/viva-smoldyn",
+      "description": "Process-bigraph wrapper for the Smoldyn particle-based spatial stochastic simulator",
+      "methods": {
+        "formalism": [
+          "particle_rd"
+        ],
+        "space": [
+          "offlattice"
+        ],
+        "stoch": [
+          "stoch"
+        ],
+        "scale": [
+          "molecular",
+          "cell"
+        ],
+        "home": "workspace"
+      },
+      "counts": {
+        "processes": 2,
+        "steps": 1,
+        "composites": 5,
+        "studies": 3,
+        "investigations": 1
+      },
+      "reuses": [
+        "viva-emitters"
+      ],
+      "simulator_refs": [],
+      "studies": [
+        "smoldyn-enzyme-kinetics",
+        "smoldyn-dimerization",
+        "smoldyn-crowding"
+      ],
+      "investigations": [
+        "smoldyn-simularium"
+      ]
+    },
+    {
+      "slug": "viva-snakes",
+      "name": "viva-snakes",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-snakes",
+      "description": "Process-bigraph bridge to SNAKES — Petri-net simulation (qualitative / concurrent systems)",
+      "methods": {
+        "formalism": [
+          "petri"
+        ],
+        "space": [
+          "none"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "network"
+        ]
+      },
+      "counts": {
+        "processes": 1,
+        "steps": 0,
+        "composites": 0,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-steps",
+      "name": "viva-steps",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-steps",
+      "description": "Process-bigraph bridge to STEPS — stochastic reaction simulation (SSA; RDME-capable)",
+      "methods": {
+        "formalism": [
+          "ssa"
+        ],
+        "space": [
+          "none",
+          "lattice"
+        ],
+        "stoch": [
+          "stoch"
+        ],
+        "scale": [
+          "network",
+          "cell"
+        ]
+      },
+      "counts": {
+        "processes": 2,
+        "steps": 0,
+        "composites": 0,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-tellurium",
+      "name": "viva-tellurium",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-tellurium",
+      "description": "Process-bigraph wrapper for Tellurium / libroadrunner SBML & Antimony simulation",
+      "methods": {
+        "formalism": [
+          "ode"
+        ],
+        "space": [
+          "none"
+        ],
+        "stoch": [
+          "det",
+          "stoch"
+        ],
+        "scale": [
+          "network"
+        ]
+      },
+      "counts": {
+        "processes": 1,
+        "steps": 5,
+        "composites": 3,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [
+        "engine-core"
+      ],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-torch",
+      "name": "viva-torch",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-torch",
+      "description": "Neural-network surrogate Processes for process-bigraph — learn a drop-in approximation of any Process/Composite",
+      "methods": {
+        "formalism": [
+          "surrogate"
+        ],
+        "space": [
+          "none"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "network",
+          "cell"
+        ]
+      },
+      "counts": {
+        "processes": 1,
+        "steps": 0,
+        "composites": 0,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-tstmd",
+      "name": "viva-tstmd",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/viva-tstmd",
+      "description": "Process-bigraph bridge to the real TST-MD engine (hybrid cellular Potts + bead-spring ECM; Tsingos et al. 2023), run CPU-only via Docker. The 2D engine behind the Merks 3D CPM-ECM reproduction.",
+      "methods": {
+        "formalism": [
+          "cpm",
+          "md"
+        ],
+        "space": [
+          "lattice",
+          "molecular"
+        ],
+        "stoch": [
+          "stoch"
+        ],
+        "scale": [
+          "cell",
+          "tissue"
+        ]
+      },
+      "counts": {
+        "processes": 1,
+        "steps": 0,
+        "composites": 1,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [
+        "viva-cpm"
+      ],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "viva-tumor-tcell",
+      "name": "viva-tumor-tcell",
+      "kind": "workspace",
+      "published": true,
+      "dashboard_url": "https://viva-tumor-tcell.vivaworkbench.org",
+      "source": "https://github.com/vivarium-collective/viva-tumor-tcell",
+      "description": "Process-bigraph port of the tumor-tcell tumor-microenvironment ABM, with viva-munk physics",
+      "methods": {
+        "formalism": [
+          "abm"
+        ],
+        "space": [
+          "offlattice"
+        ],
+        "stoch": [
+          "stoch"
+        ],
+        "scale": [
+          "cell",
+          "tissue"
+        ],
+        "home": "workspace"
+      },
+      "counts": {
+        "processes": 5,
+        "steps": 4,
+        "composites": 5,
+        "studies": 5,
+        "investigations": 1
+      },
+      "reuses": [
+        "viva-munk"
+      ],
+      "simulator_refs": [],
+      "studies": [
+        "phenotype-conversion",
+        "efficacy-at-scale",
+        "killing-assay-cytotoxicity",
+        "tcell-exhaustion",
+        "tumor-microenvironment"
+      ],
+      "investigations": [
+        "tumor-tcell-showcase"
+      ]
+    },
+    {
+      "slug": "viva-vcell-fvsolver",
+      "name": "viva-vcell-fvsolver",
+      "kind": "workspace",
+      "published": true,
+      "dashboard_url": "https://vivarium-collective.github.io/viva-vcell-fvsolver/workbench",
+      "source": "https://github.com/vivarium-collective/viva-vcell-fvsolver",
+      "description": "process-bigraph wrapper around pyvcell / pyvcell-fvsolver — VCell's finite-volume 3D reaction-diffusion PDE solver as a PBG Process",
+      "methods": {
+        "formalism": [
+          "pde"
+        ],
+        "space": [
+          "mesh"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "cell"
+        ],
+        "home": "workspace"
+      },
+      "counts": {
+        "processes": 1,
+        "steps": 1,
+        "composites": 2,
+        "studies": 2,
+        "investigations": 1
+      },
+      "reuses": [],
+      "simulator_refs": [],
+      "studies": [
+        "rd-decay-with-viz",
+        "rd-decay-demo"
+      ],
+      "investigations": [
+        "vcell-finite-volume-reaction-diffusion"
+      ]
+    },
+    {
+      "slug": "vivarium-tyssue",
+      "name": "vivarium-tyssue",
+      "kind": "simulator",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/vivarium-tyssue",
+      "description": "Vivarium Implementation of a Tyssue Euler Methods",
+      "methods": {
+        "formalism": [
+          "mechanical"
+        ],
+        "space": [
+          "offlattice"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "tissue"
+        ]
+      },
+      "counts": {
+        "processes": 11,
+        "steps": 4,
+        "composites": 11,
+        "studies": 0,
+        "investigations": 0
+      },
+      "reuses": [
+        "viva-biomodels",
+        "viva-copasi",
+        "viva-emitters",
+        "viva-simbio",
+        "viva-tellurium"
+      ],
+      "simulator_refs": [],
+      "studies": [],
+      "investigations": []
+    },
+    {
+      "slug": "vivarium-tyssue-studies",
+      "name": "vivarium-tyssue-studies",
+      "kind": "workspace",
+      "published": false,
+      "dashboard_url": "",
+      "source": "https://github.com/vivarium-collective/vivarium-tyssue-studies",
+      "description": "Studies and investigations for the vivarium-tyssue vertex-model engine",
+      "methods": {},
+      "counts": {
+        "processes": 0,
+        "steps": 0,
+        "composites": 0,
+        "studies": 1,
+        "investigations": 1
+      },
+      "reuses": [
+        "viva-biomodels",
+        "viva-copasi",
+        "viva-emitters",
+        "viva-simbio",
+        "viva-tellurium",
+        "vivarium-tyssue"
+      ],
+      "simulator_refs": [
+        {
+          "repo": "vivarium-tyssue",
+          "ref": "0.1.0"
+        }
+      ],
+      "studies": [
+        "lumen-liftoff"
+      ],
+      "investigations": [
+        "monolayer-liftoff"
+      ]
+    }
+  ]
+}
