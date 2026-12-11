@@ -214,14 +214,6 @@
       "tags": []
     },
     {
-      "slug": "viva-composite-nfsim-caspule",
-      "name": "viva-composite-nfsim-caspule",
-      "description": "Process-bigraph composite: CASPULE bond-aware MD coupled to NFSim rule-based kinetics through a configurable observable detector that converts spatial bond clusters into non-spatial species counts.",
-      "subdomain": "viva-composite-nfsim-caspule.vivaworkbench.org",
-      "data": "https://vivarium-collective.github.io/viva-composite-nfsim-caspule/workbench",
-      "tags": []
-    },
-    {
       "slug": "viva-compucell3d-studies",
       "name": "viva-compucell3d-studies",
       "description": "Studies and investigations for viva-compucell3d (CompuCell3D cellular-Potts engine); the simulator is the pinned viva-compucell3d package. CPM demonstrations: sorting, chemotaxis, growth, invasion.",
@@ -235,14 +227,6 @@
       "description": "Dynamic networks as process-bigraph reactions: a catalog of network-reconfiguring rules + SBML reactors on evolving networks",
       "subdomain": "viva-dynamic-networks.vivaworkbench.org",
       "data": "https://vivarium-collective.github.io/viva-dynamic-networks/workbench",
-      "tags": []
-    },
-    {
-      "slug": "viva-hybrid",
-      "name": "viva-hybrid",
-      "description": "Trial: pure-Rust hybrid ODE/SSA engine (SBML + partition metadata) vs Python baselines",
-      "subdomain": "viva-hybrid.vivaworkbench.org",
-      "data": "https://vivarium-collective.github.io/viva-hybrid/workbench",
       "tags": []
     },
     {
@@ -267,22 +251,6 @@
       "description": "Multiscale process-bigraph composite: Boolean cell fate (MaBoSS), NF-kB kinetics (Lipniacki 2004, Tellurium), extracellular TNF field (viva-pde-particle)",
       "subdomain": "viva-multiscale-nfkb.vivaworkbench.org",
       "data": "https://vivarium-collective.github.io/viva-multiscale-nfkb/workbench",
-      "tags": []
-    },
-    {
-      "slug": "viva-pennylane-data-reuploading",
-      "name": "viva-pennylane-data-reuploading",
-      "description": "",
-      "subdomain": "viva-pennylane-data-reuploading.vivaworkbench.org",
-      "data": "https://vivarium-collective.github.io/viva-pennylane-data-reuploading/workbench",
-      "tags": []
-    },
-    {
-      "slug": "viva-vcell-fvsolver",
-      "name": "viva-vcell-fvsolver",
-      "description": "process-bigraph wrapper around pyvcell / pyvcell-fvsolver — VCell's finite-volume 3D reaction-diffusion PDE solver as a PBG Process",
-      "subdomain": "viva-vcell-fvsolver.vivaworkbench.org",
-      "data": "https://vivarium-collective.github.io/viva-vcell-fvsolver/workbench",
       "tags": []
     }
   ]
