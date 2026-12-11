@@ -1,0 +1,20 @@
+# Who may self-publish to the vivaworkbench.org directory.
+#
+# A repository is auto-listed when ALL of these hold:
+#   1. it carries the GitHub topic `vivaworkbench` (the "tag for publication"),
+#   2. its OWNER (org or user) appears below,
+#   3. it has a reachable published read-only bundle at
+#      https://<owner>.github.io/<repo>/workbench,
+#   4. it has not opted out (a `hub: { publish: false }` block in workspace.yaml,
+#      baked into the bundle's hub.json) and is not in registry/denylist.yml.
+#
+# Trust model: the topic alone is not enough — the owner must be allowlisted here.
+# This keeps the public directory to vetted sources while still being self-service
+# for anyone we add. Add an org or a GitHub login, then they can list repos just by
+# tagging + publishing.
+orgs:
+  - vivarium-collective
+# Individual GitHub logins (for contributors outside the org). Example:
+# users:
+#   - eagmon
+users: []

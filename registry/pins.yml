@@ -1,0 +1,126 @@
+# Curated / hand-maintained directory entries. These are ALWAYS listed, in this
+# order, regardless of auto-discovery. A pinned slug is never removed or overridden
+# by the crawler — use this for featured workspaces and for anything you want to
+# control by hand. Auto-discovered repos (see allowlist.yml) are appended after
+# these, deduped by slug (a pin wins).
+#
+# Each item is a full directory entry: slug, name, description, data (bundle URL),
+# and optional subdomain, avatar, tags.
+pins:
+- slug: viva-genesis
+  name: Viva Genesis
+  description: From chemistry to cells — the origin and early evolution of cellular life.
+  subdomain: viva-genesis.vivaworkbench.org
+  data: https://viva-genesis.vivaworkbench.org
+  avatar: https://raw.githubusercontent.com/vivarium-collective/viva-genesis/main/assets/avatar.png
+  tags:
+  - origins
+  - cell biology
+- slug: viva-human-atlas
+  name: HRA Computational Model Atlas
+  description: Computational models mapped to the Human Reference Atlas — organ coverage, connectivity, and FTU-scale studies.
+  data: https://viva-human-atlas.vivaworkbench.org
+  tags:
+  - multicellular
+- slug: viva-cpm-studies
+  name: Cellular Potts Studies
+  description: Morphogenesis and collective cell movement with the Cellular Potts Model, including the Dictyostelium life cycle.
+  data: https://viva-cpm-studies.vivaworkbench.org
+  tags:
+  - multicellular
+  - spatial
+- slug: spatio-flux
+  name: Spatio-Flux
+  description: Spatial metabolism — dynamic flux-balance analysis coupled to reaction–diffusion fields on a lattice.
+  data: https://vivarium-collective.github.io/spatio-flux/workbench
+  tags:
+  - spatial
+  - metabolism
+- slug: viva-biomodels
+  name: BioModels Corpus
+  description: A curated corpus of published systems-biology models, wrapped as composites and explorable side by side.
+  data: https://viva-biomodels.vivaworkbench.org
+  tags:
+  - methods
+  - metabolism
+- slug: mosaic-compose
+  name: MOSAIC
+  description: Multiscale compositional models stitched across spatial and temporal scales.
+  subdomain: mosaic-compose.vivaworkbench.org
+  data: https://mosaic-compose.vivaworkbench.org
+  avatar: https://raw.githubusercontent.com/vivarium-collective/mosaic-compose/main/mosaic-icon.png
+  tags:
+  - methods
+- slug: viva-mgen
+  name: Mycoplasma genitalium WCM
+  description: Reproducing the Karr 2012 whole-cell model of Mycoplasma genitalium.
+  subdomain: viva-mgen.vivaworkbench.org
+  data: https://viva-mgen.vivaworkbench.org
+  tags:
+  - cell biology
+- slug: viva-island-biogeography
+  name: Island Biogeography
+  description: Colonization, extinction, and species–area dynamics on model islands.
+  subdomain: viva-island-biogeography.vivaworkbench.org
+  data: https://viva-island-biogeography.vivaworkbench.org
+  tags:
+  - ecology
+- slug: viva-lumenoid
+  name: Lumenoid
+  description: Organoid morphogenesis — basement-membrane deposition and lumen formation.
+  data: https://viva-lumenoid.vivaworkbench.org
+  tags:
+  - multicellular
+- slug: viva-smoldyn
+  name: Smoldyn
+  description: Particle-based reaction–diffusion simulated with Smoldyn and visualized in Simularium.
+  data: https://vivarium-collective.github.io/viva-smoldyn
+  tags:
+  - spatial
+- slug: viva-tumor-tcell
+  name: Tumor–T-cell
+  description: Tumor and T-cell interaction dynamics in an immune microenvironment.
+  data: https://viva-tumor-tcell.vivaworkbench.org
+  tags:
+  - immune
+- slug: viva-multicell-blueprint
+  name: Multicell Blueprint
+  description: Backend-neutral blueprints for cell and tissue models, composed across simulation paradigms.
+  subdomain: viva-multicell-blueprint.vivaworkbench.org
+  data: https://viva-multicell-blueprint.vivaworkbench.org
+  avatar: https://raw.githubusercontent.com/vivarium-collective/viva-multicell-blueprint/main/assets/avatar.png
+  tags:
+  - multicellularity
+  - tissue
+- slug: meta-modelers-guide
+  name: Meta-Modelers' Guide
+  description: Worked model-composition examples behind the Meta-Modeler's Guide, as runnable studies.
+  subdomain: meta-modelers-guide.vivaworkbench.org
+  data: https://vivarium-collective.github.io/meta-modelers-guide/workbench
+  tags:
+  - composition
+  - methods
+- slug: viva-sbml-decomposition
+  name: SBML Decomposition
+  description: Decomposing published SBML models into reusable process-bigraph composites.
+  subdomain: viva-sbml-decomposition.vivaworkbench.org
+  data: https://vivarium-collective.github.io/viva-sbml-decomposition/workbench
+  tags:
+  - SBML
+  - composition
+- slug: viva-pde-particle
+  name: PDE–Particle Methods
+  description: Reaction–diffusion PDE and particle-based spatial simulation methods.
+  subdomain: viva-pde-particle.vivaworkbench.org
+  data: https://vivarium-collective.github.io/viva-pde-particle/workbench
+  tags:
+  - spatial
+  - methods
+- slug: viva-munk-studies
+  name: Munk Studies
+  description: Bacterial growth, chemotaxis, and surface-attachment studies (viva-munk).
+  subdomain: viva-munk-studies.vivaworkbench.org
+  data: https://vivarium-collective.github.io/viva-munk-studies/workbench
+  tags:
+  - microbial
+  - chemotaxis

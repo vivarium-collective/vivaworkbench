@@ -1,0 +1,8 @@
+# Repositories to EXCLUDE from auto-discovery even when they are otherwise eligible
+# (abuse, spam, broken, or a deliberate hold). A denylisted repo is dropped from the
+# directory on the next registry rebuild. Entries are matched case-insensitively.
+#
+# `slugs`  — by repository name (the directory slug), e.g. "viva-example"
+# `repos`  — by "owner/repo" when the slug alone is ambiguous
+slugs: []
+repos: []
