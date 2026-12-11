@@ -1,0 +1,473 @@
+/* Vivarium Workbench hub shell: hash router + one data-load + per-view renderers.
+   Routes: #/explore (default) · #/methods · #/workspaces · #/build.
+   The Workspaces view is the published-workspaces directory (unchanged behavior):
+   search, tag filter, expandable rows, lazy per-workspace detail fetch. A row links
+   to the clean shareable pretty path /<slug> (resolved by 404.html → /app/?ws=<slug>);
+   a slug-less external CORS bundle falls back to /app/?data=<url>. Adding a workspace
+   = one entry in workspaces.json; no change here.
+   Pure functions are exported so they can be tested in node without a DOM. */
+
+export const ROUTES = ["explore", "methods", "workspaces", "build"];
+
+export function routeFromHash(hash) {
+  var m = /^#\/?([a-z]+)/.exec(String(hash || ""));
+  return m && ROUTES.indexOf(m[1]) >= 0 ? m[1] : "explore";
+}
+
+// One load of both data files. ecosystem.json is optional (first deploy / offline):
+// a failure degrades to ecosystem:null so the directory still works.
+export function loadData(fetchFn) {
+  var getJSON = function (u) {
+    return fetchFn(u, { headers: { Accept: "application/json" } })
+      .then(function (r) { return r && r.ok !== false ? r.json() : null; });
+  };
+  var eco = getJSON("ecosystem.json").catch(function () { return null; });
+  var ws = getJSON("workspaces.json")
+    .then(function (d) { return (d && d.workspaces) || []; })
+    .catch(function () { return null; });   // null = could not load (distinct from empty)
+  return Promise.all([eco, ws]).then(function (r) { return { ecosystem: r[0], workspaces: r[1] }; });
+}
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+function trim(u){ return String(u||"").replace(/\/+$/, ""); }
+
+// ── Workspaces view (the published-workspaces directory) ──────────────────────
+var detailCache = {};               // slug → fetched preview (so re-expand is instant)
+var blob = {};                      // slug → extra search text (studies, simulators, composites)
+
+function renderWorkspaces(root, state) {
+  root.innerHTML =
+    '<section id="workspaces">'
+    + '<input class="ws-search" id="ws-search" type="search" autocomplete="off" spellcheck="false"'
+    + ' placeholder="Search workspaces…"'
+    + ' aria-label="Search workspaces" disabled>'
+    + '<div class="ws-head"><h2>Published workspaces</h2><span class="ws-count" id="ws-count"></span></div>'
+    + '<div class="ws-list" id="ws-list" hidden></div>'
+    + '<p class="ws-empty" id="ws-empty">Loading…</p>'
+    + '<div class="st-section" id="st-section"></div>'
+    + '</section>';
+  renderStudies(root.querySelector("#st-section"), state);
+  var listEl = root.querySelector("#ws-list");
+  var emptyEl = root.querySelector("#ws-empty");
+  var countEl = root.querySelector("#ws-count");
+  var searchEl = root.querySelector("#ws-search");
+  var all = [];
+  var shownSig = "";                  // slugs currently rendered — avoids needless repaints
+  var alive = function () { return root.contains(searchEl); };  // view still mounted?
+
+  function hrefOf(w){
+    // The pretty path /<slug> resolves to /app/?ws=<slug>, which makes the app build
+    // basePath = https://<slug>.vivaworkbench.org. That's only correct for a HUB-LIVE
+    // workspace — one actually published at its subdomain (build_registry.py sets its
+    // `data` to that subdomain). A workspace whose `data` is a github.io subpath bundle
+    // has NO live subdomain, so the pretty path would dead-end ("Load failed"); link it
+    // straight to its working `data` origin via ?data= instead. A working link beats a
+    // shareable-but-broken one.
+    var slug = String(w.slug || ""), data = trim(w.data || "");
+    if (slug && data.indexOf("//" + slug + ".vivaworkbench.org") >= 0)
+      return "/" + encodeURIComponent(slug);              // hub-live → clean, shareable pretty path
+    if (data) return "/app/?data=" + encodeURIComponent(data);  // subpath/external → working origin
+    if (slug) return "/" + encodeURIComponent(slug);
+    return "/";
+  }
+  function baseOf(w){ return trim(w.data) || (w.subdomain ? "https://" + trim(w.subdomain) : ""); }
+
+  // ── Filter: match name, slug, description, tags, and (once indexed) the
+  //    workspace's study titles + simulator/module + composite names. ─────────
+  function matches(w, q){
+    if (!w.slug) return false;
+    if (!q) return true;
+    var hay = ((w.name||"")+" "+(w.slug||"")+" "+(w.description||"")+" "
+             + ((w.tags||[]).join(" "))+" "+(blob[w.slug]||"")).toLowerCase();
+    return hay.indexOf(q) >= 0;
+  }
+
+  // ── Per-workspace bundle fetch: feeds BOTH the search index and the preview ─
+  function fetchBundle(w){
+    if (detailCache[w.slug]) return Promise.resolve(detailCache[w.slug]);
+    var base = baseOf(w);
+    if (!base) return Promise.resolve(null);
+    var getJSON = function(u){ return fetch(u,{headers:{Accept:"application/json"}}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}); };
+    return Promise.all([
+      getJSON(base + "/api/workspace.json"),
+      getJSON(base + "/api/composites.json"),
+    ]).then(function(res){
+      var wsj = res[0], cj = res[1];
+      var comps = (cj && Array.isArray(cj.composites)) ? cj.composites : [];
+      var data = { workspace: wsj, composites: (cj && Array.isArray(cj.composites)) ? comps.length : null };
+      if (wsj || data.composites != null) detailCache[w.slug] = data;
+      // Build the search blob: study/investigation titles + simulator modules + composite names.
+      var parts = [];
+      ((wsj && wsj.investigations) || []).forEach(function(iv){ parts.push(iv.title||iv.name||""); });
+      Object.keys((wsj && wsj.imports) || {}).forEach(function(p){ parts.push(p); });
+      comps.forEach(function(c){ parts.push(typeof c === "string" ? c : ((c && (c.name||c.id)) || "")); });
+      if (parts.length) blob[w.slug] = parts.join(" ").toLowerCase();
+      return data;
+    });
+  }
+
+  // ── Lazy per-workspace preview: real counts from the published bundle ───────
+  function renderDetail(detailEl, w, data){
+    var invs = (data && data.workspace && data.workspace.investigations) || [];
+    var comps = (data && data.composites != null) ? data.composites : null;
+    var imports = (data && data.workspace && data.workspace.imports) || {};
+    var pkgs = Object.keys(imports);
+    var fullDesc = (data && data.workspace && data.workspace.description) || w.description || "";
+
+    var stats = [];
+    if (invs.length) stats.push('<span class="stat"><b>'+invs.length+'</b> <span>investigation'+(invs.length===1?'':'s')+'</span></span>');
+    if (comps != null) stats.push('<span class="stat"><b>'+comps+'</b> <span>composite'+(comps===1?'':'s')+'</span></span>');
+    if (pkgs.length) stats.push('<span class="stat"><b>'+pkgs.length+'</b> <span>module'+(pkgs.length===1?'':'s')+'</span></span>');
+
+    var invList = invs.slice(0,5).map(function(iv){
+      var st = String(iv.status||"").toLowerCase();
+      return '<li><span class="inv-status'+(st==="active"?" active":"")+'">'+esc(iv.status||"—")+'</span>'
+           + '<span class="inv-title">'+esc(iv.title||iv.name||"")+'</span></li>';
+    }).join("");
+    var invMore = invs.length>5 ? '<li style="color:var(--muted);font-size:.82rem">+ '+(invs.length-5)+' more</li>' : "";
+
+    var pkgHtml = pkgs.length
+      ? '<p class="pkgs">Built on '+pkgs.slice(0,10).map(function(p){return '<code>'+esc(p)+'</code>';}).join("")
+        + (pkgs.length>10?(" +"+(pkgs.length-10)+" more"):"")+'</p>' : "";
+
+    detailEl.innerHTML =
+      (fullDesc ? '<p class="ws-detail-desc">'+esc(fullDesc)+'</p>' : '')
+      + (stats.length ? '<div class="ws-stats">'+stats.join("")+'</div>' : '')
+      + (invList ? '<ul class="ws-invs">'+invList+invMore+'</ul>' : '')
+      + pkgHtml;
+  }
+
+  function loadDetail(detailEl, w){
+    if (detailCache[w.slug]){ renderDetail(detailEl, w, detailCache[w.slug]); return; }
+    detailEl.innerHTML = '<p class="ws-loading">Loading preview…</p>';
+    fetchBundle(w).then(function(data){ renderDetail(detailEl, w, data || {}); });
+  }
+
+  function itemHtml(w, i){
+    var name = w.name || w.slug || "", desc = w.description || "";
+    var did = "ws-d-" + i;
+    return '<div class="ws-item">'
+      + '<div class="ws-rowline">'
+      +   '<a class="ws-row" href="'+hrefOf(w)+'">'
+      +     '<span class="ws-name">'+esc(name)+'</span>'
+      +     '<span class="ws-desc">'+esc(desc)+'</span>'
+      +     '<span class="ws-go" aria-hidden="true">&rarr;</span>'
+      +   '</a>'
+      +   '<button class="ws-info" type="button" aria-expanded="false" aria-controls="'+did+'" aria-label="Preview '+esc(name)+'">'
+      +     '<span class="ws-arrow" aria-hidden="true">&#9662;</span>'
+      +   '</button>'
+      + '</div>'
+      + '<div class="ws-detail" id="'+did+'" hidden></div>'
+      + '</div>';
+  }
+
+  function paint(){
+    var q = (searchEl.value || "").trim().toLowerCase();
+    var shown = all.filter(function (w) { return matches(w, q); });
+    shownSig = shown.map(function(w){ return w.slug; }).join(",");
+    listEl.innerHTML = shown.map(itemHtml).join("");
+    listEl.hidden = shown.length === 0;
+    emptyEl.hidden = shown.length !== 0;
+    if (!shown.length) emptyEl.textContent = q ? "No workspaces match your search." : "No public workspaces yet.";
+    countEl.textContent = q
+      ? (shown.length + " of " + all.length)
+      : (all.length + (all.length === 1 ? " workspace" : " workspaces"));
+
+    // Row = open the workspace (native link). Chevron = expand the preview in place,
+    // loading its real counts on first open.
+    listEl.querySelectorAll(".ws-item").forEach(function(item, idx){
+      var w = shown[idx];
+      var btn = item.querySelector(".ws-info");
+      var detail = item.querySelector(".ws-detail");
+      btn.addEventListener("click", function(){
+        var open = btn.getAttribute("aria-expanded") === "true";
+        btn.setAttribute("aria-expanded", open ? "false" : "true");
+        detail.hidden = open;
+        if (!open && !detail.getAttribute("data-loaded")){
+          detail.setAttribute("data-loaded","1");
+          loadDetail(detail, w);
+        }
+      });
+    });
+  }
+
+  // Repaint only if new index data actually changes which rows match the active query —
+  // keeps any expanded preview intact while the background index fills in.
+  function maybeRepaint(){
+    var q = (searchEl.value || "").trim().toLowerCase();
+    if (!q) return;
+    var sig = all.filter(function(w){ return matches(w, q); }).map(function(w){ return w.slug; }).join(",");
+    if (sig !== shownSig) paint();
+  }
+
+  // Background: index every workspace's studies + simulators so search reaches them.
+  // A small worker pool keeps the directory responsive while bundles stream in.
+  function indexAll(){
+    var i = 0, CONC = 4;
+    function worker(){
+      if (i >= all.length) return;
+      var w = all[i++];
+      fetchBundle(w).then(function(){ maybeRepaint(); worker(); });
+    }
+    for (var k = 0; k < CONC; k++) worker();
+  }
+
+  state.then(function (d) {
+    if (!alive()) return;
+    if (d.workspaces === null) { emptyEl.textContent = "Could not load the workspace list."; return; }
+    all = d.workspaces;
+    if (!all.length) { emptyEl.textContent = "No public workspaces yet."; return; }
+    searchEl.disabled = false;
+    searchEl.addEventListener("input", paint);
+    paint();
+    indexAll();
+  });
+}
+
+// ── Aggregate studies & investigations (names only, from ecosystem.json) ──────
+export function aggregateStudies(repos) {
+  var out = [];
+  (repos || []).forEach(function (r) {
+    var href = (r.published && r.dashboard_url) ? r.dashboard_url : (r.source || "");
+    [["study", r.studies], ["investigation", r.investigations]].forEach(function (p) {
+      (p[1] || []).forEach(function (e) {
+        var title = (e && typeof e === "object") ? (e.name || e.title || "") : e;
+        if (!title) return;
+        out.push({ title: String(title), kind: p[0], workspace: r.name, workspaceSlug: r.slug, href: href });
+      });
+    });
+  });
+  out.sort(function (a, b) {
+    return String(a.workspace).localeCompare(String(b.workspace)) || a.title.localeCompare(b.title);
+  });
+  return out;
+}
+
+export function filterStudies(items, query) {
+  var q = String(query || "").trim().toLowerCase();
+  if (!q) return items;
+  return items.filter(function (it) {
+    return String(it.title).toLowerCase().indexOf(q) >= 0 || String(it.workspace).toLowerCase().indexOf(q) >= 0;
+  });
+}
+
+function renderStudies(host, state) {
+  state.then(function (d) {
+    if (!host.isConnected || !d || !d.ecosystem) return;
+    var items = aggregateStudies(d.ecosystem.repos);
+    if (!items.length) return;
+    host.innerHTML = '<div class="ws-head"><h2>Studies &amp; Investigations</h2><span class="ws-count" id="st-count"></span></div>'
+      + '<input class="ws-search st-search" type="search" autocomplete="off" spellcheck="false"'
+      + ' placeholder="Search studies &amp; investigations\u2026" aria-label="Search studies and investigations">'
+      + '<div class="ws-list" id="st-list"></div>';
+    var listEl = host.querySelector("#st-list"), countEl = host.querySelector("#st-count"), inputEl = host.querySelector(".st-search");
+    function paint() {
+      var shown = filterStudies(items, inputEl.value);
+      countEl.textContent = shown.length === items.length ? String(items.length) : shown.length + " of " + items.length;
+      listEl.innerHTML = shown.length ? shown.map(function (it) {
+        var link = it.href ? '<a class="st-open" href="' + esc(it.href) + '" target="_blank" rel="noopener" aria-label="'
+          + esc("Open workspace " + it.workspace + " (for " + it.title + ")") + '">open workspace \u2192</a>' : "";
+        return '<div class="st-row"><span class="st-title">' + esc(it.title) + '</span>'
+          + '<span class="st-kind st-' + it.kind + '">' + it.kind + '</span>'
+          + '<span class="st-ws">' + esc(it.workspace) + '</span>' + link + '</div>';
+      }).join("") : '<p class="ws-empty">No studies match.</p>';
+    }
+    inputEl.addEventListener("input", paint);
+    paint();
+  });
+}
+
+// ── Placeholder views (filled by later tasks) ─────────────────────────────────
+function renderComingNext(root, title) {
+  root.innerHTML = '<section><h2>' + esc(title) + '</h2><p class="ws-empty">Coming next.</p></section>';
+}
+
+// ── Explore view (ecosystem map) ──────────────────────────────────────────────
+var KINDS = ["simulator", "workspace", "hybrid", "other"];
+var KIND_TITLE = { simulator: "Simulators", workspace: "Workspaces", hybrid: "Hybrids", other: "Other" };
+
+// Group repos by kind, preserving input order. Unknown/missing kinds go to "other".
+export function groupByKind(repos) {
+  var g = { simulator: [], workspace: [], hybrid: [], other: [] };
+  (repos || []).forEach(function (r) {
+    g[KINDS.indexOf(r.kind) >= 0 ? r.kind : "other"].push(r);
+  });
+  return g;
+}
+
+// Edges for one repo: what it reuses, who reuses it, and its simulator refs.
+export function neighborsOf(repos, slug) {
+  var out = { reuses: [], usedBy: [], simRefs: [] };
+  var me = (repos || []).filter(function (r) { return r.slug === slug; })[0];
+  if (!me) return out;
+  out.reuses = (me.reuses || []).slice();
+  out.simRefs = (me.simulator_refs || []).slice();
+  (repos || []).forEach(function (r) {
+    if (r.slug !== slug && (r.reuses || []).indexOf(slug) >= 0) out.usedBy.push(r.slug);
+  });
+  return out;
+}
+
+function methodChips(m) {
+  var chips = [];
+  Object.keys(m || {}).forEach(function (axis) {
+    [].concat(m[axis] || []).forEach(function (v) {
+      chips.push('<span class="chip" title="' + esc(axis) + '">' + esc(v) + '</span>');
+    });
+  });
+  return chips.join("");
+}
+
+function exploreCard(r) {
+  var pub = r.published && r.dashboard_url
+    ? '<a class="pub-badge" href="' + esc(r.dashboard_url) + '" target="_blank" rel="noopener">published &#8599;</a>' : "";
+  var chips = methodChips(r.methods);
+  return '<div class="ex-card" tabindex="0" role="button" aria-pressed="false" data-slug="' + esc(r.slug) + '">'
+    + '<div class="ex-top"><span class="ex-name">' + esc(r.name || r.slug) + '</span>' + pub + '</div>'
+    + (r.description ? '<p class="ex-desc">' + esc(r.description) + '</p>' : '')
+    + (chips ? '<div class="ex-chips">' + chips + '</div>' : '')
+    + '</div>';
+}
+
+function renderExplore(root, state) {
+  root.innerHTML = '<section id="explore"><p class="ws-empty">Loading…</p></section>';
+  var sec = root.querySelector("#explore");
+  state.then(function (d) {
+    if (!root.contains(sec)) return;
+    var repos = d.ecosystem && d.ecosystem.repos;
+    if (!repos || !repos.length) { sec.innerHTML = '<p class="ws-empty">Ecosystem data unavailable.</p>'; return; }
+    var g = groupByKind(repos);
+    sec.innerHTML = '<p class="ex-hint">Select a repo to highlight how it connects to the rest of the ecosystem.</p>'
+      + '<ul class="ex-legend">'
+      +   '<li class="ex-leg n-reuses">reuses</li>'
+      +   '<li class="ex-leg n-usedby">used by</li>'
+      +   '<li class="ex-leg n-sim">pins simulator</li>'
+      + '</ul>'
+      + KINDS.filter(function (k) { return g[k].length; }).map(function (k) {
+        return '<div class="ex-group"><div class="ws-head"><h2>' + KIND_TITLE[k] + '</h2><span class="ws-count">' + g[k].length + '</span></div>'
+          + '<div class="ex-grid">' + g[k].map(exploreCard).join("") + '</div></div>';
+      }).join("");
+    var cards = [].slice.call(sec.querySelectorAll(".ex-card"));
+    var selected = null;
+    function select(slug) {
+      selected = selected === slug ? null : slug;
+      var n = selected ? neighborsOf(repos, selected) : null;
+      cards.forEach(function (c) {
+        var s = c.getAttribute("data-slug");
+        c.classList.toggle("sel", s === selected);
+        c.classList.toggle("n-reuses", !!n && n.reuses.indexOf(s) >= 0);
+        c.classList.toggle("n-usedby", !!n && n.usedBy.indexOf(s) >= 0);
+        c.classList.toggle("n-sim", !!n && n.simRefs.indexOf(s) >= 0);
+        c.classList.toggle("dim", !!n && !c.matches(".sel,.n-reuses,.n-usedby,.n-sim"));
+        c.setAttribute("aria-pressed", s === selected ? "true" : "false");
+      });
+    }
+    cards.forEach(function (c) {
+      c.addEventListener("click", function (e) { if (e.target.closest("a")) return; select(c.getAttribute("data-slug")); });
+      c.addEventListener("keydown", function (e) {
+        if ((e.key === "Enter" || e.key === " ") && !e.target.closest("a")) { e.preventDefault(); select(c.getAttribute("data-slug")); }
+      });
+    });
+  });
+}
+export function methodsGrid(repos, axes) {
+  var f = (axes && axes.formalism) || {};
+  var labels = f.labels || {};
+  var list = repos || [];
+  var rows = (f.order || []).map(function (key) {
+    return {
+      key: key,
+      label: labels[key] || key,
+      repos: list.filter(function (r) {
+        return r.methods && [].concat(r.methods.formalism || []).indexOf(key) >= 0;
+      }).map(function (r) { return r.slug; })
+    };
+  });
+  var untagged = list.filter(function (r) {
+    return !r.methods || !(r.methods.formalism && r.methods.formalism.length);
+  }).map(function (r) { return r.slug; });
+  return { rows: rows, untagged: untagged };
+}
+
+function renderMethods(root, state) {
+  root.innerHTML = '<section id="methods"><p class="ws-empty">Loading…</p></section>';
+  var sec = root.querySelector("#methods");
+  state.then(function (d) {
+    if (!root.contains(sec)) return;
+    var eco = d.ecosystem;
+    if (!eco || !eco.repos || !eco.repos.length || !eco.method_axes) {
+      sec.innerHTML = '<p class="ws-empty">Ecosystem data unavailable.</p>'; return;
+    }
+    var g = methodsGrid(eco.repos, eco.method_axes);
+    var byslug = {};
+    eco.repos.forEach(function (r) { byslug[r.slug] = r; });
+    function chip(slug) {
+      var r = byslug[slug] || {};
+      var href = r.published && r.dashboard_url ? r.dashboard_url : r.source;
+      var t = esc(slug);
+      return href ? '<a class="chip mx-repo" href="' + esc(href) + '" target="_blank" rel="noopener">' + t + '</a>'
+                  : '<span class="chip mx-repo">' + t + '</span>';
+    }
+    var rows = g.rows.map(function (r) {
+      return '<div class="mx-row' + (r.repos.length ? '' : ' mx-empty') + '">'
+        + '<div class="mx-label">' + esc(r.label) + '<span class="ws-count">' + r.repos.length + '</span></div>'
+        + '<div class="mx-cells">' + (r.repos.length ? r.repos.map(chip).join("") : '<span class="mx-none">no repos</span>') + '</div></div>';
+    }).join("");
+    var untagged = g.untagged.length
+      ? '<div class="mx-untagged"><div class="ws-head"><h2>Untagged</h2><span class="ws-count">' + g.untagged.length + '</span></div>'
+        + '<p class="ex-hint">These repos have no method metadata yet.</p><div class="mx-cells">' + g.untagged.map(chip).join("") + '</div></div>'
+      : '';
+    sec.innerHTML = '<p class="ex-hint">Which repos cover each modeling formalism.</p><div class="mx-grid">' + rows + '</div>' + untagged;
+  });
+}
+function renderBuild(root, state) {
+  function cmd(c) { return '<pre><code>' + esc(c) + '</code></pre>'; }
+  var TEMPLATE = "https://github.com/vivarium-collective/viva-template";
+  var DOCS = "https://vivarium-collective.github.io/viva-docs/";
+  root.innerHTML =
+    '<section><div class="ws-head"><h2>Start</h2></div>'
+    + '<p class="ex-hint">Spin up your own Vivarium workspace in a few minutes.</p>'
+    + '<div class="bd-card"><h3>Path A: Standalone (recommended)</h3>'
+    + '<p>Create a repo from the template, or clone it.</p>'
+    + '<div class="cta" style="margin-bottom:12px"><a class="btn primary" href="' + TEMPLATE + '" target="_blank" rel="noopener">Use this template</a></div>'
+    + cmd("git clone " + TEMPLATE + " my-workspace")
+    + '<p>Then, inside the repo:</p>'
+    + cmd("bash use-this-template-init.sh        # prompts for workspace name, renders templates\n"
+        + "uv venv .venv && source .venv/bin/activate\n"
+        + "uv pip install -e \".[dev]\"            # pulls in vivarium-workbench\n"
+        + "bash scripts/serve.sh                 # or: vivarium-workbench serve --workspace .")
+    + '</div>'
+    + '<div class="bd-card"><h3>Path B: AI-augmented</h3>'
+    + '<p>Install the <code>viva-superpowers</code> Claude Code plugin, then run this inside Claude Code:</p>'
+    + cmd("/viva-workspace my-project")
+    + '</div></section>'
+    + '<section><div class="ws-head"><h2>Publish</h2></div>'
+    + '<p class="ex-hint">Two levels: show up in the directory, and host a live dashboard.</p>'
+    + '<div class="bd-card"><h3>1. Appear in the ecosystem catalog</h3>'
+    + '<p>Add the GitHub topic <code>viva</code> to your repo. Your repo description and topics become your catalog description and tags. The repo must be public and not archived.</p>'
+    + cmd("gh repo edit vivarium-collective/<your-repo> --add-topic viva")
+    + '<p>Or use the repo page: About, the gear icon, Topics.</p></div>'
+    + '<div class="bd-card"><h3>2. Publish an interactive dashboard</h3>'
+    + '<p>Add the workbench publish workflow (hub mode) to your repo. Your workbench is then built and served at <code>&lt;repo&gt;.vivaworkbench.org</code>, and it shows up as a published workbench in the directory on the next refresh. The workflow is moving to shared reusable workflows, so follow the maintained steps in the docs and the template repo.</p>'
+    + '<div class="cta"><a class="btn ghost" href="' + DOCS + '" target="_blank" rel="noopener">viva-docs</a>'
+    + '<a class="btn ghost" href="' + TEMPLATE + '" target="_blank" rel="noopener">viva-template</a></div></div></section>'
+    + '<section><div class="cta"><a class="btn primary" href="' + DOCS + '" target="_blank" rel="noopener">Read the docs</a></div></section>';
+}
+
+var VIEWS = { explore: renderExplore, methods: renderMethods, workspaces: renderWorkspaces, build: renderBuild };
+
+export function render(route, state) {
+  var root = document.getElementById("view");
+  VIEWS[route](root, state);
+  document.querySelectorAll("nav.hub-nav a").forEach(function (a) {
+    if (a.getAttribute("data-route") === route) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+}
+
+if (typeof document !== "undefined") {
+  var state = loadData(fetch.bind(globalThis));
+  var go = function () { render(routeFromHash(location.hash), state); };
+  window.addEventListener("hashchange", go);
+  go();
+}

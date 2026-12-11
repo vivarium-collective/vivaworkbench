@@ -103,6 +103,14 @@
   .ws-row .ws-arrow { color: var(--muted); flex: 0 0 auto; align-self: center; transition: transform .12s ease, color .12s ease; }
   a.ws-row:hover .ws-arrow { transform: translateX(3px); color: var(--fg); }
   .ws-empty { color: var(--muted); margin: 14px 0 0; }
+  .st-section { margin-top: 44px; }
+  .st-search { margin-bottom: 14px; }
+  .st-row { display: flex; align-items: baseline; gap: 12px; padding: 10px; border-bottom: 1px solid var(--line); font-size: .92rem; }
+  .st-title { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .st-kind { font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; flex: 0 0 auto; }
+  .st-ws { color: var(--muted); flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  a.st-open { color: var(--muted); text-decoration: none; flex: 0 0 auto; font-size: .85rem; }
+  a.st-open:hover { color: var(--fg); }
 
   /* Workspace rows: click the row to OPEN; click the chevron to preview in place */
   .ws-item { border-bottom: 1px solid var(--line); }
@@ -173,6 +181,19 @@
     padding: 1px 6px; font-size: .86em;
   }
 
+  /* Hub nav */
+  .hub-nav { display: flex; justify-content: center; gap: 4px; margin-top: 44px; border-bottom: 1px solid var(--line); }
+  .hub-nav a {
+    text-decoration: none; color: var(--muted); font-weight: 600; font-size: .92rem;
+    padding: 10px 14px; border-bottom: 2px solid transparent; margin-bottom: -1px;
+    transition: color .12s ease, border-color .12s ease;
+  }
+  .hub-nav a:hover { color: var(--fg); }
+  .hub-nav a[aria-current="page"] { color: var(--fg); border-bottom-color: var(--ink); }
+  .hub-nav a:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; border-radius: 8px; }
+  main#view { display: block; }
+  main#view > section:first-child { margin-top: 36px; }
+
   footer {
     margin-top: 80px; padding-top: 22px; border-top: 1px solid var(--line);
     color: var(--muted); font-size: .86rem; text-align: center;
@@ -180,6 +201,48 @@
   footer a { text-decoration: none; }
   footer a:hover { color: var(--fg); }
   footer .dot { opacity: .5; margin: 0 6px; }
+  /* Explore */
+  .ex-hint { color: var(--muted); font-size: .88rem; margin: 0 0 18px; }
+  .ex-group { margin-bottom: 28px; }
+  .ex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+  .ex-card { border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: 11px 13px; cursor: pointer; transition: opacity .12s ease, border-color .12s ease, box-shadow .12s ease; }
+  .ex-card:hover { border-color: var(--ring); }
+  .ex-card:focus-visible { outline: 2px solid var(--ring); outline-offset: 1px; }
+  .ex-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .ex-name { font-weight: 600; font-size: .95rem; overflow-wrap: anywhere; }
+  .pub-badge { font-size: .7rem; padding: 1px 8px; border-radius: 999px; background: var(--ink); color: var(--on-ink); text-decoration: none; white-space: nowrap; }
+  .ex-desc { margin: 5px 0 0; color: var(--muted); font-size: .82rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .ex-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+  .chip { font-size: .68rem; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); }
+  .mx-grid { border-top: 1px solid var(--line); }
+  .mx-row { display: grid; grid-template-columns: 220px 1fr; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line); align-items: start; }
+  .mx-label { font-size: .88rem; font-weight: 600; display: flex; gap: 8px; align-items: baseline; }
+  .mx-cells { display: flex; flex-wrap: wrap; gap: 4px; }
+  .mx-repo { text-decoration: none; color: var(--fg); }
+  a.mx-repo:hover { border-color: var(--fg); }
+  .mx-empty .mx-label { color: var(--muted); font-weight: 500; }
+  .mx-none { font-size: .75rem; color: var(--muted); }
+  .mx-untagged { margin-top: 28px; }
+  @media (max-width: 640px) { .mx-row { grid-template-columns: 1fr; gap: 6px; } }
+  .ex-card.dim { opacity: .35; }
+  .ex-card.sel { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+  .ex-card.n-reuses { border-color: #2f7dd1; box-shadow: 0 0 0 1px #2f7dd1; }
+  .ex-card.n-usedby { border-color: #d98a1f; box-shadow: 0 0 0 1px #d98a1f; }
+  .ex-card.n-sim { border-color: #2e9d6a; box-shadow: 0 0 0 1px #2e9d6a; }
+  .ex-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; list-style: none; margin: 0 0 16px; padding: 0; }
+  .ex-leg { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--muted); }
+  .ex-leg::before { content: ""; width: 11px; height: 11px; border-radius: 3px; flex: none; }
+  .ex-leg.n-reuses::before { background: #2f7dd1; }
+  .ex-leg.n-usedby::before { background: #d98a1f; }
+  .ex-leg.n-sim::before { background: #2e9d6a; }
+  /* Build view */
+  .bd-card { background: var(--surface); border: 1px solid var(--line); border-radius: 13px; padding: 18px 20px; margin: 0 0 14px; }
+  .bd-card h3 { margin: 0 0 6px; font-size: 1rem; }
+  .bd-card p { margin: 0 0 12px; color: var(--muted); font-size: .92rem; }
+  .bd-card pre { margin: 0 0 12px; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 9px; overflow-x: auto; font-size: .82rem; line-height: 1.55; }
+  .bd-card code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .bd-card .cta { justify-content: flex-start; }
+  .bd-card :last-child { margin-bottom: 0; }
 </style>
 </head>
 <body>
@@ -195,17 +258,14 @@
     </div>
   </header>
 
-  <section id="workspaces">
-    <input class="ws-search" id="ws-search" type="search" autocomplete="off" spellcheck="false"
-           placeholder="Search workspaces, studies, simulators…"
-           aria-label="Search workspaces, studies, and simulators" disabled>
-    <div class="ws-head">
-      <h2>Published workspaces</h2>
-      <span class="ws-count" id="ws-count"></span>
-    </div>
-    <div class="ws-list" id="ws-list" hidden></div>
-    <p class="ws-empty" id="ws-empty">Loading…</p>
-  </section>
+  <nav class="hub-nav" aria-label="Sections">
+    <a href="#/explore" data-route="explore">Explore</a>
+    <a href="#/methods" data-route="methods">Methods</a>
+    <a href="#/workspaces" data-route="workspaces">Workspaces</a>
+    <a href="#/build" data-route="build">Build</a>
+  </nav>
+
+  <main id="view"></main>
 
   <footer>
     <a href="https://vivariumlab.com">About</a>
@@ -214,195 +274,6 @@
     <span class="dot">&middot;</span><a href="https://github.com/vivarium-collective/process-bigraph">process-bigraph</a>
   </footer>
 </div>
-<script>
-/* Render the published-workspaces directory from workspaces.json as a compact,
-   searchable list (scales to many workspaces). Each row opens the workspace in the
-   single hosted frontend. A row links to the clean, shareable pretty path
-   /<slug> (resolved by 404.html → /app/?ws=<slug>, then tidied by hub-url.js) so
-   what you copy from the address bar is postable; a slug-less external CORS
-   bundle falls back to /app/?data=<url>. Adding a workspace = one entry in
-   workspaces.json; no change to this page. */
-(function () {
-  var listEl = document.getElementById("ws-list");
-  var emptyEl = document.getElementById("ws-empty");
-  var countEl = document.getElementById("ws-count");
-  var searchEl = document.getElementById("ws-search");
-  var all = [];
-  var detailCache = {};               // slug → fetched preview (so re-expand is instant)
-  var blob = {};                      // slug → extra search text (studies, simulators, composites)
-  var shownSig = "";                  // slugs currently rendered — avoids needless repaints
-
-  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
-  function trim(u){ return String(u||"").replace(/\/+$/, ""); }
-  function hrefOf(w){
-    // The pretty path /<slug> resolves to /app/?ws=<slug>, which makes the app build
-    // basePath = https://<slug>.vivaworkbench.org. That's only correct for a HUB-LIVE
-    // workspace — one actually published at its subdomain (build_registry.py sets its
-    // `data` to that subdomain). A workspace whose `data` is a github.io subpath bundle
-    // has NO live subdomain, so the pretty path would dead-end ("Load failed"); link it
-    // straight to its working `data` origin via ?data= instead. A working link beats a
-    // shareable-but-broken one.
-    var slug = String(w.slug || ""), data = trim(w.data || "");
-    if (slug && data.indexOf("//" + slug + ".vivaworkbench.org") >= 0)
-      return "/" + encodeURIComponent(slug);              // hub-live → clean, shareable pretty path
-    if (data) return "/app/?data=" + encodeURIComponent(data);  // subpath/external → working origin
-    if (slug) return "/" + encodeURIComponent(slug);
-    return "/";
-  }
-  function baseOf(w){ return trim(w.data) || (w.subdomain ? "https://" + trim(w.subdomain) : ""); }
-
-  // ── Filter: match name, slug, description, tags, and (once indexed) the
-  //    workspace's study titles + simulator/module + composite names. ─────────
-  function matches(w, q){
-    if (!w.slug) return false;
-    if (!q) return true;
-    var hay = ((w.name||"")+" "+(w.slug||"")+" "+(w.description||"")+" "
-             + ((w.tags||[]).join(" "))+" "+(blob[w.slug]||"")).toLowerCase();
-    return hay.indexOf(q) >= 0;
-  }
-
-  // ── Per-workspace bundle fetch: feeds BOTH the search index and the preview ─
-  function fetchBundle(w){
-    if (detailCache[w.slug]) return Promise.resolve(detailCache[w.slug]);
-    var base = baseOf(w);
-    if (!base) return Promise.resolve(null);
-    var getJSON = function(u){ return fetch(u,{headers:{Accept:"application/json"}}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}); };
-    return Promise.all([
-      getJSON(base + "/api/workspace.json"),
-      getJSON(base + "/api/composites.json"),
-    ]).then(function(res){
-      var wsj = res[0], cj = res[1];
-      var comps = (cj && Array.isArray(cj.composites)) ? cj.composites : [];
-      var data = { workspace: wsj, composites: (cj && Array.isArray(cj.composites)) ? comps.length : null };
-      if (wsj || data.composites != null) detailCache[w.slug] = data;
-      // Build the search blob: study/investigation titles + simulator modules + composite names.
-      var parts = [];
-      ((wsj && wsj.investigations) || []).forEach(function(iv){ parts.push(iv.title||iv.name||""); });
-      Object.keys((wsj && wsj.imports) || {}).forEach(function(p){ parts.push(p); });
-      comps.forEach(function(c){ parts.push(typeof c === "string" ? c : ((c && (c.name||c.id)) || "")); });
-      if (parts.length) blob[w.slug] = parts.join(" ").toLowerCase();
-      return data;
-    });
-  }
-
-  // ── Lazy per-workspace preview: real counts from the published bundle ───────
-  function renderDetail(detailEl, w, data){
-    var invs = (data && data.workspace && data.workspace.investigations) || [];
-    var comps = (data && data.composites != null) ? data.composites : null;
-    var imports = (data && data.workspace && data.workspace.imports) || {};
-    var pkgs = Object.keys(imports);
-    var fullDesc = (data && data.workspace && data.workspace.description) || w.description || "";
-
-    var stats = [];
-    if (invs.length) stats.push('<span class="stat"><b>'+invs.length+'</b> <span>investigation'+(invs.length===1?'':'s')+'</span></span>');
-    if (comps != null) stats.push('<span class="stat"><b>'+comps+'</b> <span>composite'+(comps===1?'':'s')+'</span></span>');
-    if (pkgs.length) stats.push('<span class="stat"><b>'+pkgs.length+'</b> <span>module'+(pkgs.length===1?'':'s')+'</span></span>');
-
-    var invList = invs.slice(0,5).map(function(iv){
-      var st = String(iv.status||"").toLowerCase();
-      return '<li><span class="inv-status'+(st==="active"?" active":"")+'">'+esc(iv.status||"—")+'</span>'
-           + '<span class="inv-title">'+esc(iv.title||iv.name||"")+'</span></li>';
-    }).join("");
-    var invMore = invs.length>5 ? '<li style="color:var(--muted);font-size:.82rem">+ '+(invs.length-5)+' more</li>' : "";
-
-    var pkgHtml = pkgs.length
-      ? '<p class="pkgs">Built on '+pkgs.slice(0,10).map(function(p){return '<code>'+esc(p)+'</code>';}).join("")
-        + (pkgs.length>10?(" +"+(pkgs.length-10)+" more"):"")+'</p>' : "";
-
-    detailEl.innerHTML =
-      (fullDesc ? '<p class="ws-detail-desc">'+esc(fullDesc)+'</p>' : '')
-      + (stats.length ? '<div class="ws-stats">'+stats.join("")+'</div>' : '')
-      + (invList ? '<ul class="ws-invs">'+invList+invMore+'</ul>' : '')
-      + pkgHtml;
-  }
-
-  function loadDetail(detailEl, w){
-    if (detailCache[w.slug]){ renderDetail(detailEl, w, detailCache[w.slug]); return; }
-    detailEl.innerHTML = '<p class="ws-loading">Loading preview…</p>';
-    fetchBundle(w).then(function(data){ renderDetail(detailEl, w, data || {}); });
-  }
-
-  function itemHtml(w, i){
-    var name = w.name || w.slug || "", desc = w.description || "";
-    var did = "ws-d-" + i;
-    return '<div class="ws-item">'
-      + '<div class="ws-rowline">'
-      +   '<a class="ws-row" href="'+hrefOf(w)+'">'
-      +     '<span class="ws-name">'+esc(name)+'</span>'
-      +     '<span class="ws-desc">'+esc(desc)+'</span>'
-      +     '<span class="ws-go" aria-hidden="true">&rarr;</span>'
-      +   '</a>'
-      +   '<button class="ws-info" type="button" aria-expanded="false" aria-controls="'+did+'" aria-label="Preview '+esc(name)+'">'
-      +     '<span class="ws-arrow" aria-hidden="true">&#9662;</span>'
-      +   '</button>'
-      + '</div>'
-      + '<div class="ws-detail" id="'+did+'" hidden></div>'
-      + '</div>';
-  }
-
-  function paint(){
-    var q = (searchEl.value || "").trim().toLowerCase();
-    var shown = all.filter(function (w) { return matches(w, q); });
-    shownSig = shown.map(function(w){ return w.slug; }).join(",");
-    listEl.innerHTML = shown.map(itemHtml).join("");
-    listEl.hidden = shown.length === 0;
-    emptyEl.hidden = shown.length !== 0;
-    if (!shown.length) emptyEl.textContent = q ? "No workspaces match your search." : "No public workspaces yet.";
-    countEl.textContent = q
-      ? (shown.length + " of " + all.length)
-      : (all.length + (all.length === 1 ? " workspace" : " workspaces"));
-
-    // Row = open the workspace (native link). Chevron = expand the preview in place,
-    // loading its real counts on first open.
-    listEl.querySelectorAll(".ws-item").forEach(function(item, idx){
-      var w = shown[idx];
-      var btn = item.querySelector(".ws-info");
-      var detail = item.querySelector(".ws-detail");
-      btn.addEventListener("click", function(){
-        var open = btn.getAttribute("aria-expanded") === "true";
-        btn.setAttribute("aria-expanded", open ? "false" : "true");
-        detail.hidden = open;
-        if (!open && !detail.getAttribute("data-loaded")){
-          detail.setAttribute("data-loaded","1");
-          loadDetail(detail, w);
-        }
-      });
-    });
-  }
-
-  // Repaint only if new index data actually changes which rows match the active query —
-  // keeps any expanded preview intact while the background index fills in.
-  function maybeRepaint(){
-    var q = (searchEl.value || "").trim().toLowerCase();
-    if (!q) return;
-    var sig = all.filter(function(w){ return matches(w, q); }).map(function(w){ return w.slug; }).join(",");
-    if (sig !== shownSig) paint();
-  }
-
-  // Background: index every workspace's studies + simulators so search reaches them.
-  // A small worker pool keeps the directory responsive while bundles stream in.
-  function indexAll(){
-    var i = 0, CONC = 4;
-    function worker(){
-      if (i >= all.length) return;
-      var w = all[i++];
-      fetchBundle(w).then(function(){ maybeRepaint(); worker(); });
-    }
-    for (var k = 0; k < CONC; k++) worker();
-  }
-
-  fetch("workspaces.json", { headers: { Accept: "application/json" } })
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (d) {
-      all = (d && d.workspaces) || [];
-      if (!all.length) { emptyEl.textContent = "No public workspaces yet."; return; }
-      searchEl.disabled = false;
-      searchEl.addEventListener("input", paint);
-      paint();
-      indexAll();
-    })
-    .catch(function () { emptyEl.textContent = "Could not load the workspace list."; });
-})();
-</script>
+<script type="module" src="/app.js"></script>
 </body>
 </html>

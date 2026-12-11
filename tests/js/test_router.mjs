@@ -1,0 +1,14 @@
+import { routeFromHash, loadData } from "../../app.js";
+import assert from "node:assert";
+assert.equal(routeFromHash("#/methods"), "methods");
+assert.equal(routeFromHash("#/workspaces"), "workspaces");
+assert.equal(routeFromHash(""), "explore");          // default-safe
+assert.equal(routeFromHash("#/nonsense"), "explore");
+// loadData tolerates a failed ecosystem.json fetch (first-deploy / offline)
+const fakeFetch = (u) => u.includes("ecosystem")
+  ? Promise.reject(new Error("404"))
+  : Promise.resolve({ json: () => Promise.resolve({ workspaces: [{slug:"w"}] }) });
+const d = await loadData(fakeFetch);
+assert.equal(d.ecosystem, null);                     // degraded, not thrown
+assert.deepEqual(d.workspaces, [{slug:"w"}]);        // directory still usable
+console.log("ok");

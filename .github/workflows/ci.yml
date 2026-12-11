@@ -1,0 +1,23 @@
+name: CI
+on:
+  pull_request:
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Python tests
+        run: |
+          set -e
+          for f in tests/test_*.py; do python3 "$f"; done
+      - name: JS tests
+        run: |
+          set -e
+          if command -v node >/dev/null && ls tests/js/test_*.mjs >/dev/null 2>&1; then
+            for f in tests/js/test_*.mjs; do node "$f"; done
+          fi
