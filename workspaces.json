@@ -190,14 +190,6 @@
       "tags": []
     },
     {
-      "slug": "viva-biofilm",
-      "name": "viva-biofilm",
-      "description": "Rust implementation of individual-based biofilm framework, for vivarium workspaces.",
-      "subdomain": "viva-biofilm.vivaworkbench.org",
-      "data": "https://vivarium-collective.github.io/viva-biofilm/workbench",
-      "tags": []
-    },
-    {
       "slug": "viva-bioreactordesign-studies",
       "name": "viva-bioreactordesign-studies",
       "description": "Studies and investigations for viva-bioreactordesign (BiRD bioreactor engine); the simulator is the pinned viva-bioreactordesign package. bird-transport: cell-engine coupling for v2ecoli mbp.",
