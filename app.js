@@ -14,6 +14,8 @@ export function routeFromHash(hash) {
   return m && ROUTES.indexOf(m[1]) >= 0 ? m[1] : "workspaces";
 }
 
+export var PLUGINS_URL = "https://vivarium-collective.github.io/viva-catalog/plugins.json";
+
 // One load of both data files. ecosystem.json is optional (first deploy / offline):
 // a failure degrades to ecosystem:null so the directory still works.
 export function loadData(fetchFn) {
@@ -25,7 +27,11 @@ export function loadData(fetchFn) {
   var ws = getJSON("workspaces.json")
     .then(function (d) { return (d && d.workspaces) || []; })
     .catch(function () { return null; });   // null = could not load (distinct from empty)
-  return Promise.all([eco, ws]).then(function (r) { return { ecosystem: r[0], workspaces: r[1] }; });
+  // plugins.json (viva-catalog ledger) is optional + cross-origin: failure → plugins:null.
+  var pl = getJSON(PLUGINS_URL)
+    .then(function (d) { return Array.isArray(d) ? d : (d && Array.isArray(d.plugins) ? d.plugins : null); })
+    .catch(function () { return null; });
+  return Promise.all([eco, ws, pl]).then(function (r) { return { ecosystem: r[0], workspaces: r[1], plugins: r[2] }; });
 }
 
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
@@ -329,13 +335,34 @@ function exploreCard(r) {
     + '</div>';
 }
 
+// Browse-only plugin cards (no install: the hub is a static site). Empty/null → hidden.
+export function renderPlugins(host, plugins) {
+  if (!plugins || !plugins.length) { host.innerHTML = ""; return; }
+  var list = function (a) { return [].concat(a || []).join(", "); };
+  host.innerHTML = '<div class="ex-group"><div class="ws-head"><h2>Plugins</h2><span class="ws-count">' + plugins.length + '</span></div>'
+    + '<div class="ex-grid">' + plugins.map(function (p) {
+      var adds = list(p.adds), req = list(p.requires);
+      return '<div class="pl-card">'
+        + '<div class="ex-top"><span class="ex-name">' + esc(p.display_name || p.name || "") + '</span></div>'
+        + (p.description ? '<p class="ex-desc">' + esc(p.description) + '</p>' : '')
+        + (adds ? '<p class="pl-meta"><b>Adds</b> ' + esc(adds) + '</p>' : '')
+        + (req ? '<p class="pl-meta"><b>Requires</b> ' + esc(req) + '</p>' : '')
+        + (p.repo ? '<p class="pl-meta"><a href="' + esc(p.repo) + '" target="_blank" rel="noopener">Repository</a></p>' : '')
+        + '</div>';
+    }).join("") + '</div></div>';
+}
+
 function renderExplore(root, state) {
   root.innerHTML = '<section id="explore"><p class="ws-empty">Loading…</p></section>';
   var sec = root.querySelector("#explore");
   state.then(function (d) {
     if (!root.contains(sec)) return;
     var repos = d.ecosystem && d.ecosystem.repos;
-    if (!repos || !repos.length) { sec.innerHTML = '<p class="ws-empty">Ecosystem data unavailable.</p>'; return; }
+    if (!repos || !repos.length) {
+      sec.innerHTML = '<p class="ws-empty">Ecosystem data unavailable.</p><div id="ex-plugins"></div>';
+      renderPlugins(sec.querySelector("#ex-plugins"), d.plugins);
+      return;
+    }
     var g = groupByKind(repos);
     sec.innerHTML = '<p class="ex-hint">Select a repo to highlight how it connects to the rest of the ecosystem.</p>'
       + '<ul class="ex-legend">'
@@ -346,7 +373,8 @@ function renderExplore(root, state) {
       + KINDS.filter(function (k) { return g[k].length; }).map(function (k) {
         return '<div class="ex-group"><div class="ws-head"><h2>' + KIND_TITLE[k] + '</h2><span class="ws-count">' + g[k].length + '</span></div>'
           + '<div class="ex-grid">' + g[k].map(exploreCard).join("") + '</div></div>';
-      }).join("");
+      }).join("") + '<div id="ex-plugins"></div>';
+    renderPlugins(sec.querySelector("#ex-plugins"), d.plugins);
     var cards = [].slice.call(sec.querySelectorAll(".ex-card"));
     var selected = null;
     function select(slug) {
