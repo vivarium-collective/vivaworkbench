@@ -1141,7 +1141,7 @@ a.viv-bs-commit:hover { text-decoration: underline; }
     <div class="viv-rail-group viv-plugin-dock-group" data-rail-group="extensions" id="viv-rail-extensions" data-empty>
       <div class="viv-rail-group-head">
         <span class="viv-rail-group-head-label">EXTENSIONS</span>
-        <a href="#market" class="viv-rail-ext-add menu-link" data-page="market" role="button" title="Add plugins — open the Catalog" aria-label="Add plugins">+</a>
+        <a href="#market" class="viv-rail-ext-add menu-link" data-page="market" onclick="_setMarketType('plugin')" role="button" title="Add plugins — open the Catalog" aria-label="Add plugins">+</a>
       </div>
       <!-- Zero-state: shown only while the group is data-empty (no enabled plugins). -->
       <div class="viv-plugin-empty-hint">No plugins yet.</div>
@@ -1451,6 +1451,7 @@ a.viv-bs-commit:hover { text-decoration: underline; }
           <button class="market-type-chip"        data-type="composite"     onclick="_setMarketType('composite')" title="Composites">Composites</button>
           <button class="market-type-chip"        data-type="study"         onclick="_setMarketType('study')" title="Studies">Studies</button>
           <button class="market-type-chip"        data-type="investigation" onclick="_setMarketType('investigation')" title="Investigations">Investigations</button>
+          <button class="market-type-chip"        data-type="plugin"        onclick="_setMarketType('plugin')" title="Workbench plugins">Plugins</button>
         </span>
       </div>
     </div>
@@ -3032,6 +3033,7 @@ Nothing on <code id="pr-base-display-2">main</code> changes until someone presse
 <script src="/app/assets/backend-features.js"></script>
 <script src="/app/assets/render-helpers.js"></script>
 <script src="/app/assets/toast.js"></script>
+<script src="/app/assets/plugins-market.js"></script>
 <script src="/app/assets/confirm-modal.js"></script>
 <script src="/app/assets/server-reload.js" onerror="/* reload watcher unavailable */"></script>
 <script src="/app/assets/client.js" onerror="/* live mode unavailable */"></script>
