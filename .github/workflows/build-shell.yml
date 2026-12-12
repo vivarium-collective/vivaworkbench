@@ -14,8 +14,15 @@ name: Build hub shell (always-latest frontend)
 # "I want it live now", the workflow_dispatch trigger stays available.
 
 on:
+  # Instant-push (primary): vivarium-workbench fires this on every merge to its
+  # main (see its notify-hub.yml), so a frontend change reaches vivaworkbench.org
+  # within ~1-2 min instead of waiting on the schedule below. Scheduled cron on
+  # GitHub is unreliable (it silently stops firing for long stretches), so the
+  # dispatch is what keeps the hub actually current; the cron is only a backstop.
+  repository_dispatch:
+    types: [shell]
   schedule:
-    - cron: "17 */3 * * *"   # every 3h at :17 past (00:17, 03:17, … UTC)
+    - cron: "17 5 * * *"    # daily safety net at 05:17 UTC (dispatch is primary)
   workflow_dispatch:
   push:
     branches: [main]
