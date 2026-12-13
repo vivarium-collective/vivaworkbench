@@ -1,0 +1,34 @@
+# Hub-hosted workspace avatars for the vivaworkbench.org directory.
+#
+# A slug listed here gets this icon in the generated workspaces.json, applied by
+# scripts/build_registry.py to BOTH pinned and auto-discovered entries. This is the
+# source of truth for directory icons: the scheduled registry rebuild re-applies it,
+# so an icon set here survives regeneration. A slug NOT listed keeps whatever avatar
+# its own repo declares (hub.avatar in workspace.yaml), else renders a monogram.
+#
+# Files live in /assets/avatars/<slug>.svg (served by the hub, same origin as the
+# directory and the /app/ shell), so the path is root-relative and domain-independent.
+avatars:
+  CRM-FBA: /assets/avatars/CRM-FBA.svg
+  meta-modelers-guide: /assets/avatars/meta-modelers-guide.svg
+  spatio-flux-studies: /assets/avatars/spatio-flux-studies.svg
+  spatio-flux: /assets/avatars/spatio-flux.svg
+  viva-bbe-systems: /assets/avatars/viva-bbe-systems.svg
+  viva-biogears-studies: /assets/avatars/viva-biogears-studies.svg
+  viva-biomodels: /assets/avatars/viva-biomodels.svg
+  viva-bioreactordesign-studies: /assets/avatars/viva-bioreactordesign-studies.svg
+  viva-compucell3d-studies: /assets/avatars/viva-compucell3d-studies.svg
+  viva-cpm-studies: /assets/avatars/viva-cpm-studies.svg
+  viva-dynamic-networks: /assets/avatars/viva-dynamic-networks.svg
+  viva-expressions-studies: /assets/avatars/viva-expressions-studies.svg
+  viva-genesis: /assets/avatars/viva-genesis.svg
+  viva-human-atlas: /assets/avatars/viva-human-atlas.svg
+  viva-island-biogeography: /assets/avatars/viva-island-biogeography.svg
+  viva-lumenoid: /assets/avatars/viva-lumenoid.svg
+  viva-mgen: /assets/avatars/viva-mgen.svg
+  viva-multiscale-nfkb: /assets/avatars/viva-multiscale-nfkb.svg
+  viva-munk-studies: /assets/avatars/viva-munk-studies.svg
+  viva-pde-particle: /assets/avatars/viva-pde-particle.svg
+  viva-sbml-decomposition: /assets/avatars/viva-sbml-decomposition.svg
+  viva-smoldyn: /assets/avatars/viva-smoldyn.svg
+  viva-tumor-tcell: /assets/avatars/viva-tumor-tcell.svg

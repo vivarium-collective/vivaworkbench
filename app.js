@@ -37,6 +37,26 @@ export function loadData(fetchFn) {
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
 function trim(u){ return String(u||"").replace(/\/+$/, ""); }
 
+/* The directory row's leading badge: a workspace's hub avatar (real image) with a
+   monogram beneath as the fallback — same initials + name-derived hue as the /app/
+   shell's workspace picker, so a listed workspace and its opened dashboard match.
+   The monogram is always rendered under the <img>; a failed image is removed in
+   paint() so the monogram shows through. Pure + exported for node tests. */
+export function workspaceAvatarHtml(w){
+  var name = String((w && (w.name || w.slug)) || "");
+  var toks = name.trim().split(/[-_ /.]+/).filter(Boolean);
+  var initials = (((toks[0] || name).charAt(0) + ((toks[1] || "").charAt(0))).toUpperCase()) || "?";
+  var h = 0; for (var i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
+  var mono = '<span class="ws-mono" style="background:hsl(' + (h % 360) + ',50%,52%)">' + esc(initials) + '</span>';
+  var av = (w && w.avatar) ? String(w.avatar) : "";
+  if (av) {
+    return '<span class="ws-avatar" data-ws-name="' + esc(name) + '">'
+      + '<img class="ws-avatar-img" src="' + esc(av) + '" alt="" loading="lazy">'
+      + mono + '</span>';
+  }
+  return '<span class="ws-avatar ws-avatar-mono" data-ws-name="' + esc(name) + '">' + mono + '</span>';
+}
+
 // ── Workspaces view (the published-workspaces directory) ──────────────────────
 var detailCache = {};               // slug → fetched preview (so re-expand is instant)
 var blob = {};                      // slug → extra search text (studies, simulators, composites)
@@ -155,6 +175,7 @@ function renderWorkspaces(root, state) {
     return '<div class="ws-item">'
       + '<div class="ws-rowline">'
       +   '<a class="ws-row" href="'+hrefOf(w)+'">'
+      +     workspaceAvatarHtml(w)
       +     '<span class="ws-name">'+esc(name)+'</span>'
       +     '<span class="ws-desc">'+esc(desc)+'</span>'
       +     '<span class="ws-go" aria-hidden="true">&rarr;</span>'
@@ -183,6 +204,12 @@ function renderWorkspaces(root, state) {
     // loading its real counts on first open.
     listEl.querySelectorAll(".ws-item").forEach(function(item, idx){
       var w = shown[idx];
+      // A hub avatar that fails to load falls back to the monogram beneath it.
+      var avImg = item.querySelector(".ws-avatar-img");
+      if (avImg) avImg.onerror = function(){
+        var box = this.closest(".ws-avatar"); if (box) box.classList.add("ws-avatar-mono");
+        this.remove();
+      };
       var btn = item.querySelector(".ws-info");
       var detail = item.querySelector(".ws-detail");
       btn.addEventListener("click", function(){

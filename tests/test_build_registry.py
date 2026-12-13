@@ -76,6 +76,40 @@ def test_read_json_or_empty_tolerates_corrupt():
         assert br.read_json_or_empty(good) == {"repos": [1, 2]}  # valid -> parsed
 
 
+def test_avatar_map_overrides_fills_and_respects_optouts():
+    amap = {
+        "viva-bbe-systems": "/assets/avatars/viva-bbe-systems.svg",
+        "viva-genesis": "/assets/avatars/viva-genesis.svg",
+    }
+    # Hub map WINS over an entry's own (repo-declared) avatar.
+    e = {"slug": "viva-genesis",
+         "avatar": "https://raw.githubusercontent.com/o/viva-genesis/main/assets/avatar.png"}
+    br.apply_avatar(e, amap)
+    assert e["avatar"] == "/assets/avatars/viva-genesis.svg"
+    # Hub map FILLS an entry that has no avatar.
+    e2 = {"slug": "viva-bbe-systems"}
+    br.apply_avatar(e2, amap)
+    assert e2["avatar"] == "/assets/avatars/viva-bbe-systems.svg"
+    # Slug NOT in the map keeps its own avatar untouched (opt-out / keep-as-before).
+    own = "https://raw.githubusercontent.com/o/mosaic-compose/main/mosaic-icon.png"
+    e3 = {"slug": "mosaic-compose", "avatar": own}
+    br.apply_avatar(e3, amap)
+    assert e3["avatar"] == own
+    # Slug not in the map and no avatar -> stays absent (monogram fallback).
+    e4 = {"slug": "whatever"}
+    br.apply_avatar(e4, amap)
+    assert "avatar" not in e4
+
+
+def test_avatars_yml_loads_and_covers_discovered_slug():
+    amap = br.load_yaml("avatars.yml").get("avatars") or {}
+    # A discovered (non-pinned) workspace is covered by the hub map.
+    assert amap.get("viva-bbe-systems") == "/assets/avatars/viva-bbe-systems.svg"
+    # Kept-as-before workspaces are deliberately absent from the map.
+    assert "mosaic-compose" not in amap
+    assert "viva-multicell-blueprint" not in amap
+
+
 if __name__ == "__main__":
     for n, f in list(globals().items()):
         if n.startswith("test_"):
