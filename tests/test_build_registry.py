@@ -110,6 +110,22 @@ def test_avatars_yml_loads_and_covers_discovered_slug():
     assert "viva-multicell-blueprint" not in amap
 
 
+def test_spatio_flux_merged_to_studies_bundle():
+    pins = {p["slug"]: p for p in (br.load_yaml("pins.yml").get("pins") or [])}
+    sf = pins.get("spatio-flux")
+    assert sf is not None, "spatio-flux is a curated pin"
+    # The 'spatio-flux' entry serves the STUDIES bundle (the scientific content),
+    # not the simulator repo (which has no studies).
+    assert sf["data"] == "https://vivarium-collective.github.io/spatio-flux-studies/workbench"
+    # The duplicate -studies directory entry is denied (merged into the pin).
+    deny = {str(s).lower() for s in (br.load_yaml("denylist.yml").get("slugs") or [])}
+    assert "spatio-flux-studies" in deny
+    # Its orphaned icon mapping is gone; the simpler spatio-flux icon stays.
+    amap = br.load_yaml("avatars.yml").get("avatars") or {}
+    assert "spatio-flux-studies" not in amap
+    assert amap.get("spatio-flux") == "/assets/avatars/spatio-flux.svg"
+
+
 if __name__ == "__main__":
     for n, f in list(globals().items()):
         if n.startswith("test_"):
