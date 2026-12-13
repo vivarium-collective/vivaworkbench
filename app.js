@@ -1,5 +1,6 @@
 /* Vivarium Workbench hub shell: hash router + one data-load + per-view renderers.
-   Routes: #/workspaces (default) · #/explore · #/methods · #/build.
+   Routes: #/workspaces (default) · #/simulators · #/plugins · #/methods · #/build.
+   (Legacy #/explore redirects to #/simulators.)
    The Workspaces view is the published-workspaces directory (unchanged behavior):
    search, tag filter, expandable rows, lazy per-workspace detail fetch. A row links
    to the clean shareable pretty path /<slug> (resolved by 404.html → /app/?ws=<slug>);
@@ -7,11 +8,13 @@
    = one entry in workspaces.json; no change here.
    Pure functions are exported so they can be tested in node without a DOM. */
 
-export const ROUTES = ["workspaces", "explore", "methods", "build"];
+export const ROUTES = ["workspaces", "simulators", "plugins", "methods", "build"];
 
 export function routeFromHash(hash) {
   var m = /^#\/?([a-z]+)/.exec(String(hash || ""));
-  return m && ROUTES.indexOf(m[1]) >= 0 ? m[1] : "workspaces";
+  var r = m && m[1];
+  if (r === "explore") return "simulators";   // legacy #/explore → the Simulators list
+  return r && ROUTES.indexOf(r) >= 0 ? r : "workspaces";
 }
 
 export var PLUGINS_URL = "https://vivarium-collective.github.io/viva-catalog/plugins.json";
@@ -315,9 +318,8 @@ function renderComingNext(root, title) {
   root.innerHTML = '<section><h2>' + esc(title) + '</h2><p class="ws-empty">Coming next.</p></section>';
 }
 
-// ── Explore view (ecosystem map) ──────────────────────────────────────────────
+// ── Ecosystem helpers (simulators list · methods matrix · plugins) ────────────
 var KINDS = ["simulator", "workspace", "hybrid", "other"];
-var KIND_TITLE = { simulator: "Simulators", workspace: "Workspaces", hybrid: "Hybrids", other: "Other" };
 
 // Group repos by kind, preserving input order. Unknown/missing kinds go to "other".
 export function groupByKind(repos) {
@@ -351,15 +353,46 @@ function methodChips(m) {
   return chips.join("");
 }
 
-function exploreCard(r) {
-  var pub = r.published && r.dashboard_url
-    ? '<a class="pub-badge" href="' + esc(r.dashboard_url) + '" target="_blank" rel="noopener">published &#8599;</a>' : "";
+function methodValues(m) {
+  var out = [];
+  Object.keys(m || {}).forEach(function (axis) { [].concat(m[axis] || []).forEach(function (v) { out.push(v); }); });
+  return out;
+}
+
+// The Simulators tab: just the simulator repos (workspaces have their own tab),
+// filtered by a free-text query over name, slug, description and method tags.
+export function simulatorRows(repos, query) {
+  var q = String(query || "").trim().toLowerCase();
+  return (repos || []).filter(function (r) { return r && r.kind === "simulator"; })
+    .filter(function (r) {
+      if (!q) return true;
+      var blob = [r.name, r.slug, r.description].concat(methodValues(r.methods)).join(" ").toLowerCase();
+      return blob.indexOf(q) >= 0;
+    });
+}
+
+export function filterPlugins(plugins, query) {
+  var q = String(query || "").trim().toLowerCase();
+  return (plugins || []).filter(function (p) {
+    if (!q) return true;
+    var blob = [p.display_name, p.name, p.description]
+      .concat([].concat(p.adds || [])).concat([].concat(p.requires || [])).join(" ").toLowerCase();
+    return blob.indexOf(q) >= 0;
+  });
+}
+
+function simulatorRowHtml(r) {
+  var href = (r.published && r.dashboard_url) ? r.dashboard_url : r.source;
+  var open = href ? ' href="' + esc(href) + '" target="_blank" rel="noopener"' : '';
+  var tag = href ? 'a' : 'div';
   var chips = methodChips(r.methods);
-  return '<div class="ex-card" tabindex="0" role="button" aria-pressed="false" data-slug="' + esc(r.slug) + '">'
-    + '<div class="ex-top"><span class="ex-name">' + esc(r.name || r.slug) + '</span>' + pub + '</div>'
-    + (r.description ? '<p class="ex-desc">' + esc(r.description) + '</p>' : '')
-    + (chips ? '<div class="ex-chips">' + chips + '</div>' : '')
-    + '</div>';
+  return '<li class="sim-item"><' + tag + ' class="sim-row"' + open + '>'
+    + '<span class="sim-name">' + esc(r.name || r.slug) + '</span>'
+    + (r.description ? '<span class="sim-desc">' + esc(r.description) + '</span>' : '')
+    + (href ? '<span class="sim-go" aria-hidden="true">&#8599;</span>' : '')
+    + '</' + tag + '>'
+    + (chips ? '<div class="sim-chips">' + chips + '</div>' : '')
+    + '</li>';
 }
 
 // Browse-only plugin cards (no install: the hub is a static site). Empty/null → hidden.
@@ -379,50 +412,61 @@ export function renderPlugins(host, plugins) {
     }).join("") + '</div></div>';
 }
 
-function renderExplore(root, state) {
-  root.innerHTML = '<section id="explore"><p class="ws-empty">Loading…</p></section>';
-  var sec = root.querySelector("#explore");
+// The Simulators tab — a searchable list of the ecosystem's simulator repos.
+function renderSimulators(root, state) {
+  root.innerHTML = '<section id="simulators">'
+    + '<input class="ws-search" id="sim-search" type="search" placeholder="Search simulators…" aria-label="Search simulators" disabled>'
+    + '<div class="ws-head"><h2>Simulators</h2><span class="ws-count" id="sim-count"></span></div>'
+    + '<ul class="sim-list" id="sim-list"></ul>'
+    + '<p class="ws-empty" id="sim-empty" hidden></p></section>';
+  var sec = root.querySelector("#simulators");
+  var searchEl = sec.querySelector("#sim-search");
+  var listEl = sec.querySelector("#sim-list");
+  var emptyEl = sec.querySelector("#sim-empty");
+  var countEl = sec.querySelector("#sim-count");
   state.then(function (d) {
     if (!root.contains(sec)) return;
-    var repos = d.ecosystem && d.ecosystem.repos;
-    if (!repos || !repos.length) {
-      sec.innerHTML = '<p class="ws-empty">Ecosystem data unavailable.</p><div id="ex-plugins"></div>';
-      renderPlugins(sec.querySelector("#ex-plugins"), d.plugins);
-      return;
+    var repos = (d.ecosystem && d.ecosystem.repos) || null;
+    if (!repos) { listEl.hidden = true; emptyEl.hidden = false; emptyEl.textContent = "Ecosystem data unavailable."; return; }
+    searchEl.disabled = false;
+    var total = simulatorRows(repos, "").length;
+    function paint() {
+      var q = (searchEl.value || "").trim();
+      var shown = simulatorRows(repos, q);
+      listEl.innerHTML = shown.map(simulatorRowHtml).join("");
+      listEl.hidden = shown.length === 0;
+      emptyEl.hidden = shown.length !== 0;
+      if (!shown.length) emptyEl.textContent = q ? "No simulators match your search." : "No simulators yet.";
+      countEl.textContent = q ? (shown.length + " of " + total) : (total + (total === 1 ? " simulator" : " simulators"));
     }
-    var g = groupByKind(repos);
-    sec.innerHTML = '<p class="ex-hint">Select a repo to highlight how it connects to the rest of the ecosystem.</p>'
-      + '<ul class="ex-legend">'
-      +   '<li class="ex-leg n-reuses">reuses</li>'
-      +   '<li class="ex-leg n-usedby">used by</li>'
-      +   '<li class="ex-leg n-sim">pins simulator</li>'
-      + '</ul>'
-      + KINDS.filter(function (k) { return g[k].length; }).map(function (k) {
-        return '<div class="ex-group"><div class="ws-head"><h2>' + KIND_TITLE[k] + '</h2><span class="ws-count">' + g[k].length + '</span></div>'
-          + '<div class="ex-grid">' + g[k].map(exploreCard).join("") + '</div></div>';
-      }).join("") + '<div id="ex-plugins"></div>';
-    renderPlugins(sec.querySelector("#ex-plugins"), d.plugins);
-    var cards = [].slice.call(sec.querySelectorAll(".ex-card"));
-    var selected = null;
-    function select(slug) {
-      selected = selected === slug ? null : slug;
-      var n = selected ? neighborsOf(repos, selected) : null;
-      cards.forEach(function (c) {
-        var s = c.getAttribute("data-slug");
-        c.classList.toggle("sel", s === selected);
-        c.classList.toggle("n-reuses", !!n && n.reuses.indexOf(s) >= 0);
-        c.classList.toggle("n-usedby", !!n && n.usedBy.indexOf(s) >= 0);
-        c.classList.toggle("n-sim", !!n && n.simRefs.indexOf(s) >= 0);
-        c.classList.toggle("dim", !!n && !c.matches(".sel,.n-reuses,.n-usedby,.n-sim"));
-        c.setAttribute("aria-pressed", s === selected ? "true" : "false");
-      });
+    searchEl.addEventListener("input", paint);
+    paint();
+  });
+}
+
+// The Plugins tab — searchable browse-only plugin cards (reuses renderPlugins).
+function renderPluginsView(root, state) {
+  root.innerHTML = '<section id="plugins">'
+    + '<input class="ws-search" id="pl-search" type="search" placeholder="Search plugins…" aria-label="Search plugins" disabled>'
+    + '<div id="pl-host"></div>'
+    + '<p class="ws-empty" id="pl-empty" hidden></p></section>';
+  var sec = root.querySelector("#plugins");
+  var searchEl = sec.querySelector("#pl-search");
+  var host = sec.querySelector("#pl-host");
+  var emptyEl = sec.querySelector("#pl-empty");
+  state.then(function (d) {
+    if (!root.contains(sec)) return;
+    var plugins = d.plugins || null;
+    if (!plugins || !plugins.length) { emptyEl.hidden = false; emptyEl.textContent = "No plugins yet."; return; }
+    searchEl.disabled = false;
+    function paint() {
+      var shown = filterPlugins(plugins, searchEl.value);
+      renderPlugins(host, shown);
+      emptyEl.hidden = shown.length !== 0;
+      if (!shown.length) emptyEl.textContent = "No plugins match your search.";
     }
-    cards.forEach(function (c) {
-      c.addEventListener("click", function (e) { if (e.target.closest("a")) return; select(c.getAttribute("data-slug")); });
-      c.addEventListener("keydown", function (e) {
-        if ((e.key === "Enter" || e.key === " ") && !e.target.closest("a")) { e.preventDefault(); select(c.getAttribute("data-slug")); }
-      });
-    });
+    searchEl.addEventListener("input", paint);
+    paint();
   });
 }
 export function methodsGrid(repos, axes) {
@@ -509,7 +553,7 @@ function renderBuild(root, state) {
     + '<section><div class="cta"><a class="btn primary" href="' + DOCS + '" target="_blank" rel="noopener">Read the docs</a></div></section>';
 }
 
-var VIEWS = { explore: renderExplore, methods: renderMethods, workspaces: renderWorkspaces, build: renderBuild };
+var VIEWS = { workspaces: renderWorkspaces, simulators: renderSimulators, plugins: renderPluginsView, methods: renderMethods, build: renderBuild };
 
 export function render(route, state) {
   var root = document.getElementById("view");

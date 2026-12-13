@@ -179,6 +179,30 @@
   }
   .ws-loading { color: var(--muted); font-size: .86rem; margin: 0 0 14px; }
 
+  /* Simulators list — searchable rows (one simulator repo each). */
+  .sim-list { list-style: none; margin: 0; padding: 0; }
+  .sim-item { border-bottom: 1px solid var(--line); padding: 2px 0; }
+  .sim-row {
+    display: flex; align-items: baseline; gap: 14px; min-width: 0;
+    text-decoration: none; color: inherit; padding: 11px 6px 4px 10px;
+    border-radius: 8px; transition: background .12s ease;
+  }
+  a.sim-row:hover { background: var(--surface); }
+  a.sim-row:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+  .sim-name { font-weight: 600; font-size: .96rem; flex: 0 0 auto; }
+  .sim-desc {
+    color: var(--muted); font-size: .9rem; flex: 1 1 auto; min-width: 0;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .sim-go { margin-left: auto; color: var(--muted); flex: 0 0 auto; align-self: center; opacity: 0; transition: opacity .14s ease; }
+  a.sim-row:hover .sim-go, a.sim-row:focus-visible .sim-go { opacity: 1; color: var(--fg); }
+  .sim-chips { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 10px 11px; }
+  @media (max-width: 520px) {
+    .sim-row { flex-wrap: wrap; gap: 2px 14px; }
+    .sim-desc { white-space: normal; flex-basis: 100%; }
+    .sim-go { display: none; }
+  }
+
   @media (max-width: 520px) {
     a.ws-row { flex-wrap: wrap; gap: 2px 14px; }
     .ws-row .ws-desc { white-space: normal; flex-basis: 100%; }
@@ -274,7 +298,8 @@
 
   <nav class="hub-nav" aria-label="Sections">
     <a href="#/workspaces" data-route="workspaces">Workspaces</a>
-    <a href="#/explore" data-route="explore">Explore</a>
+    <a href="#/simulators" data-route="simulators">Simulators</a>
+    <a href="#/plugins" data-route="plugins">Plugins</a>
     <a href="#/methods" data-route="methods">Methods</a>
     <a href="#/build" data-route="build">Build</a>
   </nav>

@@ -1,7 +1,9 @@
 import { routeFromHash, loadData } from "../../app.js";
 import assert from "node:assert";
 assert.equal(routeFromHash("#/methods"), "methods");
-assert.equal(routeFromHash("#/explore"), "explore");
+assert.equal(routeFromHash("#/simulators"), "simulators");
+assert.equal(routeFromHash("#/plugins"), "plugins");
+assert.equal(routeFromHash("#/explore"), "simulators");   // legacy alias → renamed tab
 assert.equal(routeFromHash("#/workspaces"), "workspaces");
 assert.equal(routeFromHash(""), "workspaces");       // default-safe
 assert.equal(routeFromHash("#/nonsense"), "workspaces");
