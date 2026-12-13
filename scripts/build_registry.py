@@ -193,6 +193,20 @@ def build_entry(led: dict, allow: dict) -> dict | None:
     return entry
 
 
+def apply_avatar(entry: dict, avatars: dict) -> dict:
+    """Override an entry's avatar with the hub-hosted icon when one is mapped.
+
+    ``registry/avatars.yml`` is the directory's source of truth for workspace
+    icons: a mapped slug gets the hub-hosted avatar (winning over any
+    repo-declared ``hub.avatar``); an unmapped slug keeps whatever it already
+    has (so a workspace can opt out / be kept as-is), else renders a monogram.
+    """
+    av = avatars.get(entry.get("slug"))
+    if isinstance(av, str) and av:
+        entry["avatar"] = av
+    return entry
+
+
 def ordered(entry: dict) -> dict:
     return {k: entry[k] for k in KEY_ORDER if k in entry}
 
@@ -201,10 +215,11 @@ def build() -> list[dict]:
     allow = load_yaml("allowlist.yml")
     pins = load_yaml("pins.yml").get("pins") or []
     deny = load_yaml("denylist.yml")
+    avatars = load_yaml("avatars.yml").get("avatars") or {}
     deny_slugs = {str(s).lower() for s in (deny.get("slugs") or [])}
     deny_repos = {str(r).lower() for r in (deny.get("repos") or [])}
 
-    result: list[dict] = [ordered(e) for e in pins]
+    result: list[dict] = [ordered(apply_avatar(e, avatars)) for e in pins]
     taken = {e["slug"].lower() for e in result}
 
     discovered: list[dict] = []
@@ -215,7 +230,7 @@ def build() -> list[dict]:
             continue
         entry = build_entry(led, allow)
         if entry:
-            discovered.append(entry)
+            discovered.append(apply_avatar(entry, avatars))
             taken.add(repo.lower())
     discovered.sort(key=lambda e: e["name"].lower())
     result.extend(ordered(e) for e in discovered)
