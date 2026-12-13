@@ -37,7 +37,7 @@
       "slug": "spatio-flux",
       "name": "Spatio-Flux",
       "description": "Spatial metabolism — dynamic flux-balance analysis coupled to reaction–diffusion fields on a lattice.",
-      "data": "https://vivarium-collective.github.io/spatio-flux/workbench",
+      "data": "https://vivarium-collective.github.io/spatio-flux-studies/workbench",
       "avatar": "/assets/avatars/spatio-flux.svg",
       "tags": [
         "spatial",
@@ -185,15 +185,6 @@
       "subdomain": "CRM-FBA.vivaworkbench.org",
       "data": "https://vivarium-collective.github.io/CRM-FBA/workbench",
       "avatar": "/assets/avatars/CRM-FBA.svg",
-      "tags": []
-    },
-    {
-      "slug": "spatio-flux-studies",
-      "name": "spatio-flux-studies",
-      "description": "Studies and investigations for spatio-flux — the scientific workspace pinning the spatio-flux simulator package (inverted sim/studies split, mirrors viva-munk-studies).",
-      "subdomain": "spatio-flux-studies.vivaworkbench.org",
-      "data": "https://vivarium-collective.github.io/spatio-flux-studies/workbench",
-      "avatar": "/assets/avatars/spatio-flux-studies.svg",
       "tags": []
     },
     {

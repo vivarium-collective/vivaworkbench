@@ -32,7 +32,10 @@ pins:
 - slug: spatio-flux
   name: Spatio-Flux
   description: Spatial metabolism — dynamic flux-balance analysis coupled to reaction–diffusion fields on a lattice.
-  data: https://vivarium-collective.github.io/spatio-flux/workbench
+  # Points at the spatio-flux-STUDIES bundle: the studies repo holds the scientific
+  # content (investigations), while the spatio-flux repo is the simulator (no studies).
+  # Listed under the simpler name "Spatio-Flux"; the separate -studies entry is denied.
+  data: https://vivarium-collective.github.io/spatio-flux-studies/workbench
   tags:
   - spatial
   - metabolism

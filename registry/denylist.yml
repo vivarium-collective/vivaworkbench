@@ -16,4 +16,5 @@ slugs:
   - viva-chaste-studies      # removed from the public directory per maintainer
   - viva-iirabm              # removed from the public directory per maintainer
   - viva-membrane-actin-composite   # one-off composite, removed from the public directory
+  - spatio-flux-studies      # merged into the "spatio-flux" pin (which points at this studies bundle); avoid a duplicate entry
 repos: []
