@@ -35,6 +35,7 @@ concurrency:
 
 permissions:
   contents: write   # commit the rebuilt app/ to main
+  pages: write      # force a Pages rebuild if a deploy ships empty assets
 
 jobs:
   build-shell:
@@ -74,7 +75,19 @@ jobs:
           rm -rf app
           mv app_build app
 
+      - name: Sanity-check built assets (no empty JS)
+        # Defense in depth: a 0-byte study-detail.js / capability-dock.js breaks
+        # the whole UI. Never commit an empty asset — fail loudly instead.
+        run: |
+          set -euo pipefail
+          empty=$(find app/assets -maxdepth 1 -name '*.js' -size 0 || true)
+          if [ -n "$empty" ]; then
+            echo "::error title=Empty shell assets::built shell has empty JS:"; echo "$empty"; exit 1
+          fi
+          echo "built shell assets non-empty OK"
+
       - name: Commit the rebuilt shell (if changed)
+        id: commit
         run: |
           set -euo pipefail
           git config user.name  "github-actions[bot]"
@@ -82,8 +95,42 @@ jobs:
           git add -A app
           if git diff --cached --quiet; then
             echo "hub shell unchanged — nothing to commit"
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "app: rebuild hub shell from vivarium-workbench@main (automated)"
             git push origin HEAD:main
             echo "published rebuilt hub shell to /app/"
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Verify deployed shell assets are intact (auto-reheal)
+        # GitHub's legacy Pages build has intermittently deployed some /app JS
+        # files as 0 bytes though they are correct in git — silently breaking the
+        # live UI (e.g. an empty study-detail.js / capability-dock.js). Compare
+        # the LIVE site to the built files and force a Pages rebuild until it
+        # serves the real bytes, so a bad deploy self-heals instead of lingering.
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          BASE="https://vivaworkbench.org/app/assets"
+          intact() {
+            local bad=0 name srv want
+            for f in app/assets/*.js; do
+              name=$(basename "$f")
+              want=$(wc -c < "$f" | tr -d ' ')
+              srv=$(curl -s -o /dev/null -w "%{size_download}" --max-time 25 "$BASE/$name" || echo -1)
+              if [ "$srv" != "$want" ]; then echo "  mismatch $name: served=$srv want=$want"; bad=1; fi
+            done
+            [ "$bad" = 0 ]
+          }
+          # If we just pushed, let the push-triggered deploy land before checking.
+          if [ "${{ steps.commit.outputs.pushed }}" = "true" ]; then sleep 45; fi
+          for attempt in 1 2 3 4 5; do
+            if intact; then echo "deployed shell assets intact"; exit 0; fi
+            echo "attempt $attempt: live shell incomplete — forcing a Pages rebuild"
+            gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" >/dev/null 2>&1 || true
+            sleep 45
+          done
+          echo "::error title=Broken shell deploy::live /app assets still incomplete after reheal"
+          exit 1
