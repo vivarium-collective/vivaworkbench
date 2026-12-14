@@ -107,7 +107,7 @@ pins:
   name: SBML Decomposition
   description: Decomposing published SBML models into reusable process-bigraph composites.
   subdomain: viva-sbml-decomposition.vivaworkbench.org
-  data: https://vivarium-collective.github.io/viva-sbml-decomposition/workbench
+  data: https://viva-sbml-decomposition.vivaworkbench.org
   tags:
   - SBML
   - composition
@@ -115,7 +115,7 @@ pins:
   name: PDE–Particle Methods
   description: Reaction–diffusion PDE and particle-based spatial simulation methods.
   subdomain: viva-pde-particle.vivaworkbench.org
-  data: https://vivarium-collective.github.io/viva-pde-particle/workbench
+  data: https://viva-pde-particle.vivaworkbench.org
   tags:
   - spatial
   - methods
