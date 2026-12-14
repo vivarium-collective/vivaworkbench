@@ -122,6 +122,47 @@ export function runLocallyHtml(w){
     + '</div>';
 }
 
+/* A `vwb sync` target for a directory entry: the published-bundle origin when the
+   entry has one (any published workbench URL syncs), else the `github.com/org/repo@main`
+   form derived from its repo. Empty when neither is known. */
+export function syncTarget(w){
+  var data = trim((w && w.data) || "");
+  if (data) return data;
+  var repo = trim((w && w.repo) || "");
+  var m = repo.match(/github\.com\/([^/]+\/[^/]+?)(?:\.git)?$/i);
+  return m ? "github.com/" + m[1] + "@main" : "";
+}
+
+/* "Run in Claude": the MCP on-ramp for a single directory entry. `vwb sync <target>`
+   pulls the published workspace locally and registers it with the viva-local MCP
+   connector, so Claude (Code, or a chat with a package tool) can run it. The copy-able
+   prompt + command work everywhere; the `claude://` link is the supported desktop
+   deep link (prefills, does not auto-send); the connector link is the hosted viva-mcp
+   path for plain chat. Pure + exported for node tests. */
+export function runInClaudeHtml(w){
+  var target = syncTarget(w);
+  if (!target) return "";
+  var name = String((w && (w.name || w.slug)) || "this workspace");
+  var cmd = "vwb sync " + target;
+  var prompt = "Run the " + name + " Vivarium workspace in Claude: sync it with `"
+    + cmd + "`, then run its main composite for a quick smoke and show me what it emits. "
+    + "New to Vivarium in Claude? https://vivarium-collective.github.io/viva-docs/use-with-claude/";
+  var VIVA_MCP = "https://claude.ai/customize/connectors?modal=add-custom-connector"
+    + "&connectorName=" + encodeURIComponent("Vivarium (viva-mcp)")
+    + "&connectorUrl=" + encodeURIComponent("https://compose.cam.uchc.edu/mcp");
+  var GUIDE = "https://vivarium-collective.github.io/viva-docs/use-with-claude/";
+  return '<div class="ws-runclaude">'
+    + '<div class="ws-runlocal-head">Run in Claude</div>'
+    + '<p class="ws-rc-lead">Pull and run this workspace through the Vivarium MCP connector. Paste into Claude Code (or a chat with a package tool):</p>'
+    + '<pre><code>' + esc(cmd) + '</code></pre>'
+    + '<div class="ws-rc-links">'
+    +   '<a class="btn primary" href="claude://claude.ai/new?q=' + encodeURIComponent(prompt) + '">Open in Claude app ↗</a>'
+    +   '<a class="ws-src-link" href="' + esc(VIVA_MCP) + '" target="_blank" rel="noopener">Add the connector (chat) ↗</a>'
+    +   '<a class="ws-src-link" href="' + esc(GUIDE) + '" target="_blank" rel="noopener">Guide ↗</a>'
+    + '</div>'
+    + '</div>';
+}
+
 // ── Workspaces view (the published-workspaces directory) ──────────────────────
 var detailCache = {};               // slug → fetched preview (so re-expand is instant)
 var blob = {};                      // slug → extra search text (studies, simulators, composites)
@@ -227,6 +268,7 @@ function renderWorkspaces(root, state) {
       + (stats.length ? '<div class="ws-stats">'+stats.join("")+'</div>' : '')
       + (invList ? '<ul class="ws-invs">'+invList+invMore+'</ul>' : '')
       + pkgHtml
+      + runInClaudeHtml(w)
       + runLocallyHtml(w);
   }
 
