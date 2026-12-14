@@ -116,7 +116,7 @@
       "data": "https://viva-lumenoid.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-lumenoid",
       "avatar": "/assets/avatars/viva-lumenoid.svg",
-      "updated": "2026-12-14T03:17:45Z",
+      "updated": "2026-12-14T17:42:55Z",
       "tags": [
         "multicellular"
       ]
@@ -155,7 +155,7 @@
       "data": "https://viva-multicell-blueprint.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-multicell-blueprint",
       "avatar": "https://raw.githubusercontent.com/vivarium-collective/viva-multicell-blueprint/main/assets/avatar.png",
-      "updated": "2026-12-14T14:42:30Z",
+      "updated": "2026-12-14T17:49:02Z",
       "tags": [
         "multicellularity",
         "tissue"
@@ -225,7 +225,7 @@
       "data": "https://vivarium-collective.github.io/vivarium-tyssue-studies",
       "repo": "https://github.com/vivarium-collective/vivarium-tyssue-studies",
       "avatar": "/assets/avatars/vivarium-tyssue-studies.svg",
-      "updated": "2026-12-14T03:35:42Z",
+      "updated": "2026-12-14T17:57:43Z",
       "tags": [
         "tissue mechanics",
         "vertex model",
