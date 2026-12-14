@@ -280,8 +280,8 @@
       "slug": "viva-compucell3d-studies",
       "name": "viva-compucell3d-studies",
       "description": "Studies and investigations for viva-compucell3d (CompuCell3D cellular-Potts engine); the simulator is the pinned viva-compucell3d package. CPM demonstrations: sorting, chemotaxis, growth, invasion.",
-      "subdomain": null,
-      "data": "https://vivarium-collective.github.io/viva-compucell3d-studies",
+      "subdomain": "viva-compucell3d-studies.vivaworkbench.org",
+      "data": "https://viva-compucell3d-studies.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-compucell3d-studies",
       "avatar": "/assets/avatars/viva-compucell3d-studies.svg",
       "updated": "2026-12-14T19:14:59Z",
@@ -327,7 +327,7 @@
       "subdomain": null,
       "data": "https://vivarium-collective.github.io/viva-tb-multiscale/workbench",
       "repo": "https://github.com/vivarium-collective/viva-tb-multiscale",
-      "updated": "2026-12-14T13:01:02Z",
+      "updated": "2026-12-14T19:15:39Z",
       "tags": []
     }
   ]
