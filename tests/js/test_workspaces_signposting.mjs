@@ -15,6 +15,9 @@ const repo = "https://github.com/vivarium-collective/viva-genesis";
 const withRepo = runLocallyHtml({ slug: "viva-genesis", repo });
 assert.ok(new RegExp("git clone " + repo.replace(/[.]/g, "\\.")).test(withRepo), "clone command for the repo");
 assert.ok(/vivarium-workbench serve/.test(withRepo), "serve command present");
+// Install step matches the #/build page + the template's NEXT_STEPS (reproducible, from lock).
+assert.ok(/uv sync --extra dev/.test(withRepo), "uses uv sync --extra dev (consistent with #/build)");
+assert.ok(!/uv pip install -e/.test(withRepo), "no stale divergent pip-install recipe");
 assert.ok(withRepo.indexOf('href="' + repo + '"') !== -1, "View-source link to the repo");
 
 // Without a repo: empty block, no throw (edge case: a pin/entry with no repo).
