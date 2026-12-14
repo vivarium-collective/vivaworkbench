@@ -187,6 +187,60 @@ def test_apply_updated_sets_field_from_map():
     assert "updated" in br.KEY_ORDER
 
 
+def test_repair_data_selfheals_dead_data_url():
+    saved = br.url_ok
+    try:
+        # Current data serves -> left untouched (no probing beyond the first check).
+        br.url_ok = lambda u: u.startswith("https://good.example/")
+        e = {"slug": "x", "data": "https://good.example/workbench"}
+        br.repair_data(e)
+        assert e["data"] == "https://good.example/workbench"
+
+        # Current data is DEAD, the slug's subdomain serves -> switch to subdomain.
+        # (The hub-flip case: old /workbench subpath now 301s, subdomain is live.)
+        live = "https://viva-multiscale-nfkb.vivaworkbench.org"
+        br.url_ok = lambda u: u.startswith(live + "/")
+        e2 = {"slug": "viva-multiscale-nfkb",
+              "data": "https://vivarium-collective.github.io/viva-multiscale-nfkb/workbench"}
+        br.repair_data(e2)
+        assert e2["data"] == live
+
+        # Current dead AND nothing else serves -> keep current (never destroy on a
+        # probe failure; transient outage must not blank a working-later entry).
+        br.url_ok = lambda u: False
+        e3 = {"slug": "y", "data": "https://vivarium-collective.github.io/y/workbench"}
+        br.repair_data(e3)
+        assert e3["data"] == "https://vivarium-collective.github.io/y/workbench"
+
+        # No data -> no-op.
+        e4 = {"slug": "z"}
+        br.repair_data(e4)
+        assert "data" not in e4
+    finally:
+        br.url_ok = saved
+
+
+def test_validate_subdomain_nulls_dead_and_keeps_live():
+    saved = br.url_ok
+    try:
+        # A subdomain that serves /api/workspace.json is kept.
+        br.url_ok = lambda u: u.startswith("https://live.vivaworkbench.org/")
+        e = {"slug": "x", "subdomain": "live.vivaworkbench.org"}
+        br.validate_subdomain(e)
+        assert e["subdomain"] == "live.vivaworkbench.org"
+        # A derived-but-dead subdomain (subpath repo that never set up the domain) is nulled.
+        br.url_ok = lambda u: False
+        e2 = {"slug": "viva-tb-multiscale", "subdomain": "viva-tb-multiscale.vivaworkbench.org"}
+        br.validate_subdomain(e2)
+        assert e2["subdomain"] is None
+        # Missing/blank -> normalized to None (no probe).
+        e3 = {"slug": "z"}
+        br.validate_subdomain(e3)
+        assert e3["subdomain"] is None
+    finally:
+        br.url_ok = saved
+
+
 def test_tyssue_studies_pinned_to_its_bundle():
     pins = {p["slug"]: p for p in (br.load_yaml("pins.yml").get("pins") or [])}
     t = pins.get("vivarium-tyssue-studies")
