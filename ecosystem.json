@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T01:52:19Z",
+  "generated_at": "2026-12-14T01:53:34Z",
   "method_axes": {
     "formalism": {
       "order": [
@@ -2586,8 +2586,8 @@
       "slug": "viva-pde-particle",
       "name": "viva-pde-particle",
       "kind": "hybrid",
-      "published": true,
-      "dashboard_url": "https://vivarium-collective.github.io/viva-pde-particle/workbench",
+      "published": false,
+      "dashboard_url": "",
       "source": "https://github.com/vivarium-collective/viva-pde-particle",
       "description": "PDE/particle hybrid co-simulation (FEniCSx/finite volume + Smoldyn) with process-bigraph, benchmarked against vcell-fvsolver's embedded hybrid solver",
       "methods": {},
