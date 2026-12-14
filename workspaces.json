@@ -58,7 +58,7 @@
       "subdomain": null,
       "data": "https://viva-biomodels.vivaworkbench.org",
       "avatar": "/assets/avatars/viva-biomodels.svg",
-      "updated": "2026-12-13T21:41:36Z",
+      "updated": "2026-12-14T02:59:52Z",
       "tags": [
         "methods",
         "metabolism"
@@ -95,7 +95,7 @@
       "subdomain": "viva-island-biogeography.vivaworkbench.org",
       "data": "https://viva-island-biogeography.vivaworkbench.org",
       "avatar": "/assets/avatars/viva-island-biogeography.svg",
-      "updated": "2026-12-14T02:42:23Z",
+      "updated": "2026-12-14T02:59:52Z",
       "tags": [
         "ecology"
       ]
@@ -107,7 +107,7 @@
       "subdomain": null,
       "data": "https://viva-lumenoid.vivaworkbench.org",
       "avatar": "/assets/avatars/viva-lumenoid.svg",
-      "updated": "2026-12-14T00:33:48Z",
+      "updated": "2026-12-14T03:00:08Z",
       "tags": [
         "multicellular"
       ]
@@ -169,7 +169,7 @@
       "subdomain": "viva-sbml-decomposition.vivaworkbench.org",
       "data": "https://viva-sbml-decomposition.vivaworkbench.org",
       "avatar": "/assets/avatars/viva-sbml-decomposition.svg",
-      "updated": "2026-12-14T01:51:08Z",
+      "updated": "2026-12-14T03:00:33Z",
       "tags": [
         "SBML",
         "composition"
