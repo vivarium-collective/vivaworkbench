@@ -46,7 +46,7 @@
       "name": "Spatio-Flux",
       "description": "Spatial metabolism — dynamic flux-balance analysis coupled to reaction–diffusion fields on a lattice.",
       "subdomain": null,
-      "data": "https://vivarium-collective.github.io/spatio-flux-studies/workbench",
+      "data": "https://spatio-flux.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/spatio-flux-studies",
       "avatar": "/assets/avatars/spatio-flux.svg",
       "updated": "2026-12-13T23:44:39Z",
@@ -211,7 +211,7 @@
       "data": "https://vivarium-collective.github.io/viva-munk-studies/workbench",
       "repo": "https://github.com/vivarium-collective/viva-munk-studies",
       "avatar": "/assets/avatars/viva-munk-studies.svg",
-      "updated": "2026-12-14T19:15:54Z",
+      "updated": "2026-12-14T19:29:40Z",
       "tags": [
         "microbial",
         "chemotaxis"
@@ -240,7 +240,7 @@
       "data": "https://vivarium-collective.github.io/CRM-FBA/workbench",
       "repo": "https://github.com/vivarium-collective/CRM-FBA",
       "avatar": "/assets/avatars/CRM-FBA.svg",
-      "updated": "2026-12-14T19:17:53Z",
+      "updated": "2026-12-14T19:30:15Z",
       "tags": []
     },
     {

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T19:20:02Z",
+  "generated_at": "2026-12-14T19:30:43Z",
   "method_axes": {
     "formalism": {
       "order": [
@@ -396,8 +396,8 @@
       "slug": "spatio-flux-studies",
       "name": "spatio-flux-studies",
       "kind": "workspace",
-      "published": true,
-      "dashboard_url": "https://vivarium-collective.github.io/spatio-flux-studies/workbench",
+      "published": false,
+      "dashboard_url": "",
       "source": "https://github.com/vivarium-collective/spatio-flux-studies",
       "description": "Studies and investigations for spatio-flux — the scientific workspace pinning the spatio-flux simulator package (inverted sim/studies split, mirrors viva-munk-studies).",
       "methods": {},
