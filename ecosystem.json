@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T01:40:10Z",
+  "generated_at": "2026-12-14T01:51:26Z",
   "method_axes": {
     "formalism": {
       "order": [
@@ -1276,8 +1276,8 @@
       "slug": "viva-dynamic-networks",
       "name": "viva-dynamic-networks",
       "kind": "hybrid",
-      "published": true,
-      "dashboard_url": "https://vivarium-collective.github.io/viva-dynamic-networks/workbench",
+      "published": false,
+      "dashboard_url": "",
       "source": "https://github.com/vivarium-collective/viva-dynamic-networks",
       "description": "Dynamic networks as process-bigraph reactions: a catalog of network-reconfiguring rules + SBML reactors on evolving networks",
       "methods": {},
@@ -2303,8 +2303,8 @@
       "slug": "viva-multiscale-nfkb",
       "name": "viva-multiscale-nfkb",
       "kind": "workspace",
-      "published": true,
-      "dashboard_url": "https://vivarium-collective.github.io/viva-multiscale-nfkb/workbench",
+      "published": false,
+      "dashboard_url": "",
       "source": "https://github.com/vivarium-collective/viva-multiscale-nfkb",
       "description": "Multiscale process-bigraph composite: Boolean cell fate (MaBoSS), NF-kB kinetics (Lipniacki 2004, Tellurium), extracellular TNF field (viva-pde-particle)",
       "methods": {},
