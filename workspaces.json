@@ -225,7 +225,7 @@
       "subdomain": "viva-bbe-systems.vivaworkbench.org",
       "data": "https://viva-bbe-systems.vivaworkbench.org",
       "avatar": "/assets/avatars/viva-bbe-systems.svg",
-      "updated": "2026-12-14T01:57:32Z",
+      "updated": "2026-12-14T02:04:50Z",
       "tags": []
     },
     {
@@ -294,7 +294,7 @@
       "description": "Multiscale reproductions of May & Kirschner TB granuloma models (Marino 2015 polarization, Pienaar 2016 sterilization, Sershen 2016 hypoxia, Wertheim 2021 CD4+ T) on vivarium-workbench, reusing viva-gransim.",
       "subdomain": "viva-tb-multiscale.vivaworkbench.org",
       "data": "https://vivarium-collective.github.io/viva-tb-multiscale/workbench",
-      "updated": "2026-12-14T01:50:58Z",
+      "updated": "2026-12-14T02:02:50Z",
       "tags": []
     }
   ]
