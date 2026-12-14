@@ -71,7 +71,7 @@
       "subdomain": "mosaic-compose.vivaworkbench.org",
       "data": "https://mosaic-compose.vivaworkbench.org",
       "avatar": "https://raw.githubusercontent.com/vivarium-collective/mosaic-compose/main/mosaic-icon.png",
-      "updated": "2026-12-14T03:15:04Z",
+      "updated": "2026-12-14T03:20:53Z",
       "tags": [
         "methods"
       ]
@@ -83,7 +83,7 @@
       "subdomain": "viva-mgen.vivaworkbench.org",
       "data": "https://viva-mgen.vivaworkbench.org",
       "avatar": "/assets/avatars/viva-mgen.svg",
-      "updated": "2026-12-14T03:14:25Z",
+      "updated": "2026-12-14T03:21:02Z",
       "tags": [
         "cell biology"
       ]
@@ -195,7 +195,7 @@
       "subdomain": null,
       "data": "https://vivarium-collective.github.io/viva-munk-studies/workbench",
       "avatar": "/assets/avatars/viva-munk-studies.svg",
-      "updated": "2026-12-14T03:15:29Z",
+      "updated": "2026-12-14T03:20:29Z",
       "tags": [
         "microbial",
         "chemotaxis"
@@ -282,7 +282,7 @@
       "subdomain": "viva-expressions-studies.vivaworkbench.org",
       "data": "https://viva-expressions-studies.vivaworkbench.org",
       "avatar": "/assets/avatars/viva-expressions-studies.svg",
-      "updated": "2026-12-14T03:15:17Z",
+      "updated": "2026-12-14T03:20:24Z",
       "tags": []
     },
     {
