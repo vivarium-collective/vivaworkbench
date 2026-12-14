@@ -95,6 +95,55 @@ def resolve_dashboard_url(owner: str, repo: str) -> str:
     return ""
 
 
+def repair_data(entry: dict) -> dict:
+    """Self-heal a stale ``data`` URL so the directory never links a workspace to a
+    bundle that no longer serves.
+
+    When a workspace flips publish mode (e.g. subpath → hub), its old
+    ``github.io/<repo>/workbench`` bundle 301-redirects and stops serving
+    ``/api/*.json`` — the SPA then 404s every investigation/study for it (this is
+    the recurring "fetch /api/investigation/<x>.json -> 404" outage). A discovered
+    entry usually re-resolves via the catalog, but a PINNED entry's hardcoded
+    ``data`` never would. This probes the current ``data`` and, only if it's
+    confirmed dead, switches to the first known publish location that actually
+    serves. Never changes ``data`` on a mere probe failure (a transient outage must
+    not blank a working entry), so it is safe to run every rebuild.
+    """
+    data = str(entry.get("data") or "").rstrip("/")
+    if not data:
+        return entry
+    if url_ok(data + "/api/workspace.json"):
+        return entry  # current data serves — leave it
+    slug = str(entry.get("slug") or "")
+    for base in (f"https://{slug}.vivaworkbench.org",
+                 f"https://{DIRECTORY_OWNER}.github.io/{slug}/workbench",
+                 f"https://{DIRECTORY_OWNER}.github.io/{slug}"):
+        if base.rstrip("/") != data and url_ok(base + "/api/workspace.json"):
+            entry["data"] = base
+            return entry
+    return entry  # nothing better found — keep current (don't destroy on a probe miss)
+
+
+def validate_subdomain(entry: dict) -> dict:
+    """Only advertise a per-workspace subdomain that actually resolves.
+
+    ``build_entry`` derives ``<repo>.vivaworkbench.org`` for every discovered repo,
+    but that host is live only for workspaces that set up the custom domain (CNAME +
+    Pages bind, via ``vwb add-dashboard --domain`` / hub mode). A subpath repo's
+    advertised subdomain is dead. Probe it and null the field when it doesn't serve,
+    so the directory never points at a subdomain that isn't real. Still derived +
+    probed, never taken from the repo's hub.json (keeps the security model).
+    """
+    sub = str(entry.get("subdomain") or "").strip()
+    if not sub:
+        entry["subdomain"] = None
+        return entry
+    base = sub if "://" in sub else f"https://{sub}"
+    if not url_ok(base.rstrip("/") + "/api/workspace.json"):
+        entry["subdomain"] = None
+    return entry
+
+
 # ── sanitization ────────────────────────────────────────────────────────────
 _CTRL = re.compile(r"[\x00-\x1f\x7f]")
 _TAGS = re.compile(r"<[^>]*>")
@@ -273,7 +322,10 @@ def build() -> list[dict]:
     deny_repos = {str(r).lower() for r in (deny.get("repos") or [])}
 
     def finish(e: dict) -> dict:
-        return ordered(apply_updated(apply_name(apply_avatar(e, avatars), names), pushed))
+        e = apply_updated(apply_name(apply_avatar(e, avatars), names), pushed)
+        # Liveness self-heal: only ever advertise a data URL / subdomain that serves,
+        # so a publish-mode flip can't leave the directory 404-ing (pins included).
+        return ordered(validate_subdomain(repair_data(e)))
 
     result: list[dict] = [finish(e) for e in pins]
     taken = {e["slug"].lower() for e in result}
