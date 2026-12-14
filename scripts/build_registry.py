@@ -53,13 +53,21 @@ LEDGER_URL = os.environ.get(
 
 NAME_CAP, DESC_CAP, TAG_CAP, MAX_TAGS = 60, 240, 24, 6
 HTTP_TIMEOUT = 12
-KEY_ORDER = ["slug", "name", "description", "subdomain", "data", "avatar", "tags"]
+KEY_ORDER = ["slug", "name", "description", "subdomain", "data", "avatar", "updated", "tags"]
+
+# The org whose repos back the directory; its GitHub `pushed_at` times drive the
+# "last updated" sort. A GITHUB_TOKEN (CI's github.token) lifts the API rate limit.
+DIRECTORY_OWNER = "vivarium-collective"
+GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
 
 
 # ── IO helpers ──────────────────────────────────────────────────────────────
-def fetch_json(url: str) -> dict | list | None:
+def fetch_json(url: str, *, auth: bool = False) -> dict | list | None:
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "vivaworkbench-registry"})
+        headers = {"User-Agent": "vivaworkbench-registry"}
+        if auth and GITHUB_TOKEN:
+            headers["Authorization"] = f"Bearer {GITHUB_TOKEN}"
+        req = urllib.request.Request(url, headers=headers)
         with urllib.request.urlopen(req, timeout=HTTP_TIMEOUT) as r:
             return json.loads(r.read().decode("utf-8")) if r.status == 200 else None
     except Exception:
@@ -207,6 +215,49 @@ def apply_avatar(entry: dict, avatars: dict) -> dict:
     return entry
 
 
+def apply_name(entry: dict, names: dict) -> dict:
+    """Override an entry's display name when the slug is mapped in names.yml.
+
+    Lets a workspace whose repo/catalog name is just its slug get a friendly label
+    in the directory. Keyed by slug, so it applies to pinned and discovered entries
+    alike; a blank/missing override leaves the existing name untouched.
+    """
+    nm = names.get(entry.get("slug"))
+    if isinstance(nm, str) and nm.strip():
+        entry["name"] = clean_text(nm, NAME_CAP)
+    return entry
+
+
+def pushed_at_map(owner: str = DIRECTORY_OWNER) -> dict[str, str]:
+    """slug (lowercased) → GitHub ``pushed_at`` ISO string for every repo under
+    ``owner``. Drives the directory's "last updated" sort. Paginates the org repos
+    listing; any failure yields an empty map (→ entries simply get no ``updated``
+    and sort last), never raises."""
+    out: dict[str, str] = {}
+    for page in range(1, 11):  # up to 1000 repos; the org is well under that
+        url = (f"https://api.github.com/orgs/{owner}/repos"
+               f"?per_page=100&page={page}&type=public&sort=pushed")
+        rows = fetch_json(url, auth=True)
+        if not isinstance(rows, list) or not rows:
+            break
+        for r in rows:
+            name = r.get("name")
+            pushed = r.get("pushed_at")
+            if name and pushed:
+                out[str(name).lower()] = str(pushed)
+        if len(rows) < 100:
+            break
+    return out
+
+
+def apply_updated(entry: dict, pushed: dict) -> dict:
+    """Stamp an entry with its repo's last-push time (if known), for the sort."""
+    ts = pushed.get(str(entry.get("slug", "")).lower())
+    if isinstance(ts, str) and ts:
+        entry["updated"] = ts
+    return entry
+
+
 def ordered(entry: dict) -> dict:
     return {k: entry[k] for k in KEY_ORDER if k in entry}
 
@@ -216,10 +267,15 @@ def build() -> list[dict]:
     pins = load_yaml("pins.yml").get("pins") or []
     deny = load_yaml("denylist.yml")
     avatars = load_yaml("avatars.yml").get("avatars") or {}
+    names = load_yaml("names.yml").get("names") or {}
+    pushed = pushed_at_map()
     deny_slugs = {str(s).lower() for s in (deny.get("slugs") or [])}
     deny_repos = {str(r).lower() for r in (deny.get("repos") or [])}
 
-    result: list[dict] = [ordered(apply_avatar(e, avatars)) for e in pins]
+    def finish(e: dict) -> dict:
+        return ordered(apply_updated(apply_name(apply_avatar(e, avatars), names), pushed))
+
+    result: list[dict] = [finish(e) for e in pins]
     taken = {e["slug"].lower() for e in result}
 
     discovered: list[dict] = []
@@ -230,10 +286,10 @@ def build() -> list[dict]:
             continue
         entry = build_entry(led, allow)
         if entry:
-            discovered.append(apply_avatar(entry, avatars))
+            discovered.append(entry)
             taken.add(repo.lower())
     discovered.sort(key=lambda e: e["name"].lower())
-    result.extend(ordered(e) for e in discovered)
+    result.extend(finish(e) for e in discovered)
     return result
 
 

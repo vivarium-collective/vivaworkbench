@@ -1,0 +1,14 @@
+# Hub display-name overrides for the vivaworkbench.org directory.
+#
+# A slug listed here overrides the name shown in the generated workspaces.json,
+# applied by scripts/build_registry.py to BOTH pinned and auto-discovered entries.
+# Use it to give a friendly label to a workspace whose repo/catalog name is just
+# its slug (discovered entries default to the catalog's raw repo name). A slug NOT
+# listed keeps whatever name its pin / hub.json / catalog entry supplies.
+#
+# The scheduled registry rebuild re-applies this, so a name set here survives
+# regeneration (same contract as avatars.yml).
+names:
+  viva-bbe-systems: Brain-Body-Environment Minimal Models
+  viva-biogears-studies: BioGears
+  vivarium-tyssue-studies: Tyssue Studies

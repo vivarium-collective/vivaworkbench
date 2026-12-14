@@ -132,6 +132,12 @@
     opacity: 0; transition: transform .14s ease, opacity .14s ease, color .12s ease;
   }
   a.ws-row:hover .ws-go, a.ws-row:focus-visible .ws-go { opacity: 1; transform: translateX(3px); color: var(--fg); }
+  /* Last-updated label (repo pushed_at) — right-aligned, dims on row hover so the → shows. */
+  .ws-row .ws-updated {
+    margin-left: auto; color: var(--muted); font-size: .8rem; flex: 0 0 auto;
+    align-self: center; white-space: nowrap; font-variant-numeric: tabular-nums;
+  }
+  .ws-row .ws-updated + .ws-go { margin-left: 10px; }
   /* Leading workspace badge: colored hub icon, monogram fallback beneath. */
   .ws-row .ws-avatar {
     flex: 0 0 auto; align-self: center; position: relative;
@@ -315,6 +321,6 @@
 </div>
 <!-- Cache-bust: bump ?v= whenever app.js changes so returning visitors get the
      new module instead of a stale cached copy (browsers cache /app.js hard). -->
-<script type="module" src="/app.js?v=2026-12-12"></script>
+<script type="module" src="/app.js?v=2026-12-13"></script>
 </body>
 </html>

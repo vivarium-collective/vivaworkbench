@@ -60,6 +60,29 @@ export function workspaceAvatarHtml(w){
   return '<span class="ws-avatar ws-avatar-mono" data-ws-name="' + esc(name) + '">' + mono + '</span>';
 }
 
+/* Compact "last updated" label from an ISO timestamp (the repo's GitHub pushed_at,
+   baked into workspaces.json by build_registry.py). "today", "1d ago", "3w ago",
+   "5mo ago", "2y ago"; "" for a missing/unparseable value. Pure + exported. */
+export function relativeUpdated(iso, now){
+  if (!iso) return "";
+  var t = Date.parse(iso); if (isNaN(t)) return "";
+  var days = Math.floor(((now || Date.now()) - t) / 86400000);
+  if (days <= 0) return "today";
+  if (days === 1) return "1d ago";
+  if (days < 7) return days + "d ago";
+  if (days < 30) return Math.floor(days / 7) + "w ago";
+  if (days < 365) return Math.floor(days / 30) + "mo ago";
+  return Math.floor(days / 365) + "y ago";
+}
+
+/* Order the directory most-recently-updated first. Entries with no (or bad)
+   `updated` sort last, keeping their incoming order. Stable, non-mutating,
+   exported for tests. */
+export function sortByUpdated(list){
+  var ts = function(w){ var t = Date.parse((w && w.updated) || ""); return isNaN(t) ? -Infinity : t; };
+  return (list || []).slice().sort(function(a, b){ return ts(b) - ts(a); });
+}
+
 // ── Workspaces view (the published-workspaces directory) ──────────────────────
 var detailCache = {};               // slug → fetched preview (so re-expand is instant)
 var blob = {};                      // slug → extra search text (studies, simulators, composites)
@@ -175,12 +198,17 @@ function renderWorkspaces(root, state) {
   function itemHtml(w, i){
     var name = w.name || w.slug || "", desc = w.description || "";
     var did = "ws-d-" + i;
+    var rel = relativeUpdated(w.updated);
+    var upd = rel
+      ? '<span class="ws-updated" title="Last updated '+esc(w.updated)+'">'+esc(rel)+'</span>'
+      : '';
     return '<div class="ws-item">'
       + '<div class="ws-rowline">'
       +   '<a class="ws-row" href="'+hrefOf(w)+'">'
       +     workspaceAvatarHtml(w)
       +     '<span class="ws-name">'+esc(name)+'</span>'
       +     '<span class="ws-desc">'+esc(desc)+'</span>'
+      +     upd
       +     '<span class="ws-go" aria-hidden="true">&rarr;</span>'
       +   '</a>'
       +   '<button class="ws-info" type="button" aria-expanded="false" aria-controls="'+did+'" aria-label="Preview '+esc(name)+'">'
@@ -251,7 +279,7 @@ function renderWorkspaces(root, state) {
   state.then(function (d) {
     if (!alive()) return;
     if (d.workspaces === null) { emptyEl.textContent = "Could not load the workspace list."; return; }
-    all = d.workspaces;
+    all = sortByUpdated(d.workspaces);
     if (!all.length) { emptyEl.textContent = "No public workspaces yet."; return; }
     searchEl.disabled = false;
     searchEl.addEventListener("input", paint);
