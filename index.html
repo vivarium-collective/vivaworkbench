@@ -300,6 +300,14 @@
   .bd-card code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
   .bd-card .cta { justify-content: flex-start; }
   .bd-card :last-child { margin-bottom: 0; }
+
+  /* Start-in-Claude quickstart (home front door) */
+  .start { margin-top: 40px; }
+  .start-lead { color: var(--muted); font-size: .96rem; margin: 0 0 16px; max-width: 46em; }
+  .start-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+  .start-grid .bd-card { margin: 0; }
+  .start-grid pre { white-space: pre; }
+  @media (max-width: 640px) { .start-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -310,10 +318,34 @@
     <h1>Vivarium&nbsp;Workbench</h1>
     <p class="tagline">A local, git-backed workspace for building, running, and sharing multi-scale simulations of cells and other living systems.</p>
     <div class="cta">
-      <a class="btn primary" href="https://github.com/vivarium-collective">Get it on GitHub</a>
-      <a class="btn ghost" href="https://vivarium-collective.github.io/viva-docs/">Read the docs</a>
+      <a class="btn primary" href="#start">Use in Claude</a>
+      <a class="btn ghost" href="https://github.com/vivarium-collective">GitHub</a>
+      <a class="btn ghost" href="https://vivarium-collective.github.io/viva-docs/">Docs</a>
     </div>
   </header>
+
+  <section id="start" class="start" aria-labelledby="start-h">
+    <div class="ws-head"><h2 id="start-h">Start in Claude</h2></div>
+    <p class="start-lead">Vivarium runs inside Claude — it builds a local workspace, connects an MCP tool, and drives the discovery loop. Pick the path that matches where you use Claude.</p>
+    <div class="start-grid">
+      <div class="bd-card">
+        <h3>Claude Code</h3>
+        <p>Add the plugin, then orient:</p>
+        <pre><code>/plugin marketplace add vivarium-collective/viva-superpowers
+/plugin install viva-superpowers
+/viva-orient</code></pre>
+        <p>Or wire a local connector on any machine with a shell:</p>
+        <pre><code>uvx vivarium-workbench local init --pypi
+claude mcp add viva-local -- \
+  vwb mcp --workspace ~/claude-science/viva/workspaces/starter</code></pre>
+      </div>
+      <div class="bd-card">
+        <h3>claude.ai chat</h3>
+        <p>The hosted <b>viva-mcp</b> connector is the zero-install path — it fronts hosted compute, so there's nothing to install. The guide walks through connecting it and calling <code>orient</code>.</p>
+        <div class="cta"><a class="btn primary" href="https://vivarium-collective.github.io/viva-docs/" target="_blank" rel="noopener">Use Vivarium in Claude →</a></div>
+      </div>
+    </div>
+  </section>
 
   <nav class="hub-nav" aria-label="Sections">
     <a href="#/workspaces" data-route="workspaces">Workspaces</a>
