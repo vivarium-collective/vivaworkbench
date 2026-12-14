@@ -7,7 +7,7 @@
       "subdomain": "viva-genesis.vivaworkbench.org",
       "data": "https://viva-genesis.vivaworkbench.org",
       "avatar": "/assets/avatars/viva-genesis.svg",
-      "updated": "2026-12-13T03:51:18Z",
+      "updated": "2026-12-14T03:15:42Z",
       "tags": [
         "origins",
         "cell biology"
@@ -20,7 +20,7 @@
       "subdomain": null,
       "data": "https://viva-human-atlas.vivaworkbench.org",
       "avatar": "/assets/avatars/viva-human-atlas.svg",
-      "updated": "2026-12-14T03:07:18Z",
+      "updated": "2026-12-14T03:09:20Z",
       "tags": [
         "multicellular"
       ]
@@ -32,7 +32,7 @@
       "subdomain": null,
       "data": "https://viva-cpm-studies.vivaworkbench.org",
       "avatar": "/assets/avatars/viva-cpm-studies.svg",
-      "updated": "2026-12-14T03:01:54Z",
+      "updated": "2026-12-14T03:14:45Z",
       "tags": [
         "multicellular",
         "spatial"
@@ -58,7 +58,7 @@
       "subdomain": null,
       "data": "https://viva-biomodels.vivaworkbench.org",
       "avatar": "/assets/avatars/viva-biomodels.svg",
-      "updated": "2026-12-14T02:59:52Z",
+      "updated": "2026-12-14T03:14:02Z",
       "tags": [
         "methods",
         "metabolism"
@@ -71,7 +71,7 @@
       "subdomain": "mosaic-compose.vivaworkbench.org",
       "data": "https://mosaic-compose.vivaworkbench.org",
       "avatar": "https://raw.githubusercontent.com/vivarium-collective/mosaic-compose/main/mosaic-icon.png",
-      "updated": "2026-12-11T16:19:32Z",
+      "updated": "2026-12-14T03:15:04Z",
       "tags": [
         "methods"
       ]
@@ -83,7 +83,7 @@
       "subdomain": "viva-mgen.vivaworkbench.org",
       "data": "https://viva-mgen.vivaworkbench.org",
       "avatar": "/assets/avatars/viva-mgen.svg",
-      "updated": "2026-12-13T03:46:23Z",
+      "updated": "2026-12-14T03:14:25Z",
       "tags": [
         "cell biology"
       ]
@@ -95,7 +95,7 @@
       "subdomain": "viva-island-biogeography.vivaworkbench.org",
       "data": "https://viva-island-biogeography.vivaworkbench.org",
       "avatar": "/assets/avatars/viva-island-biogeography.svg",
-      "updated": "2026-12-14T02:59:52Z",
+      "updated": "2026-12-14T03:14:07Z",
       "tags": [
         "ecology"
       ]
@@ -131,7 +131,7 @@
       "subdomain": null,
       "data": "https://viva-tumor-tcell.vivaworkbench.org",
       "avatar": "/assets/avatars/viva-tumor-tcell.svg",
-      "updated": "2026-12-14T03:08:48Z",
+      "updated": "2026-12-14T03:14:45Z",
       "tags": [
         "immune"
       ]
@@ -156,7 +156,7 @@
       "subdomain": null,
       "data": "https://vivarium-collective.github.io/meta-modelers-guide/workbench",
       "avatar": "/assets/avatars/meta-modelers-guide.svg",
-      "updated": "2026-12-13T03:48:55Z",
+      "updated": "2026-12-14T03:14:51Z",
       "tags": [
         "composition",
         "methods"
@@ -169,7 +169,7 @@
       "subdomain": "viva-sbml-decomposition.vivaworkbench.org",
       "data": "https://viva-sbml-decomposition.vivaworkbench.org",
       "avatar": "/assets/avatars/viva-sbml-decomposition.svg",
-      "updated": "2026-12-14T03:00:33Z",
+      "updated": "2026-12-14T03:15:16Z",
       "tags": [
         "SBML",
         "composition"
@@ -195,7 +195,7 @@
       "subdomain": null,
       "data": "https://vivarium-collective.github.io/viva-munk-studies/workbench",
       "avatar": "/assets/avatars/viva-munk-studies.svg",
-      "updated": "2026-12-13T03:46:07Z",
+      "updated": "2026-12-14T03:15:29Z",
       "tags": [
         "microbial",
         "chemotaxis"
@@ -232,7 +232,7 @@
       "subdomain": "viva-bbe-systems.vivaworkbench.org",
       "data": "https://viva-bbe-systems.vivaworkbench.org",
       "avatar": "/assets/avatars/viva-bbe-systems.svg",
-      "updated": "2026-12-14T03:06:11Z",
+      "updated": "2026-12-14T03:16:55Z",
       "tags": []
     },
     {
@@ -242,7 +242,7 @@
       "subdomain": "viva-biogears-studies.vivaworkbench.org",
       "data": "https://viva-biogears-studies.vivaworkbench.org",
       "avatar": "/assets/avatars/viva-biogears-studies.svg",
-      "updated": "2026-12-13T03:44:50Z",
+      "updated": "2026-12-14T03:16:44Z",
       "tags": []
     },
     {
@@ -252,7 +252,7 @@
       "subdomain": null,
       "data": "https://vivarium-collective.github.io/viva-bioreactordesign-studies/workbench",
       "avatar": "/assets/avatars/viva-bioreactordesign-studies.svg",
-      "updated": "2026-12-14T03:08:38Z",
+      "updated": "2026-12-14T03:14:30Z",
       "tags": []
     },
     {
@@ -262,7 +262,7 @@
       "subdomain": null,
       "data": "https://vivarium-collective.github.io/viva-compucell3d-studies/workbench",
       "avatar": "/assets/avatars/viva-compucell3d-studies.svg",
-      "updated": "2026-12-14T03:08:55Z",
+      "updated": "2026-12-14T03:15:34Z",
       "tags": []
     },
     {
@@ -272,7 +272,7 @@
       "subdomain": "viva-dynamic-networks.vivaworkbench.org",
       "data": "https://viva-dynamic-networks.vivaworkbench.org",
       "avatar": "/assets/avatars/viva-dynamic-networks.svg",
-      "updated": "2026-12-14T02:59:20Z",
+      "updated": "2026-12-14T03:14:07Z",
       "tags": []
     },
     {
@@ -282,7 +282,7 @@
       "subdomain": "viva-expressions-studies.vivaworkbench.org",
       "data": "https://viva-expressions-studies.vivaworkbench.org",
       "avatar": "/assets/avatars/viva-expressions-studies.svg",
-      "updated": "2026-12-13T03:44:53Z",
+      "updated": "2026-12-14T03:15:17Z",
       "tags": []
     },
     {
@@ -292,7 +292,7 @@
       "subdomain": "viva-multiscale-nfkb.vivaworkbench.org",
       "data": "https://viva-multiscale-nfkb.vivaworkbench.org",
       "avatar": "/assets/avatars/viva-multiscale-nfkb.svg",
-      "updated": "2026-12-14T02:50:08Z",
+      "updated": "2026-12-14T03:14:37Z",
       "tags": []
     },
     {
@@ -301,7 +301,7 @@
       "description": "Multiscale reproductions of May & Kirschner TB granuloma models (Marino 2015 polarization, Pienaar 2016 sterilization, Sershen 2016 hypoxia, Wertheim 2021 CD4+ T) on vivarium-workbench, reusing viva-gransim.",
       "subdomain": null,
       "data": "https://vivarium-collective.github.io/viva-tb-multiscale/workbench",
-      "updated": "2026-12-14T03:06:53Z",
+      "updated": "2026-12-14T03:16:26Z",
       "tags": []
     }
   ]
