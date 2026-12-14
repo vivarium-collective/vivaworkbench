@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T01:51:56Z",
+  "generated_at": "2026-12-14T01:52:19Z",
   "method_axes": {
     "formalism": {
       "order": [
@@ -585,8 +585,8 @@
       "slug": "viva-bbe-systems",
       "name": "viva-bbe-systems",
       "kind": "hybrid",
-      "published": true,
-      "dashboard_url": "https://vivarium-collective.github.io/viva-bbe-systems/workbench",
+      "published": false,
+      "dashboard_url": "",
       "source": "https://github.com/vivarium-collective/viva-bbe-systems",
       "description": "Minimal brain-body-environment models reproduced as runnable process-bigraph composites",
       "methods": {},
