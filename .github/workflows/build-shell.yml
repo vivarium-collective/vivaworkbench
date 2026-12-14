@@ -75,14 +75,15 @@ jobs:
           rm -rf app
           mv app_build app
 
-      - name: Sanity-check built assets (no empty JS)
+      - name: Sanity-check built assets (no empty JS/CSS)
         # Defense in depth: a 0-byte study-detail.js / capability-dock.js breaks
-        # the whole UI. Never commit an empty asset — fail loudly instead.
+        # the whole UI; a 0-byte stylesheet silently degrades it. Never commit an
+        # empty asset — fail loudly instead.
         run: |
           set -euo pipefail
-          empty=$(find app/assets -maxdepth 1 -name '*.js' -size 0 || true)
+          empty=$(find app/assets -maxdepth 1 \( -name '*.js' -o -name '*.css' \) -size 0 || true)
           if [ -n "$empty" ]; then
-            echo "::error title=Empty shell assets::built shell has empty JS:"; echo "$empty"; exit 1
+            echo "::error title=Empty shell assets::built shell has empty JS/CSS:"; echo "$empty"; exit 1
           fi
           echo "built shell assets non-empty OK"
 
@@ -116,7 +117,7 @@ jobs:
           BASE="https://vivaworkbench.org/app/assets"
           intact() {
             local bad=0 name srv want
-            for f in app/assets/*.js; do
+            for f in app/assets/*.js app/assets/*.css; do
               name=$(basename "$f")
               want=$(wc -c < "$f" | tr -d ' ')
               srv=$(curl -s -o /dev/null -w "%{size_download}" --max-time 25 "$BASE/$name" || echo -1)
