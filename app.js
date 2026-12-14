@@ -584,12 +584,26 @@ function renderMethods(root, state) {
     sec.innerHTML = '<p class="ex-hint">Which repos cover each modeling formalism.</p><div class="mx-grid">' + rows + '</div>' + untagged;
   });
 }
-function renderBuild(root, state) {
+/* The Contribute view (the #/build route; nav label "Contribute"). Covers BOTH
+   actions, balanced: run an existing read-only workspace locally, and publish your
+   own. Pure + exported for node tests. */
+export function contributeHtml() {
   function cmd(c) { return '<pre><code>' + esc(c) + '</code></pre>'; }
   var TEMPLATE = "https://github.com/vivarium-collective/viva-template";
   var DOCS = "https://vivarium-collective.github.io/viva-docs/";
-  root.innerHTML =
-    '<section><div class="ws-head"><h2>Start</h2></div>'
+  // Run an existing workspace locally — the "these snapshots are read-only, but
+  // every one runs on your machine" on-ramp. (Parens avoid ASI on the return.)
+  return (
+    '<section><div class="ws-head"><h2>Run a workspace locally</h2></div>'
+    + '<p class="ex-hint">Every workspace in the directory is a read-only snapshot — and each one runs on your machine. Open a workspace, hit “View source” for its repo, then:</p>'
+    + '<div class="bd-card">'
+    + cmd("git clone https://github.com/vivarium-collective/<workspace-repo> my-workspace\n"
+        + "cd my-workspace\n"
+        + "uv venv .venv && source .venv/bin/activate\n"
+        + "uv pip install -e \".[dev]\"            # pulls in vivarium-workbench\n"
+        + "vivarium-workbench serve --workspace .  # the full, writable workbench")
+    + '<p>You now have the same workbench, running against your own clone — writable, runnable, yours to extend.</p></div></section>'
+    + '<section><div class="ws-head"><h2>Start your own</h2></div>'
     + '<p class="ex-hint">Spin up your own Vivarium workspace in a few minutes.</p>'
     + '<div class="bd-card"><h3>Path A: Standalone (recommended)</h3>'
     + '<p>Create a repo from the template, or clone it.</p>'
@@ -615,10 +629,13 @@ function renderBuild(root, state) {
     + '<p>Add the workbench publish workflow (hub mode) to your repo. Your workbench is then built and served at <code>&lt;repo&gt;.vivaworkbench.org</code>, and it shows up as a published workbench in the directory on the next refresh. The workflow is moving to shared reusable workflows, so follow the maintained steps in the docs and the template repo.</p>'
     + '<div class="cta"><a class="btn ghost" href="' + DOCS + '" target="_blank" rel="noopener">viva-docs</a>'
     + '<a class="btn ghost" href="' + TEMPLATE + '" target="_blank" rel="noopener">viva-template</a></div></div></section>'
-    + '<section><div class="cta"><a class="btn primary" href="' + DOCS + '" target="_blank" rel="noopener">Read the docs</a></div></section>';
+    + '<section><div class="cta"><a class="btn primary" href="' + DOCS + '" target="_blank" rel="noopener">Read the docs</a></div></section>'
+  );
 }
 
-var VIEWS = { workspaces: renderWorkspaces, simulators: renderSimulators, plugins: renderPluginsView, methods: renderMethods, build: renderBuild };
+function renderContribute(root, state) { root.innerHTML = contributeHtml(); }
+
+var VIEWS = { workspaces: renderWorkspaces, simulators: renderSimulators, plugins: renderPluginsView, methods: renderMethods, build: renderContribute };
 
 export function render(route, state) {
   var root = document.getElementById("view");
