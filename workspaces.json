@@ -301,7 +301,7 @@
       "description": "Multiscale reproductions of May & Kirschner TB granuloma models (Marino 2015 polarization, Pienaar 2016 sterilization, Sershen 2016 hypoxia, Wertheim 2021 CD4+ T) on vivarium-workbench, reusing viva-gransim.",
       "subdomain": null,
       "data": "https://vivarium-collective.github.io/viva-tb-multiscale/workbench",
-      "updated": "2026-12-14T04:34:00Z",
+      "updated": "2026-12-14T13:01:02Z",
       "tags": []
     }
   ]
