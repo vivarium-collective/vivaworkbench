@@ -223,9 +223,9 @@
       "name": "Brain-Body-Environment Minimal Models",
       "description": "Minimal brain-body-environment models reproduced as runnable process-bigraph composites",
       "subdomain": "viva-bbe-systems.vivaworkbench.org",
-      "data": "https://vivarium-collective.github.io/viva-bbe-systems/workbench",
+      "data": "https://viva-bbe-systems.vivaworkbench.org",
       "avatar": "/assets/avatars/viva-bbe-systems.svg",
-      "updated": "2026-12-14T01:51:30Z",
+      "updated": "2026-12-14T01:57:32Z",
       "tags": []
     },
     {
@@ -263,7 +263,7 @@
       "name": "viva-dynamic-networks",
       "description": "Dynamic networks as process-bigraph reactions: a catalog of network-reconfiguring rules + SBML reactors on evolving networks",
       "subdomain": "viva-dynamic-networks.vivaworkbench.org",
-      "data": "https://vivarium-collective.github.io/viva-dynamic-networks/workbench",
+      "data": "https://viva-dynamic-networks.vivaworkbench.org",
       "avatar": "/assets/avatars/viva-dynamic-networks.svg",
       "updated": "2026-12-14T01:50:23Z",
       "tags": []
@@ -283,9 +283,18 @@
       "name": "viva-multiscale-nfkb",
       "description": "Multiscale process-bigraph composite: Boolean cell fate (MaBoSS), NF-kB kinetics (Lipniacki 2004, Tellurium), extracellular TNF field (viva-pde-particle)",
       "subdomain": "viva-multiscale-nfkb.vivaworkbench.org",
-      "data": "https://vivarium-collective.github.io/viva-multiscale-nfkb/workbench",
+      "data": "https://viva-multiscale-nfkb.vivaworkbench.org",
       "avatar": "/assets/avatars/viva-multiscale-nfkb.svg",
       "updated": "2026-12-14T01:50:07Z",
+      "tags": []
+    },
+    {
+      "slug": "viva-tb-multiscale",
+      "name": "viva-tb-multiscale",
+      "description": "Multiscale reproductions of May & Kirschner TB granuloma models (Marino 2015 polarization, Pienaar 2016 sterilization, Sershen 2016 hypoxia, Wertheim 2021 CD4+ T) on vivarium-workbench, reusing viva-gransim.",
+      "subdomain": "viva-tb-multiscale.vivaworkbench.org",
+      "data": "https://vivarium-collective.github.io/viva-tb-multiscale/workbench",
+      "updated": "2026-12-14T01:50:58Z",
       "tags": []
     }
   ]
