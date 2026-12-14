@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T20:10:24Z",
+  "generated_at": "2026-12-14T20:21:55Z",
   "method_axes": {
     "formalism": {
       "order": [
@@ -140,8 +140,8 @@
       "slug": "CRM-FBA",
       "name": "CRM-FBA",
       "kind": "hybrid",
-      "published": true,
-      "dashboard_url": "https://vivarium-collective.github.io/CRM-FBA/workbench",
+      "published": false,
+      "dashboard_url": "",
       "source": "https://github.com/vivarium-collective/CRM-FBA",
       "description": "Consumer Resource Model-coupled dynamic Flux Balance Analysis as process-bigraph composite simulations.",
       "methods": {},
@@ -3205,8 +3205,8 @@
       "slug": "viva-smoldyn",
       "name": "viva-smoldyn",
       "kind": "hybrid",
-      "published": true,
-      "dashboard_url": "https://vivarium-collective.github.io/viva-smoldyn",
+      "published": false,
+      "dashboard_url": "",
       "source": "https://github.com/vivarium-collective/viva-smoldyn",
       "description": "Process-bigraph wrapper for the Smoldyn particle-based spatial stochastic simulator",
       "methods": {
@@ -3596,8 +3596,8 @@
       "slug": "vivarium-tyssue-studies",
       "name": "vivarium-tyssue-studies",
       "kind": "workspace",
-      "published": true,
-      "dashboard_url": "https://vivarium-collective.github.io/vivarium-tyssue-studies",
+      "published": false,
+      "dashboard_url": "",
       "source": "https://github.com/vivarium-collective/vivarium-tyssue-studies",
       "description": "Studies and investigations for the vivarium-tyssue vertex-model engine",
       "methods": {},
