@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T19:15:30Z",
+  "generated_at": "2026-12-14T19:20:02Z",
   "method_axes": {
     "formalism": {
       "order": [
@@ -806,8 +806,8 @@
       "slug": "viva-bioreactordesign-studies",
       "name": "viva-bioreactordesign-studies",
       "kind": "workspace",
-      "published": true,
-      "dashboard_url": "https://vivarium-collective.github.io/viva-bioreactordesign-studies/workbench",
+      "published": false,
+      "dashboard_url": "",
       "source": "https://github.com/vivarium-collective/viva-bioreactordesign-studies",
       "description": "Studies and investigations for viva-bioreactordesign (BiRD bioreactor engine); the simulator is the pinned viva-bioreactordesign package. bird-transport: cell-engine coupling for v2ecoli mbp.",
       "methods": {},
@@ -3319,8 +3319,8 @@
       "slug": "viva-tb-multiscale",
       "name": "viva-tb-multiscale",
       "kind": "hybrid",
-      "published": true,
-      "dashboard_url": "https://vivarium-collective.github.io/viva-tb-multiscale/workbench",
+      "published": false,
+      "dashboard_url": "",
       "source": "https://github.com/vivarium-collective/viva-tb-multiscale",
       "description": "Multiscale reproductions of May & Kirschner TB granuloma models (Marino 2015 polarization, Pienaar 2016 sterilization, Sershen 2016 hypoxia, Wertheim 2021 CD4+ T) on vivarium-workbench, reusing viva-gransim.",
       "methods": {},

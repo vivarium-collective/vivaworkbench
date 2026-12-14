@@ -129,7 +129,7 @@
       "data": "https://vivarium-collective.github.io/viva-smoldyn",
       "repo": "https://github.com/vivarium-collective/viva-smoldyn",
       "avatar": "/assets/avatars/viva-smoldyn.svg",
-      "updated": "2026-12-14T03:34:30Z",
+      "updated": "2026-12-14T19:19:39Z",
       "tags": [
         "spatial"
       ]
@@ -155,7 +155,7 @@
       "data": "https://viva-multicell-blueprint.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-multicell-blueprint",
       "avatar": "https://raw.githubusercontent.com/vivarium-collective/viva-multicell-blueprint/main/assets/avatar.png",
-      "updated": "2026-12-14T17:49:02Z",
+      "updated": "2026-12-14T19:18:38Z",
       "tags": [
         "multicellularity",
         "tissue"
@@ -211,7 +211,7 @@
       "data": "https://vivarium-collective.github.io/viva-munk-studies/workbench",
       "repo": "https://github.com/vivarium-collective/viva-munk-studies",
       "avatar": "/assets/avatars/viva-munk-studies.svg",
-      "updated": "2026-12-14T03:20:29Z",
+      "updated": "2026-12-14T19:15:54Z",
       "tags": [
         "microbial",
         "chemotaxis"
@@ -240,7 +240,7 @@
       "data": "https://vivarium-collective.github.io/CRM-FBA/workbench",
       "repo": "https://github.com/vivarium-collective/CRM-FBA",
       "avatar": "/assets/avatars/CRM-FBA.svg",
-      "updated": "2026-12-14T03:41:24Z",
+      "updated": "2026-12-14T19:17:53Z",
       "tags": []
     },
     {
@@ -269,11 +269,11 @@
       "slug": "viva-bioreactordesign-studies",
       "name": "viva-bioreactordesign-studies",
       "description": "Studies and investigations for viva-bioreactordesign (BiRD bioreactor engine); the simulator is the pinned viva-bioreactordesign package. bird-transport: cell-engine coupling for v2ecoli mbp.",
-      "subdomain": null,
-      "data": "https://vivarium-collective.github.io/viva-bioreactordesign-studies/workbench",
+      "subdomain": "viva-bioreactordesign-studies.vivaworkbench.org",
+      "data": "https://viva-bioreactordesign-studies.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-bioreactordesign-studies",
       "avatar": "/assets/avatars/viva-bioreactordesign-studies.svg",
-      "updated": "2026-12-14T03:14:30Z",
+      "updated": "2026-12-14T19:16:01Z",
       "tags": []
     },
     {
@@ -324,8 +324,8 @@
       "slug": "viva-tb-multiscale",
       "name": "viva-tb-multiscale",
       "description": "Multiscale reproductions of May & Kirschner TB granuloma models (Marino 2015 polarization, Pienaar 2016 sterilization, Sershen 2016 hypoxia, Wertheim 2021 CD4+ T) on vivarium-workbench, reusing viva-gransim.",
-      "subdomain": null,
-      "data": "https://vivarium-collective.github.io/viva-tb-multiscale/workbench",
+      "subdomain": "viva-tb-multiscale.vivaworkbench.org",
+      "data": "https://viva-tb-multiscale.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-tb-multiscale",
       "updated": "2026-12-14T19:15:39Z",
       "tags": []
