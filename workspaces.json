@@ -32,7 +32,7 @@
       "subdomain": null,
       "data": "https://viva-cpm-studies.vivaworkbench.org",
       "avatar": "/assets/avatars/viva-cpm-studies.svg",
-      "updated": "2026-12-13T03:45:12Z",
+      "updated": "2026-12-14T03:01:54Z",
       "tags": [
         "multicellular",
         "spatial"
@@ -182,7 +182,7 @@
       "subdomain": "viva-pde-particle.vivaworkbench.org",
       "data": "https://viva-pde-particle.vivaworkbench.org",
       "avatar": "/assets/avatars/viva-pde-particle.svg",
-      "updated": "2026-12-14T01:51:59Z",
+      "updated": "2026-12-14T03:01:43Z",
       "tags": [
         "spatial",
         "methods"
