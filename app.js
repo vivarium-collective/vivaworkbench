@@ -53,8 +53,16 @@ export function workspaceAvatarHtml(w){
   var mono = '<span class="ws-mono" style="background:hsl(' + (h % 360) + ',50%,52%)">' + esc(initials) + '</span>';
   var av = (w && w.avatar) ? String(w.avatar) : "";
   if (av) {
+    // The monogram beneath is the fallback. The error handler is wired INLINE so
+    // it cannot be missed by load timing: the <img> starts fetching the instant
+    // this HTML is parsed, and if that fetch fails (a deploy blip where the SVG
+    // 404s, a CDN miss, a browser negative-cache entry) the error fires before any
+    // JS attached in a later pass could catch it — leaving a broken-image "?" box
+    // instead of the monogram. Inline onerror fires regardless of timing: it marks
+    // the box mono and removes the broken img so the monogram shows through.
+    var onerr = "var b=this.closest('.ws-avatar');if(b)b.classList.add('ws-avatar-mono');this.remove()";
     return '<span class="ws-avatar" data-ws-name="' + esc(name) + '">'
-      + '<img class="ws-avatar-img" src="' + esc(av) + '" alt="" loading="lazy">'
+      + '<img class="ws-avatar-img" src="' + esc(av) + '" alt="" loading="lazy" onerror="' + esc(onerr) + '">'
       + mono + '</span>';
   }
   return '<span class="ws-avatar ws-avatar-mono" data-ws-name="' + esc(name) + '">' + mono + '</span>';
@@ -235,12 +243,10 @@ function renderWorkspaces(root, state) {
     // loading its real counts on first open.
     listEl.querySelectorAll(".ws-item").forEach(function(item, idx){
       var w = shown[idx];
-      // A hub avatar that fails to load falls back to the monogram beneath it.
-      var avImg = item.querySelector(".ws-avatar-img");
-      if (avImg) avImg.onerror = function(){
-        var box = this.closest(".ws-avatar"); if (box) box.classList.add("ws-avatar-mono");
-        this.remove();
-      };
+      // A hub avatar that fails to load falls back to the monogram beneath it —
+      // wired INLINE in workspaceAvatarHtml (onerror=), so it fires even for a
+      // load that fails before this pass runs. (No deferred handler here: one
+      // attached after innerHTML would miss an already-errored image.)
       var btn = item.querySelector(".ws-info");
       var detail = item.querySelector(".ws-detail");
       btn.addEventListener("click", function(){

@@ -7,6 +7,15 @@ const withAv = workspaceAvatarHtml({ name: "Viva Genesis", slug: "viva-genesis",
 assert.ok(/class="ws-avatar/.test(withAv), "has avatar span");
 assert.ok(/<img[^>]+src="\/assets\/avatars\/viva-genesis\.svg"/.test(withAv), "has img with src");
 assert.ok(/loading="lazy"/.test(withAv), "img is lazy");
+// The monogram fallback must be wired INLINE on the <img> (onerror=), not attached
+// later in JS — an image that fails to load before a deferred handler is attached
+// (a deploy blip, a CDN miss, a browser negative-cache entry) would otherwise leave
+// a broken-image placeholder instead of degrading to the monogram. Inline onerror
+// fires regardless of timing. It must add the mono class and remove the broken img.
+assert.ok(/<img[^>]+\sonerror="/.test(withAv), "img has an inline onerror fallback");
+const onerr = (withAv.match(/onerror="([^"]*)"/) || [])[1] || "";
+assert.ok(/ws-avatar-mono/.test(onerr), "onerror adds the mono class");
+assert.ok(/\.remove\(\)/.test(onerr), "onerror removes the broken img");
 
 // Without an avatar: monogram fallback — initials from the name + a name-derived hue,
 // no <img>. "Viva Genesis" -> "VG".
