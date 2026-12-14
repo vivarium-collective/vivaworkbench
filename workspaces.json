@@ -116,7 +116,7 @@
       "data": "https://viva-lumenoid.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-lumenoid",
       "avatar": "/assets/avatars/viva-lumenoid.svg",
-      "updated": "2026-12-14T17:42:55Z",
+      "updated": "2026-12-14T18:14:18Z",
       "tags": [
         "multicellular"
       ]
@@ -221,7 +221,7 @@
       "slug": "vivarium-tyssue-studies",
       "name": "Tyssue Studies",
       "description": "Epithelial tissue mechanics with the Tyssue vertex model — monolayer and lumen morphogenesis.",
-      "subdomain": null,
+      "subdomain": "vivarium-tyssue-studies.vivaworkbench.org",
       "data": "https://vivarium-collective.github.io/vivarium-tyssue-studies",
       "repo": "https://github.com/vivarium-collective/vivarium-tyssue-studies",
       "avatar": "/assets/avatars/vivarium-tyssue-studies.svg",
@@ -281,10 +281,10 @@
       "name": "viva-compucell3d-studies",
       "description": "Studies and investigations for viva-compucell3d (CompuCell3D cellular-Potts engine); the simulator is the pinned viva-compucell3d package. CPM demonstrations: sorting, chemotaxis, growth, invasion.",
       "subdomain": null,
-      "data": "https://vivarium-collective.github.io/viva-compucell3d-studies/workbench",
+      "data": "https://vivarium-collective.github.io/viva-compucell3d-studies",
       "repo": "https://github.com/vivarium-collective/viva-compucell3d-studies",
       "avatar": "/assets/avatars/viva-compucell3d-studies.svg",
-      "updated": "2026-12-14T03:15:34Z",
+      "updated": "2026-12-14T19:14:59Z",
       "tags": []
     },
     {

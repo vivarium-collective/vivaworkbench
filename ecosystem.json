@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T02:00:13Z",
+  "generated_at": "2026-12-14T19:15:30Z",
   "method_axes": {
     "formalism": {
       "order": [
@@ -1078,8 +1078,8 @@
       "slug": "viva-compucell3d-studies",
       "name": "viva-compucell3d-studies",
       "kind": "workspace",
-      "published": true,
-      "dashboard_url": "https://vivarium-collective.github.io/viva-compucell3d-studies/workbench",
+      "published": false,
+      "dashboard_url": "",
       "source": "https://github.com/vivarium-collective/viva-compucell3d-studies",
       "description": "Studies and investigations for viva-compucell3d (CompuCell3D cellular-Potts engine); the simulator is the pinned viva-compucell3d package. CPM demonstrations: sorting, chemotaxis, growth, invasion.",
       "methods": {},
