@@ -91,6 +91,35 @@ export function sortByUpdated(list){
   return (list || []).slice().sort(function(a, b){ return ts(b) - ts(a); });
 }
 
+/* The directory's read-only framing: one line saying the listed workspaces are
+   read-only snapshots, each runnable locally, and that anyone can publish their own.
+   Both links jump to the Contribute view. Pure + exported for node tests. */
+export function directoryReadonlyNote(){
+  return '<p class="ws-ro-note">'
+    + 'These are <strong>read-only snapshots</strong> of the ecosystem’s workspaces. '
+    + 'Each one <a href="#/build">runs on your machine</a> — and you can '
+    + '<a href="#/build">publish your own</a>.'
+    + '</p>';
+}
+
+/* The per-workspace "run this locally" block for an expanded card: the exact clone +
+   serve commands for that workspace's own repo, plus a View-source link. Empty when
+   the entry carries no repo. Pure + exported for node tests. */
+export function runLocallyHtml(w){
+  var repo = (w && w.repo) ? String(w.repo) : "";
+  if (!repo) return "";
+  var cmds = "git clone " + repo + " my-workspace\n"
+    + "cd my-workspace\n"
+    + "uv venv .venv && source .venv/bin/activate\n"
+    + "uv pip install -e \".[dev]\"\n"
+    + "vivarium-workbench serve --workspace .";
+  return '<div class="ws-runlocal">'
+    + '<div class="ws-runlocal-head">Run this workspace locally</div>'
+    + '<pre><code>' + esc(cmds) + '</code></pre>'
+    + '<a class="ws-src-link" href="' + esc(repo) + '" target="_blank" rel="noopener">View source ↗</a>'
+    + '</div>';
+}
+
 // ── Workspaces view (the published-workspaces directory) ──────────────────────
 var detailCache = {};               // slug → fetched preview (so re-expand is instant)
 var blob = {};                      // slug → extra search text (studies, simulators, composites)
@@ -102,6 +131,7 @@ function renderWorkspaces(root, state) {
     + ' placeholder="Search workspaces…"'
     + ' aria-label="Search workspaces" disabled>'
     + '<div class="ws-head"><h2>Published workspaces</h2><span class="ws-count" id="ws-count"></span></div>'
+    + directoryReadonlyNote()
     + '<div class="ws-list" id="ws-list" hidden></div>'
     + '<p class="ws-empty" id="ws-empty">Loading…</p>'
     + '<div class="st-section" id="st-section"></div>'
@@ -194,7 +224,8 @@ function renderWorkspaces(root, state) {
       (fullDesc ? '<p class="ws-detail-desc">'+esc(fullDesc)+'</p>' : '')
       + (stats.length ? '<div class="ws-stats">'+stats.join("")+'</div>' : '')
       + (invList ? '<ul class="ws-invs">'+invList+invMore+'</ul>' : '')
-      + pkgHtml;
+      + pkgHtml
+      + runLocallyHtml(w);
   }
 
   function loadDetail(detailEl, w){

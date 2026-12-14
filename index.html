@@ -179,6 +179,15 @@
   .inv-status.active { color: #16794a; border-color: #16794a55; }
   .inv-title { color: var(--fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .ws-detail .pkgs { color: var(--muted); font-size: .82rem; margin: 0 0 16px; }
+  /* Read-only framing + run-locally affordance (ecosystem signposting). */
+  .ws-ro-note { margin: -4px 0 16px; color: var(--muted); font-size: .9rem; line-height: 1.55; }
+  .ws-ro-note strong { color: var(--fg); font-weight: 650; }
+  .ws-ro-note a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+  .ws-runlocal { margin: 2px 0 2px; }
+  .ws-runlocal-head { font-size: .8rem; font-weight: 650; color: var(--fg); margin: 0 0 6px; }
+  .ws-runlocal pre { margin: 0 0 8px; }
+  .ws-src-link { font-size: .82rem; color: var(--muted); text-decoration: none; }
+  .ws-src-link:hover { color: var(--fg); text-decoration: underline; }
   .ws-detail .pkgs code {
     background: var(--surface); border: 1px solid var(--line); border-radius: 5px;
     padding: 1px 5px; font-size: .95em; margin-right: 5px; display: inline-block; margin-bottom: 4px;
