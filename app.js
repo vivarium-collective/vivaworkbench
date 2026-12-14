@@ -112,8 +112,7 @@ export function runLocallyHtml(w){
   if (!repo) return "";
   var cmds = "git clone " + repo + " my-workspace\n"
     + "cd my-workspace\n"
-    + "uv venv .venv && source .venv/bin/activate\n"
-    + "uv pip install -e \".[dev]\"\n"
+    + "uv sync --extra dev && source .venv/bin/activate\n"
     + "vivarium-workbench serve --workspace .";
   return '<div class="ws-runlocal">'
     + '<div class="ws-runlocal-head">Run this workspace locally</div>'
