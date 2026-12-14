@@ -126,6 +126,67 @@ def test_spatio_flux_merged_to_studies_bundle():
     assert amap.get("spatio-flux") == "/assets/avatars/spatio-flux.svg"
 
 
+def test_name_map_overrides_pinned_and_discovered():
+    nmap = {
+        "viva-bbe-systems": "Brain-Body-Environment Minimal Models",
+        "viva-biogears-studies": "BioGears",
+    }
+    # Override an entry whose name is just its slug (the discovered default).
+    e = {"slug": "viva-bbe-systems", "name": "viva-bbe-systems"}
+    br.apply_name(e, nmap)
+    assert e["name"] == "Brain-Body-Environment Minimal Models"
+    # Works on a curated/pinned entry too (slug keyed, not pin-vs-discovered).
+    e2 = {"slug": "viva-biogears-studies", "name": "viva-biogears-studies"}
+    br.apply_name(e2, nmap)
+    assert e2["name"] == "BioGears"
+    # Slug NOT in the map keeps its own name untouched.
+    e3 = {"slug": "viva-genesis", "name": "Viva Genesis"}
+    br.apply_name(e3, nmap)
+    assert e3["name"] == "Viva Genesis"
+    # A blank override is ignored (keeps the existing name).
+    e4 = {"slug": "x", "name": "Keep"}
+    br.apply_name(e4, {"x": ""})
+    assert e4["name"] == "Keep"
+
+
+def test_names_yml_loads_expected_overrides():
+    nmap = br.load_yaml("names.yml").get("names") or {}
+    assert nmap.get("viva-bbe-systems") == "Brain-Body-Environment Minimal Models"
+    assert nmap.get("viva-biogears-studies") == "BioGears"
+    assert nmap.get("vivarium-tyssue-studies") == "Tyssue Studies"
+
+
+def test_pushed_at_map_parses_and_tolerates_failure():
+    saved = br.fetch_json
+    try:
+        # One page of org repos → slug(lowercased) -> pushed_at ISO string.
+        br.fetch_json = lambda u, **kw: [
+            {"name": "Viva-Genesis", "pushed_at": "2026-12-10T00:00:00Z"},
+            {"name": "viva-bbe-systems", "pushed_at": "2026-12-12T09:00:00Z"},
+        ] if "page=1" in u else []
+        m = br.pushed_at_map("vivarium-collective")
+        assert m["viva-genesis"] == "2026-12-10T00:00:00Z"   # keyed lowercase
+        assert m["viva-bbe-systems"] == "2026-12-12T09:00:00Z"
+        # A fetch failure yields an empty map, never raises.
+        br.fetch_json = lambda u, **kw: None
+        assert br.pushed_at_map("vivarium-collective") == {}
+    finally:
+        br.fetch_json = saved
+
+
+def test_apply_updated_sets_field_from_map():
+    pushed = {"viva-genesis": "2026-12-10T00:00:00Z"}
+    e = {"slug": "viva-genesis"}
+    br.apply_updated(e, pushed)
+    assert e["updated"] == "2026-12-10T00:00:00Z"
+    # Unknown slug → no updated field (sorts last / falls back to name).
+    e2 = {"slug": "unknown"}
+    br.apply_updated(e2, pushed)
+    assert "updated" not in e2
+    # "updated" is part of the serialized key order.
+    assert "updated" in br.KEY_ORDER
+
+
 if __name__ == "__main__":
     for n, f in list(globals().items()):
         if n.startswith("test_"):

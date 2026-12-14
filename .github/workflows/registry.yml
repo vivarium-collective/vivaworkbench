@@ -43,6 +43,10 @@ jobs:
           python-version: "3.12"
       - run: pip install pyyaml
       - name: Rebuild workspaces.json + ecosystem.json (view over the viva-catalog ledger)
+        # GITHUB_TOKEN lifts the GitHub API rate limit for the per-repo pushed_at
+        # ("last updated") lookups that drive the directory sort.
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: python scripts/build_registry.py --write
       - name: Commit if changed
         run: |

@@ -27,9 +27,15 @@ Opt **out** while still in the catalog: add `hub: { publish: false }` to your
 
 | File | Purpose |
 |---|---|
-| `pins.yml` | Curated entries, always listed in this order (featured / hand-tuned metadata). A pin is never dropped or overridden by discovery. |
+| `pins.yml` | Curated entries with featured / hand-tuned metadata. A pin is never dropped or overridden by discovery. |
 | `allowlist.yml` | Optional owner filter (empty = fully open; the catalog already scopes discovery). |
 | `denylist.yml` | Repos to exclude from the open set (demos, duplicates, holds) — the curation lever for the public front page. |
+| `avatars.yml` | Slug → hub-hosted icon override, applied to pinned and discovered entries (source of truth for directory icons). |
+| `names.yml` | Slug → display-name override (e.g. give a discovered workspace whose catalog name is just its slug a friendly label). Applied to pinned and discovered entries alike. |
+
+The directory is ordered **most-recently-updated first** in the UI: `build_registry.py`
+stamps each entry with its repo's GitHub `pushed_at` (`updated`), and `app.js` sorts by
+it (entries with no `updated` sort last). The generated file order is not significant.
 
 *(optional, recommended)* a `hub:` block in `workspace.yaml` polishes the card:
 ```yaml
