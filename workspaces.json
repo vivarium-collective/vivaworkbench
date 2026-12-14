@@ -6,6 +6,7 @@
       "description": "From chemistry to cells — the origin and early evolution of cellular life.",
       "subdomain": "viva-genesis.vivaworkbench.org",
       "data": "https://viva-genesis.vivaworkbench.org",
+      "repo": "https://github.com/vivarium-collective/viva-genesis",
       "avatar": "/assets/avatars/viva-genesis.svg",
       "updated": "2026-12-14T03:25:02Z",
       "tags": [
@@ -19,6 +20,7 @@
       "description": "Computational models mapped to the Human Reference Atlas — organ coverage, connectivity, and FTU-scale studies.",
       "subdomain": null,
       "data": "https://viva-human-atlas.vivaworkbench.org",
+      "repo": "https://github.com/vivarium-collective/viva-human-atlas",
       "avatar": "/assets/avatars/viva-human-atlas.svg",
       "updated": "2026-12-14T03:18:21Z",
       "tags": [
@@ -31,6 +33,7 @@
       "description": "Morphogenesis and collective cell movement with the Cellular Potts Model, including the Dictyostelium life cycle.",
       "subdomain": null,
       "data": "https://viva-cpm-studies.vivaworkbench.org",
+      "repo": "https://github.com/vivarium-collective/viva-cpm-studies",
       "avatar": "/assets/avatars/viva-cpm-studies.svg",
       "updated": "2026-12-14T03:14:45Z",
       "tags": [
@@ -44,6 +47,7 @@
       "description": "Spatial metabolism — dynamic flux-balance analysis coupled to reaction–diffusion fields on a lattice.",
       "subdomain": null,
       "data": "https://vivarium-collective.github.io/spatio-flux-studies/workbench",
+      "repo": "https://github.com/vivarium-collective/spatio-flux-studies",
       "avatar": "/assets/avatars/spatio-flux.svg",
       "updated": "2026-12-13T23:44:39Z",
       "tags": [
@@ -57,6 +61,7 @@
       "description": "A curated corpus of published systems-biology models, wrapped as composites and explorable side by side.",
       "subdomain": null,
       "data": "https://viva-biomodels.vivaworkbench.org",
+      "repo": "https://github.com/vivarium-collective/viva-biomodels",
       "avatar": "/assets/avatars/viva-biomodels.svg",
       "updated": "2026-12-14T03:14:02Z",
       "tags": [
@@ -70,6 +75,7 @@
       "description": "Multiscale compositional models stitched across spatial and temporal scales.",
       "subdomain": "mosaic-compose.vivaworkbench.org",
       "data": "https://mosaic-compose.vivaworkbench.org",
+      "repo": "https://github.com/vivarium-collective/mosaic-compose",
       "avatar": "https://raw.githubusercontent.com/vivarium-collective/mosaic-compose/main/mosaic-icon.png",
       "updated": "2026-12-14T03:20:53Z",
       "tags": [
@@ -82,6 +88,7 @@
       "description": "Reproducing the Karr 2012 whole-cell model of Mycoplasma genitalium.",
       "subdomain": "viva-mgen.vivaworkbench.org",
       "data": "https://viva-mgen.vivaworkbench.org",
+      "repo": "https://github.com/vivarium-collective/viva-mgen",
       "avatar": "/assets/avatars/viva-mgen.svg",
       "updated": "2026-12-14T03:21:02Z",
       "tags": [
@@ -94,6 +101,7 @@
       "description": "Colonization, extinction, and species–area dynamics on model islands.",
       "subdomain": "viva-island-biogeography.vivaworkbench.org",
       "data": "https://viva-island-biogeography.vivaworkbench.org",
+      "repo": "https://github.com/vivarium-collective/viva-island-biogeography",
       "avatar": "/assets/avatars/viva-island-biogeography.svg",
       "updated": "2026-12-14T03:14:07Z",
       "tags": [
@@ -106,6 +114,7 @@
       "description": "Organoid morphogenesis — basement-membrane deposition and lumen formation.",
       "subdomain": null,
       "data": "https://viva-lumenoid.vivaworkbench.org",
+      "repo": "https://github.com/vivarium-collective/viva-lumenoid",
       "avatar": "/assets/avatars/viva-lumenoid.svg",
       "updated": "2026-12-14T03:17:45Z",
       "tags": [
@@ -118,6 +127,7 @@
       "description": "Particle-based reaction–diffusion simulated with Smoldyn and visualized in Simularium.",
       "subdomain": null,
       "data": "https://vivarium-collective.github.io/viva-smoldyn",
+      "repo": "https://github.com/vivarium-collective/viva-smoldyn",
       "avatar": "/assets/avatars/viva-smoldyn.svg",
       "updated": "2026-12-14T03:34:30Z",
       "tags": [
@@ -130,6 +140,7 @@
       "description": "Tumor and T-cell interaction dynamics in an immune microenvironment.",
       "subdomain": null,
       "data": "https://viva-tumor-tcell.vivaworkbench.org",
+      "repo": "https://github.com/vivarium-collective/viva-tumor-tcell",
       "avatar": "/assets/avatars/viva-tumor-tcell.svg",
       "updated": "2026-12-14T03:14:45Z",
       "tags": [
@@ -142,6 +153,7 @@
       "description": "Backend-neutral blueprints for cell and tissue models, composed across simulation paradigms.",
       "subdomain": "viva-multicell-blueprint.vivaworkbench.org",
       "data": "https://viva-multicell-blueprint.vivaworkbench.org",
+      "repo": "https://github.com/vivarium-collective/viva-multicell-blueprint",
       "avatar": "https://raw.githubusercontent.com/vivarium-collective/viva-multicell-blueprint/main/assets/avatar.png",
       "updated": "2026-12-14T03:18:47Z",
       "tags": [
@@ -155,6 +167,7 @@
       "description": "Worked model-composition examples behind the Meta-Modeler's Guide, as runnable studies.",
       "subdomain": null,
       "data": "https://vivarium-collective.github.io/meta-modelers-guide/workbench",
+      "repo": "https://github.com/vivarium-collective/meta-modelers-guide",
       "avatar": "/assets/avatars/meta-modelers-guide.svg",
       "updated": "2026-12-14T03:23:40Z",
       "tags": [
@@ -168,6 +181,7 @@
       "description": "Decomposing published SBML models into reusable process-bigraph composites.",
       "subdomain": "viva-sbml-decomposition.vivaworkbench.org",
       "data": "https://viva-sbml-decomposition.vivaworkbench.org",
+      "repo": "https://github.com/vivarium-collective/viva-sbml-decomposition",
       "avatar": "/assets/avatars/viva-sbml-decomposition.svg",
       "updated": "2026-12-14T03:15:16Z",
       "tags": [
@@ -181,6 +195,7 @@
       "description": "Reaction–diffusion PDE and particle-based spatial simulation methods.",
       "subdomain": "viva-pde-particle.vivaworkbench.org",
       "data": "https://viva-pde-particle.vivaworkbench.org",
+      "repo": "https://github.com/vivarium-collective/viva-pde-particle",
       "avatar": "/assets/avatars/viva-pde-particle.svg",
       "updated": "2026-12-14T03:18:10Z",
       "tags": [
@@ -194,6 +209,7 @@
       "description": "Bacterial growth, chemotaxis, and surface-attachment studies (viva-munk).",
       "subdomain": null,
       "data": "https://vivarium-collective.github.io/viva-munk-studies/workbench",
+      "repo": "https://github.com/vivarium-collective/viva-munk-studies",
       "avatar": "/assets/avatars/viva-munk-studies.svg",
       "updated": "2026-12-14T03:20:29Z",
       "tags": [
@@ -207,6 +223,7 @@
       "description": "Epithelial tissue mechanics with the Tyssue vertex model — monolayer and lumen morphogenesis.",
       "subdomain": null,
       "data": "https://vivarium-collective.github.io/vivarium-tyssue-studies",
+      "repo": "https://github.com/vivarium-collective/vivarium-tyssue-studies",
       "avatar": "/assets/avatars/vivarium-tyssue-studies.svg",
       "updated": "2026-12-14T03:35:42Z",
       "tags": [
@@ -221,6 +238,7 @@
       "description": "Consumer Resource Model-coupled dynamic Flux Balance Analysis as process-bigraph composite simulations.",
       "subdomain": null,
       "data": "https://vivarium-collective.github.io/CRM-FBA/workbench",
+      "repo": "https://github.com/vivarium-collective/CRM-FBA",
       "avatar": "/assets/avatars/CRM-FBA.svg",
       "updated": "2026-12-14T03:41:24Z",
       "tags": []
@@ -231,6 +249,7 @@
       "description": "Minimal brain-body-environment models reproduced as runnable process-bigraph composites",
       "subdomain": "viva-bbe-systems.vivaworkbench.org",
       "data": "https://viva-bbe-systems.vivaworkbench.org",
+      "repo": "https://github.com/vivarium-collective/viva-bbe-systems",
       "avatar": "/assets/avatars/viva-bbe-systems.svg",
       "updated": "2026-12-14T03:16:55Z",
       "tags": []
@@ -241,6 +260,7 @@
       "description": "",
       "subdomain": "viva-biogears-studies.vivaworkbench.org",
       "data": "https://viva-biogears-studies.vivaworkbench.org",
+      "repo": "https://github.com/vivarium-collective/viva-biogears-studies",
       "avatar": "/assets/avatars/viva-biogears-studies.svg",
       "updated": "2026-12-14T03:19:00Z",
       "tags": []
@@ -251,6 +271,7 @@
       "description": "Studies and investigations for viva-bioreactordesign (BiRD bioreactor engine); the simulator is the pinned viva-bioreactordesign package. bird-transport: cell-engine coupling for v2ecoli mbp.",
       "subdomain": null,
       "data": "https://vivarium-collective.github.io/viva-bioreactordesign-studies/workbench",
+      "repo": "https://github.com/vivarium-collective/viva-bioreactordesign-studies",
       "avatar": "/assets/avatars/viva-bioreactordesign-studies.svg",
       "updated": "2026-12-14T03:14:30Z",
       "tags": []
@@ -261,6 +282,7 @@
       "description": "Studies and investigations for viva-compucell3d (CompuCell3D cellular-Potts engine); the simulator is the pinned viva-compucell3d package. CPM demonstrations: sorting, chemotaxis, growth, invasion.",
       "subdomain": null,
       "data": "https://vivarium-collective.github.io/viva-compucell3d-studies/workbench",
+      "repo": "https://github.com/vivarium-collective/viva-compucell3d-studies",
       "avatar": "/assets/avatars/viva-compucell3d-studies.svg",
       "updated": "2026-12-14T03:15:34Z",
       "tags": []
@@ -271,6 +293,7 @@
       "description": "Dynamic networks as process-bigraph reactions: a catalog of network-reconfiguring rules + SBML reactors on evolving networks",
       "subdomain": "viva-dynamic-networks.vivaworkbench.org",
       "data": "https://viva-dynamic-networks.vivaworkbench.org",
+      "repo": "https://github.com/vivarium-collective/viva-dynamic-networks",
       "avatar": "/assets/avatars/viva-dynamic-networks.svg",
       "updated": "2026-12-14T03:14:07Z",
       "tags": []
@@ -281,6 +304,7 @@
       "description": "Studies and investigations for viva-expressions (expression-defined process-bigraph ODE models); the simulator is pinned per study for reproducibility.",
       "subdomain": "viva-expressions-studies.vivaworkbench.org",
       "data": "https://viva-expressions-studies.vivaworkbench.org",
+      "repo": "https://github.com/vivarium-collective/viva-expressions-studies",
       "avatar": "/assets/avatars/viva-expressions-studies.svg",
       "updated": "2026-12-14T03:20:24Z",
       "tags": []
@@ -291,6 +315,7 @@
       "description": "Multiscale process-bigraph composite: Boolean cell fate (MaBoSS), NF-kB kinetics (Lipniacki 2004, Tellurium), extracellular TNF field (viva-pde-particle)",
       "subdomain": "viva-multiscale-nfkb.vivaworkbench.org",
       "data": "https://viva-multiscale-nfkb.vivaworkbench.org",
+      "repo": "https://github.com/vivarium-collective/viva-multiscale-nfkb",
       "avatar": "/assets/avatars/viva-multiscale-nfkb.svg",
       "updated": "2026-12-14T03:14:37Z",
       "tags": []
@@ -301,6 +326,7 @@
       "description": "Multiscale reproductions of May & Kirschner TB granuloma models (Marino 2015 polarization, Pienaar 2016 sterilization, Sershen 2016 hypoxia, Wertheim 2021 CD4+ T) on vivarium-workbench, reusing viva-gransim.",
       "subdomain": null,
       "data": "https://vivarium-collective.github.io/viva-tb-multiscale/workbench",
+      "repo": "https://github.com/vivarium-collective/viva-tb-multiscale",
       "updated": "2026-12-14T13:01:02Z",
       "tags": []
     }
