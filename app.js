@@ -613,13 +613,13 @@ export function contributeHtml() {
   // Run an existing workspace locally — the "these snapshots are read-only, but
   // every one runs on your machine" on-ramp. (Parens avoid ASI on the return.)
   return (
-    '<section><div class="ws-head"><h2>Run a workspace locally</h2></div>'
+    '<p class="ex-hint">Prerequisites: <strong>git</strong>, <strong>Python&nbsp;3.12+</strong>, and <strong>uv</strong>. Install uv with <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code> (macOS: <code>brew install uv</code>). Every command below uses them.</p>'
+    + '<section><div class="ws-head"><h2>Run a workspace locally</h2></div>'
     + '<p class="ex-hint">Every workspace in the directory is a read-only snapshot — and each one runs on your machine. Open a workspace, hit “View source” for its repo, then:</p>'
     + '<div class="bd-card">'
     + cmd("git clone https://github.com/vivarium-collective/<workspace-repo> my-workspace\n"
         + "cd my-workspace\n"
-        + "uv venv .venv && source .venv/bin/activate\n"
-        + "uv pip install -e \".[dev]\"            # pulls in vivarium-workbench\n"
+        + "uv sync --extra dev && source .venv/bin/activate   # installs vivarium-workbench\n"
         + "vivarium-workbench serve --workspace .  # the full, writable workbench")
     + '<p>You now have the same workbench, running against your own clone — writable, runnable, yours to extend.</p></div></section>'
     + '<section><div class="ws-head"><h2>Start your own</h2></div>'
@@ -630,19 +630,18 @@ export function contributeHtml() {
     + cmd("git clone " + TEMPLATE + " my-workspace")
     + '<p>Then, inside the repo:</p>'
     + cmd("bash use-this-template-init.sh        # prompts for workspace name, renders templates\n"
-        + "uv venv .venv && source .venv/bin/activate\n"
-        + "uv pip install -e \".[dev]\"            # pulls in vivarium-workbench\n"
+        + "uv sync --extra dev && source .venv/bin/activate   # installs vivarium-workbench\n"
         + "bash scripts/serve.sh                 # or: vivarium-workbench serve --workspace .")
     + '</div>'
     + '<div class="bd-card"><h3>Path B: AI-augmented</h3>'
     + '<p>Install the <code>viva-superpowers</code> Claude Code plugin, then run this inside Claude Code:</p>'
-    + cmd("/viva-workspace my-project")
+    + cmd("/viva:workspace my-project")
     + '</div></section>'
     + '<section><div class="ws-head"><h2>Publish</h2></div>'
     + '<p class="ex-hint">Two levels: show up in the directory, and host a live dashboard.</p>'
     + '<div class="bd-card"><h3>1. Appear in the ecosystem catalog</h3>'
     + '<p>Add the GitHub topic <code>viva</code> to your repo. Your repo description and topics become your catalog description and tags. The repo must be public and not archived.</p>'
-    + cmd("gh repo edit vivarium-collective/<your-repo> --add-topic viva")
+    + cmd("gh repo edit <your-org>/<your-repo> --add-topic viva")
     + '<p>Or use the repo page: About, the gear icon, Topics.</p></div>'
     + '<div class="bd-card"><h3>2. Publish an interactive dashboard</h3>'
     + '<p>Add the workbench publish workflow (hub mode) to your repo. Your workbench is then built and served at <code>&lt;repo&gt;.vivaworkbench.org</code>, and it shows up as a published workbench in the directory on the next refresh. The workflow is moving to shared reusable workflows, so follow the maintained steps in the docs and the template repo.</p>'
