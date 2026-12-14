@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T01:51:26Z",
+  "generated_at": "2026-12-14T01:51:56Z",
   "method_axes": {
     "formalism": {
       "order": [
@@ -2908,8 +2908,8 @@
       "slug": "viva-sbml-decomposition",
       "name": "viva-sbml-decomposition",
       "kind": "hybrid",
-      "published": true,
-      "dashboard_url": "https://vivarium-collective.github.io/viva-sbml-decomposition/workbench",
+      "published": false,
+      "dashboard_url": "",
       "source": "https://github.com/vivarium-collective/viva-sbml-decomposition",
       "description": "Methods investigation: SBML in Tellurium vs process-bigraph decomposition — speed x accuracy x composability tradeoffs",
       "methods": {},
