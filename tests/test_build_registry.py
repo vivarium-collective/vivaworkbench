@@ -187,6 +187,15 @@ def test_apply_updated_sets_field_from_map():
     assert "updated" in br.KEY_ORDER
 
 
+def test_tyssue_studies_pinned_to_its_bundle():
+    pins = {p["slug"]: p for p in (br.load_yaml("pins.yml").get("pins") or [])}
+    t = pins.get("vivarium-tyssue-studies")
+    assert t is not None, "Tyssue Studies is a curated pin"
+    assert t["name"] == "Tyssue Studies"
+    # Points at the static gh-pages bundle root (not a /workbench subpath).
+    assert t["data"] == "https://vivarium-collective.github.io/vivarium-tyssue-studies"
+
+
 if __name__ == "__main__":
     for n, f in list(globals().items()):
         if n.startswith("test_"):

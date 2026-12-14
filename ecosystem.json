@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T22:15:37Z",
+  "generated_at": "2026-12-14T01:40:10Z",
   "method_axes": {
     "formalism": {
       "order": [
@@ -3557,8 +3557,8 @@
       "slug": "vivarium-tyssue-studies",
       "name": "vivarium-tyssue-studies",
       "kind": "workspace",
-      "published": false,
-      "dashboard_url": "",
+      "published": true,
+      "dashboard_url": "https://vivarium-collective.github.io/vivarium-tyssue-studies",
       "source": "https://github.com/vivarium-collective/vivarium-tyssue-studies",
       "description": "Studies and investigations for the vivarium-tyssue vertex-model engine",
       "methods": {},

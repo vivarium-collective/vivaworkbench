@@ -127,3 +127,12 @@ pins:
   tags:
   - microbial
   - chemotaxis
+- slug: vivarium-tyssue-studies
+  name: Tyssue Studies
+  description: Epithelial tissue mechanics with the Tyssue vertex model — monolayer and lumen morphogenesis.
+  subdomain: vivarium-tyssue-studies.vivaworkbench.org
+  data: https://vivarium-collective.github.io/vivarium-tyssue-studies
+  tags:
+  - tissue mechanics
+  - vertex model
+  - morphogenesis
