@@ -250,6 +250,45 @@ def test_tyssue_studies_pinned_to_its_bundle():
     assert t["data"] == "https://vivarium-collective.github.io/vivarium-tyssue-studies"
 
 
+def test_build_entry_emits_repo_url():
+    # build_entry carries a GitHub repo URL derived from the ledger source, so the
+    # directory can offer a "run this locally" clone command + a View-source link.
+    led = {"kind": "workspace", "source": "https://github.com/vivarium-collective/viva-genesis",
+           "name": "Viva Genesis"}
+    import build_registry as _br
+    orig = (_br.resolve_dashboard_url, _br.fetch_json)
+    try:
+        _br.resolve_dashboard_url = lambda o, r: "https://viva-genesis.vivaworkbench.org"
+        _br.fetch_json = lambda u, **k: {}
+        e = _br.build_entry(led, {})
+    finally:
+        _br.resolve_dashboard_url, _br.fetch_json = orig
+    assert e is not None
+    assert e["repo"] == "https://github.com/vivarium-collective/viva-genesis"
+
+
+def test_apply_repo_derives_from_data_and_falls_back_to_slug():
+    # A pin carries no explicit repo; derive it from the bundle `data` URL when that
+    # encodes the repo (github.io/<owner>/<repo>/...), else fall back to slug.
+    # spatio-flux pin's data points at the -studies repo -> repo must be that repo.
+    sf = br.apply_repo({"slug": "spatio-flux",
+                        "data": "https://vivarium-collective.github.io/spatio-flux-studies/workbench"})
+    assert sf["repo"] == "https://github.com/vivarium-collective/spatio-flux-studies"
+    # A subdomain-data pin (slug == repo) falls back to the slug under the org.
+    vg = br.apply_repo({"slug": "viva-genesis", "data": "https://viva-genesis.vivaworkbench.org"})
+    assert vg["repo"] == "https://github.com/vivarium-collective/viva-genesis"
+    # An explicit repo is preserved.
+    keep = br.apply_repo({"slug": "x", "repo": "https://github.com/o/custom"})
+    assert keep["repo"] == "https://github.com/o/custom"
+
+
+def test_key_order_includes_repo():
+    assert "repo" in br.KEY_ORDER
+    # ordered() keeps the repo field through the final projection.
+    o = br.ordered({"slug": "x", "name": "X", "data": "d", "repo": "https://github.com/o/x"})
+    assert o.get("repo") == "https://github.com/o/x"
+
+
 if __name__ == "__main__":
     for n, f in list(globals().items()):
         if n.startswith("test_"):

@@ -56,8 +56,12 @@
     letter-spacing: -.03em; font-weight: 700;
   }
   .tagline {
-    font-size: 1.16rem; color: var(--muted); margin: 0 auto 30px; max-width: 30em;
+    font-size: 1.16rem; color: var(--muted); margin: 0 auto 12px; max-width: 30em;
   }
+  .subtagline {
+    font-size: .98rem; color: var(--muted); margin: 0 auto 30px; max-width: 34em; line-height: 1.55;
+  }
+  .subtagline::before { content: "\1F4F7\00a0"; }  /* 📷 read-only snapshot cue */
   .cta { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
   a.btn {
     display: inline-flex; align-items: center; text-decoration: none; font-weight: 600;
@@ -179,6 +183,15 @@
   .inv-status.active { color: #16794a; border-color: #16794a55; }
   .inv-title { color: var(--fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .ws-detail .pkgs { color: var(--muted); font-size: .82rem; margin: 0 0 16px; }
+  /* Read-only framing + run-locally affordance (ecosystem signposting). */
+  .ws-ro-note { margin: -4px 0 16px; color: var(--muted); font-size: .9rem; line-height: 1.55; }
+  .ws-ro-note strong { color: var(--fg); font-weight: 650; }
+  .ws-ro-note a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+  .ws-runlocal { margin: 2px 0 2px; }
+  .ws-runlocal-head { font-size: .8rem; font-weight: 650; color: var(--fg); margin: 0 0 6px; }
+  .ws-runlocal pre { margin: 0 0 8px; }
+  .ws-src-link { font-size: .82rem; color: var(--muted); text-decoration: none; }
+  .ws-src-link:hover { color: var(--fg); text-decoration: underline; }
   .ws-detail .pkgs code {
     background: var(--surface); border: 1px solid var(--line); border-radius: 5px;
     padding: 1px 5px; font-size: .95em; margin-right: 5px; display: inline-block; margin-bottom: 4px;
@@ -296,6 +309,7 @@
          alt="Vivarium logo — a stained-glass mosaic pinwheel of cells">
     <h1>Vivarium&nbsp;Workbench</h1>
     <p class="tagline">A local, git-backed workspace for building, running, and sharing multi-scale simulations of cells and other living systems.</p>
+    <p class="subtagline">This site is a public, read-only mirror of the ecosystem&rsquo;s workspaces &mdash; every one runs on your machine, and you can publish your own.</p>
     <div class="cta">
       <a class="btn primary" href="https://github.com/vivarium-collective">Get it on GitHub</a>
       <a class="btn ghost" href="https://vivarium-collective.github.io/viva-docs/">Read the docs</a>
@@ -307,7 +321,7 @@
     <a href="#/simulators" data-route="simulators">Simulators</a>
     <a href="#/plugins" data-route="plugins">Plugins</a>
     <a href="#/methods" data-route="methods">Methods</a>
-    <a href="#/build" data-route="build">Build</a>
+    <a href="#/build" data-route="build">Contribute</a>
   </nav>
 
   <main id="view"></main>

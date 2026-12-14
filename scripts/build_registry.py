@@ -53,7 +53,7 @@ LEDGER_URL = os.environ.get(
 
 NAME_CAP, DESC_CAP, TAG_CAP, MAX_TAGS = 60, 240, 24, 6
 HTTP_TIMEOUT = 12
-KEY_ORDER = ["slug", "name", "description", "subdomain", "data", "avatar", "updated", "tags"]
+KEY_ORDER = ["slug", "name", "description", "subdomain", "data", "repo", "avatar", "updated", "tags"]
 
 # The org whose repos back the directory; its GitHub `pushed_at` times drive the
 # "last updated" sort. A GITHUB_TOKEN (CI's github.token) lifts the API rate limit.
@@ -242,6 +242,8 @@ def build_entry(led: dict, allow: dict) -> dict | None:
         "data": data,                          # catalog-resolved, never owner-supplied
         "tags": tags,
     }
+    if owner and repo:
+        entry["repo"] = f"https://github.com/{owner}/{repo}"
     av = hub.get("avatar")
     if isinstance(av, str) and av and "://" not in av and ".." not in av:
         raw = f"https://raw.githubusercontent.com/{owner}/{repo}/HEAD/{av.lstrip('/')}"
@@ -307,6 +309,36 @@ def apply_updated(entry: dict, pushed: dict) -> dict:
     return entry
 
 
+def apply_repo(entry: dict) -> dict:
+    """Ensure a directory entry carries a GitHub ``repo`` URL (for the "run this
+    locally" clone command + a View-source link). ``build_entry`` already sets it
+    from the ledger source; this backstops the curated pins (which carry no source)
+    and any entry missing it. Derivation order: keep an explicit ``repo``; else parse
+    the bundle ``data`` URL when it encodes the repo (``<owner>.github.io/<repo>/...``
+    or ``raw.githubusercontent.com/<owner>/<repo>/...`` in the avatar); else fall back
+    to the slug under the directory's org. A pin whose slug differs from its repo
+    (e.g. spatio-flux → spatio-flux-studies) is resolved from its ``data`` URL."""
+    if entry.get("repo"):
+        return entry
+    owner = repo = ""
+    for url in (entry.get("data"), entry.get("avatar")):
+        if not isinstance(url, str):
+            continue
+        m = re.match(r"https?://([^./]+)\.github\.io/([^/]+)", url)
+        if m:
+            owner, repo = m.group(1), m.group(2)
+            break
+        m = re.match(r"https?://raw\.githubusercontent\.com/([^/]+)/([^/]+)/", url)
+        if m:
+            owner, repo = m.group(1), m.group(2)
+            break
+    if not repo and entry.get("slug"):
+        owner, repo = DIRECTORY_OWNER, str(entry["slug"])
+    if owner and repo:
+        entry["repo"] = f"https://github.com/{owner}/{repo}"
+    return entry
+
+
 def ordered(entry: dict) -> dict:
     return {k: entry[k] for k in KEY_ORDER if k in entry}
 
@@ -322,7 +354,7 @@ def build() -> list[dict]:
     deny_repos = {str(r).lower() for r in (deny.get("repos") or [])}
 
     def finish(e: dict) -> dict:
-        e = apply_updated(apply_name(apply_avatar(e, avatars), names), pushed)
+        e = apply_repo(apply_updated(apply_name(apply_avatar(e, avatars), names), pushed))
         # Liveness self-heal: only ever advertise a data URL / subdomain that serves,
         # so a publish-mode flip can't leave the directory 404-ing (pins included).
         return ordered(validate_subdomain(repair_data(e)))
