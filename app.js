@@ -1,5 +1,6 @@
 /* Vivarium Workbench hub shell: hash router + one data-load + per-view renderers.
-   Routes: #/workspaces (default) · #/simulators · #/plugins · #/methods · #/build.
+   Routes: #/workspaces (default) · #/simulators · #/plugins · #/build.
+   (Legacy #/methods redirects to #/simulators, which can group its list by method.)
    (Legacy #/explore redirects to #/simulators.)
    The Workspaces view is the published-workspaces directory (unchanged behavior):
    search, tag filter, expandable rows, lazy per-workspace detail fetch. A row links
@@ -8,12 +9,13 @@
    = one entry in workspaces.json; no change here.
    Pure functions are exported so they can be tested in node without a DOM. */
 
-export const ROUTES = ["workspaces", "simulators", "plugins", "methods", "build"];
+export const ROUTES = ["workspaces", "simulators", "plugins", "build"];
 
 export function routeFromHash(hash) {
   var m = /^#\/?([a-z]+)/.exec(String(hash || ""));
   var r = m && m[1];
   if (r === "explore") return "simulators";   // legacy #/explore → the Simulators list
+  if (r === "methods") return "simulators";   // Methods merged into Simulators (group-by-method)
   return r && ROUTES.indexOf(r) >= 0 ? r : "workspaces";
 }
 
@@ -383,7 +385,7 @@ function renderComingNext(root, title) {
   root.innerHTML = '<section><h2>' + esc(title) + '</h2><p class="ws-empty">Coming next.</p></section>';
 }
 
-// ── Ecosystem helpers (simulators list · methods matrix · plugins) ────────────
+// ── Ecosystem helpers (simulators list · group-by-method · plugins) ───────────
 var KINDS = ["simulator", "workspace", "hybrid", "other"];
 
 // Group repos by kind, preserving input order. Unknown/missing kinds go to "other".
@@ -436,6 +438,30 @@ export function simulatorRows(repos, query) {
     });
 }
 
+// The Simulators list organized by modeling formalism, for comparing options at a
+// glance. Filters to simulators (honoring the search query) then groups them under
+// each formalism in the axis order; a simulator with several formalisms appears in
+// each of its groups, empty groups are dropped, and simulators with no formalism
+// metadata collect under `untagged`. Pure + exported for node tests.
+export function simulatorsByMethod(repos, axes, query) {
+  var sims = simulatorRows(repos, query);
+  var f = (axes && axes.formalism) || {};
+  var labels = f.labels || {};
+  var groups = (f.order || []).map(function (key) {
+    return {
+      key: key,
+      label: labels[key] || key,
+      sims: sims.filter(function (r) {
+        return r.methods && [].concat(r.methods.formalism || []).indexOf(key) >= 0;
+      })
+    };
+  }).filter(function (g) { return g.sims.length; });
+  var untagged = sims.filter(function (r) {
+    return !r.methods || !(r.methods.formalism && r.methods.formalism.length);
+  });
+  return { groups: groups, untagged: untagged };
+}
+
 export function filterPlugins(plugins, query) {
   var q = String(query || "").trim().toLowerCase();
   return (plugins || []).filter(function (p) {
@@ -477,33 +503,76 @@ export function renderPlugins(host, plugins) {
     }).join("") + '</div></div>';
 }
 
-// The Simulators tab — a searchable list of the ecosystem's simulator repos.
+// The Simulators tab — a searchable list of the ecosystem's simulator repos, with a
+// "Group by method" toggle that organizes the same list under each modeling formalism
+// (absorbing the old Methods tab) so you can compare options within a formalism.
 function renderSimulators(root, state) {
   root.innerHTML = '<section id="simulators">'
     + '<input class="ws-search" id="sim-search" type="search" placeholder="Search simulators…" aria-label="Search simulators" disabled>'
-    + '<div class="ws-head"><h2>Simulators</h2><span class="ws-count" id="sim-count"></span></div>'
+    + '<div class="ws-head"><h2>Simulators</h2><span class="ws-count" id="sim-count"></span>'
+    +   '<div class="sim-group-toggle" role="tablist" aria-label="Arrange simulators">'
+    +     '<button type="button" id="sim-view-list" class="sim-group-btn is-active" role="tab" aria-selected="true">List</button>'
+    +     '<button type="button" id="sim-view-method" class="sim-group-btn" role="tab" aria-selected="false">By method</button>'
+    +   '</div></div>'
     + '<ul class="sim-list" id="sim-list"></ul>'
+    + '<div class="sim-groups" id="sim-groups" hidden></div>'
     + '<p class="ws-empty" id="sim-empty" hidden></p></section>';
   var sec = root.querySelector("#simulators");
   var searchEl = sec.querySelector("#sim-search");
   var listEl = sec.querySelector("#sim-list");
+  var groupsEl = sec.querySelector("#sim-groups");
   var emptyEl = sec.querySelector("#sim-empty");
   var countEl = sec.querySelector("#sim-count");
+  var btnList = sec.querySelector("#sim-view-list");
+  var btnMethod = sec.querySelector("#sim-view-method");
+  var byMethod = false;
   state.then(function (d) {
     if (!root.contains(sec)) return;
     var repos = (d.ecosystem && d.ecosystem.repos) || null;
     if (!repos) { listEl.hidden = true; emptyEl.hidden = false; emptyEl.textContent = "Ecosystem data unavailable."; return; }
+    var axes = (d.ecosystem && d.ecosystem.method_axes) || null;
     searchEl.disabled = false;
+    if (!axes) btnMethod.disabled = true;   // no formalism taxonomy → no grouping
     var total = simulatorRows(repos, "").length;
+    function groupHtml(g) {
+      var sec2 = g.groups.map(function (grp) {
+        return '<div class="sim-group"><div class="ws-head"><h3>' + esc(grp.label)
+          + '</h3><span class="ws-count">' + grp.sims.length + '</span></div>'
+          + '<ul class="sim-list">' + grp.sims.map(simulatorRowHtml).join("") + '</ul></div>';
+      }).join("");
+      var un = g.untagged.length
+        ? '<div class="sim-group sim-group-untagged"><div class="ws-head"><h3>Other</h3>'
+          + '<span class="ws-count">' + g.untagged.length + '</span></div>'
+          + '<p class="ex-hint">No modeling-formalism metadata yet.</p>'
+          + '<ul class="sim-list">' + g.untagged.map(simulatorRowHtml).join("") + '</ul></div>'
+        : '';
+      return sec2 + un;
+    }
     function paint() {
       var q = (searchEl.value || "").trim();
       var shown = simulatorRows(repos, q);
-      listEl.innerHTML = shown.map(simulatorRowHtml).join("");
-      listEl.hidden = shown.length === 0;
-      emptyEl.hidden = shown.length !== 0;
-      if (!shown.length) emptyEl.textContent = q ? "No simulators match your search." : "No simulators yet.";
       countEl.textContent = q ? (shown.length + " of " + total) : (total + (total === 1 ? " simulator" : " simulators"));
+      emptyEl.hidden = shown.length !== 0;
+      if (!shown.length) {
+        emptyEl.textContent = q ? "No simulators match your search." : "No simulators yet.";
+        listEl.hidden = true; groupsEl.hidden = true; return;
+      }
+      if (byMethod && axes) {
+        groupsEl.innerHTML = groupHtml(simulatorsByMethod(repos, axes, q));
+        groupsEl.hidden = false; listEl.hidden = true;
+      } else {
+        listEl.innerHTML = shown.map(simulatorRowHtml).join("");
+        listEl.hidden = false; groupsEl.hidden = true;
+      }
     }
+    function setView(method) {
+      byMethod = method;
+      btnMethod.classList.toggle("is-active", method); btnMethod.setAttribute("aria-selected", method ? "true" : "false");
+      btnList.classList.toggle("is-active", !method); btnList.setAttribute("aria-selected", method ? "false" : "true");
+      paint();
+    }
+    btnList.addEventListener("click", function () { setView(false); });
+    btnMethod.addEventListener("click", function () { setView(true); });
     searchEl.addEventListener("input", paint);
     paint();
   });
@@ -532,56 +601,6 @@ function renderPluginsView(root, state) {
     }
     searchEl.addEventListener("input", paint);
     paint();
-  });
-}
-export function methodsGrid(repos, axes) {
-  var f = (axes && axes.formalism) || {};
-  var labels = f.labels || {};
-  var list = repos || [];
-  var rows = (f.order || []).map(function (key) {
-    return {
-      key: key,
-      label: labels[key] || key,
-      repos: list.filter(function (r) {
-        return r.methods && [].concat(r.methods.formalism || []).indexOf(key) >= 0;
-      }).map(function (r) { return r.slug; })
-    };
-  });
-  var untagged = list.filter(function (r) {
-    return !r.methods || !(r.methods.formalism && r.methods.formalism.length);
-  }).map(function (r) { return r.slug; });
-  return { rows: rows, untagged: untagged };
-}
-
-function renderMethods(root, state) {
-  root.innerHTML = '<section id="methods"><p class="ws-empty">Loading…</p></section>';
-  var sec = root.querySelector("#methods");
-  state.then(function (d) {
-    if (!root.contains(sec)) return;
-    var eco = d.ecosystem;
-    if (!eco || !eco.repos || !eco.repos.length || !eco.method_axes) {
-      sec.innerHTML = '<p class="ws-empty">Ecosystem data unavailable.</p>'; return;
-    }
-    var g = methodsGrid(eco.repos, eco.method_axes);
-    var byslug = {};
-    eco.repos.forEach(function (r) { byslug[r.slug] = r; });
-    function chip(slug) {
-      var r = byslug[slug] || {};
-      var href = r.published && r.dashboard_url ? r.dashboard_url : r.source;
-      var t = esc(slug);
-      return href ? '<a class="chip mx-repo" href="' + esc(href) + '" target="_blank" rel="noopener">' + t + '</a>'
-                  : '<span class="chip mx-repo">' + t + '</span>';
-    }
-    var rows = g.rows.map(function (r) {
-      return '<div class="mx-row' + (r.repos.length ? '' : ' mx-empty') + '">'
-        + '<div class="mx-label">' + esc(r.label) + '<span class="ws-count">' + r.repos.length + '</span></div>'
-        + '<div class="mx-cells">' + (r.repos.length ? r.repos.map(chip).join("") : '<span class="mx-none">no repos</span>') + '</div></div>';
-    }).join("");
-    var untagged = g.untagged.length
-      ? '<div class="mx-untagged"><div class="ws-head"><h2>Untagged</h2><span class="ws-count">' + g.untagged.length + '</span></div>'
-        + '<p class="ex-hint">These repos have no method metadata yet.</p><div class="mx-cells">' + g.untagged.map(chip).join("") + '</div></div>'
-      : '';
-    sec.innerHTML = '<p class="ex-hint">Which repos cover each modeling formalism.</p><div class="mx-grid">' + rows + '</div>' + untagged;
   });
 }
 /* The Contribute view (the #/build route; nav label "Contribute"). Covers BOTH
@@ -635,7 +654,7 @@ export function contributeHtml() {
 
 function renderContribute(root, state) { root.innerHTML = contributeHtml(); }
 
-var VIEWS = { workspaces: renderWorkspaces, simulators: renderSimulators, plugins: renderPluginsView, methods: renderMethods, build: renderContribute };
+var VIEWS = { workspaces: renderWorkspaces, simulators: renderSimulators, plugins: renderPluginsView, build: renderContribute };
 
 export function render(route, state) {
   var root = document.getElementById("view");
