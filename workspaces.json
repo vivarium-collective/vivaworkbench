@@ -95,7 +95,7 @@
       "subdomain": "viva-island-biogeography.vivaworkbench.org",
       "data": "https://viva-island-biogeography.vivaworkbench.org",
       "avatar": "/assets/avatars/viva-island-biogeography.svg",
-      "updated": "2026-12-13T03:44:50Z",
+      "updated": "2026-12-14T02:42:23Z",
       "tags": [
         "ecology"
       ]
@@ -208,7 +208,7 @@
       "subdomain": null,
       "data": "https://vivarium-collective.github.io/vivarium-tyssue-studies",
       "avatar": "/assets/avatars/vivarium-tyssue-studies.svg",
-      "updated": "2026-12-14T01:52:40Z",
+      "updated": "2026-12-14T02:26:42Z",
       "tags": [
         "tissue mechanics",
         "vertex model",
@@ -232,7 +232,7 @@
       "subdomain": "viva-bbe-systems.vivaworkbench.org",
       "data": "https://viva-bbe-systems.vivaworkbench.org",
       "avatar": "/assets/avatars/viva-bbe-systems.svg",
-      "updated": "2026-12-14T02:04:50Z",
+      "updated": "2026-12-14T02:42:25Z",
       "tags": []
     },
     {
@@ -292,7 +292,7 @@
       "subdomain": "viva-multiscale-nfkb.vivaworkbench.org",
       "data": "https://viva-multiscale-nfkb.vivaworkbench.org",
       "avatar": "/assets/avatars/viva-multiscale-nfkb.svg",
-      "updated": "2026-12-14T01:50:07Z",
+      "updated": "2026-12-14T02:50:08Z",
       "tags": []
     },
     {
@@ -301,7 +301,7 @@
       "description": "Multiscale reproductions of May & Kirschner TB granuloma models (Marino 2015 polarization, Pienaar 2016 sterilization, Sershen 2016 hypoxia, Wertheim 2021 CD4+ T) on vivarium-workbench, reusing viva-gransim.",
       "subdomain": null,
       "data": "https://vivarium-collective.github.io/viva-tb-multiscale/workbench",
-      "updated": "2026-12-14T02:02:50Z",
+      "updated": "2026-12-14T02:42:07Z",
       "tags": []
     }
   ]
