@@ -7,7 +7,7 @@
       "subdomain": "viva-genesis.vivaworkbench.org",
       "data": "https://viva-genesis.vivaworkbench.org",
       "avatar": "/assets/avatars/viva-genesis.svg",
-      "updated": "2026-12-14T03:15:42Z",
+      "updated": "2026-12-14T03:25:02Z",
       "tags": [
         "origins",
         "cell biology"
@@ -119,7 +119,7 @@
       "subdomain": null,
       "data": "https://vivarium-collective.github.io/viva-smoldyn",
       "avatar": "/assets/avatars/viva-smoldyn.svg",
-      "updated": "2026-12-13T14:16:49Z",
+      "updated": "2026-12-14T03:34:30Z",
       "tags": [
         "spatial"
       ]
@@ -208,7 +208,7 @@
       "subdomain": null,
       "data": "https://vivarium-collective.github.io/vivarium-tyssue-studies",
       "avatar": "/assets/avatars/vivarium-tyssue-studies.svg",
-      "updated": "2026-12-14T02:26:42Z",
+      "updated": "2026-12-14T03:35:42Z",
       "tags": [
         "tissue mechanics",
         "vertex model",
@@ -222,7 +222,7 @@
       "subdomain": null,
       "data": "https://vivarium-collective.github.io/CRM-FBA/workbench",
       "avatar": "/assets/avatars/CRM-FBA.svg",
-      "updated": "2026-12-13T14:16:47Z",
+      "updated": "2026-12-14T03:41:24Z",
       "tags": []
     },
     {
@@ -301,7 +301,7 @@
       "description": "Multiscale reproductions of May & Kirschner TB granuloma models (Marino 2015 polarization, Pienaar 2016 sterilization, Sershen 2016 hypoxia, Wertheim 2021 CD4+ T) on vivarium-workbench, reusing viva-gransim.",
       "subdomain": null,
       "data": "https://vivarium-collective.github.io/viva-tb-multiscale/workbench",
-      "updated": "2026-12-14T03:16:26Z",
+      "updated": "2026-12-14T04:34:00Z",
       "tags": []
     }
   ]
