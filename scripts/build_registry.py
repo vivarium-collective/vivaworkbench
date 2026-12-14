@@ -74,11 +74,25 @@ def fetch_json(url: str, *, auth: bool = False) -> dict | list | None:
         return None
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Don't follow redirects: a 3xx means the probed URL is stale, not serving."""
+    def redirect_request(self, *a, **k):  # noqa: ANN002, ANN003, ANN201
+        return None
+
+
+_no_redirect_opener = urllib.request.build_opener(_NoRedirect)
+
+
 def url_ok(url: str) -> bool:
+    # A HEAD that returns 200 WITHOUT redirecting. `repair_data`/`resolve_dashboard_url`
+    # rely on this to detect a stale ``github.io/<repo>`` bundle that now 301-redirects
+    # to the workspace's own ``<repo>.vivaworkbench.org`` subdomain: following the
+    # redirect would report the old URL as "serving" and pin the directory to it, so we
+    # treat any 3xx as not-serving and let the self-heal pick the canonical subdomain.
     try:
         req = urllib.request.Request(url, method="HEAD",
                                      headers={"User-Agent": "vivaworkbench-registry"})
-        with urllib.request.urlopen(req, timeout=HTTP_TIMEOUT) as r:
+        with _no_redirect_opener.open(req, timeout=HTTP_TIMEOUT) as r:
             return r.status == 200
     except Exception:
         return False
