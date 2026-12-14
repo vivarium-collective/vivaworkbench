@@ -1,6 +1,6 @@
 import { routeFromHash, loadData } from "../../app.js";
 import assert from "node:assert";
-assert.equal(routeFromHash("#/methods"), "methods");
+assert.equal(routeFromHash("#/methods"), "simulators");   // Methods merged into Simulators
 assert.equal(routeFromHash("#/simulators"), "simulators");
 assert.equal(routeFromHash("#/plugins"), "plugins");
 assert.equal(routeFromHash("#/explore"), "simulators");   // legacy alias → renamed tab

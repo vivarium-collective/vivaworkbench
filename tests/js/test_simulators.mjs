@@ -1,4 +1,4 @@
-import { simulatorRows, filterPlugins, routeFromHash, ROUTES } from "../../app.js";
+import { simulatorRows, simulatorsByMethod, filterPlugins, routeFromHash, ROUTES } from "../../app.js";
 import assert from "node:assert";
 
 // --- simulatorRows: simulators only, searchable ---
@@ -33,11 +33,35 @@ assert.deepEqual(filterPlugins(plugins, "core").map(p => p.name), ["a"]);    // 
 assert.deepEqual(filterPlugins(plugins, "network").map(p => p.name), ["b"]);
 assert.deepEqual(filterPlugins(null, "x"), []);
 
-// --- routes: Explore replaced by Simulators + Plugins; legacy #/explore redirects ---
-assert.deepEqual(ROUTES, ["workspaces", "simulators", "plugins", "methods", "build"]);
+// --- simulatorsByMethod: the Simulators list organized by modeling formalism ---
+const axes = { formalism: { order: ["ode", "fba"], labels: { ode: "ODE", fba: "FBA" } } };
+const mrepos = [
+  { slug: "amici", kind: "simulator", methods: { formalism: ["ode"] } },
+  { slug: "cobra", kind: "simulator", methods: { formalism: ["fba"] } },
+  { slug: "hybrid-sim", kind: "simulator", methods: { formalism: ["ode", "fba"] } },  // in both groups
+  { slug: "bare", kind: "simulator" },                                                 // untagged
+  { slug: "ws", kind: "workspace", methods: { formalism: ["ode"] } },                  // not a simulator
+];
+const by = simulatorsByMethod(mrepos, axes, "");
+// Groups follow the axis order; only simulators; a multi-formalism sim appears in each.
+assert.deepEqual(by.groups.map(g => g.key), ["ode", "fba"]);
+assert.equal(by.groups[0].label, "ODE");
+assert.deepEqual(by.groups.find(g => g.key === "ode").sims.map(r => r.slug), ["amici", "hybrid-sim"]);
+assert.deepEqual(by.groups.find(g => g.key === "fba").sims.map(r => r.slug), ["cobra", "hybrid-sim"]);
+// Untagged simulators collected separately; workspaces excluded entirely.
+assert.deepEqual(by.untagged.map(r => r.slug), ["bare"]);
+// Search filters before grouping; empty groups are dropped.
+const byQ = simulatorsByMethod(mrepos, axes, "cobra");
+assert.deepEqual(byQ.groups.map(g => g.key), ["fba"]);
+assert.deepEqual(byQ.untagged, []);
+assert.deepEqual(simulatorsByMethod(null, axes, ""), { groups: [], untagged: [] });
+
+// --- routes: Methods merged into Simulators; legacy #/explore and #/methods redirect ---
+assert.deepEqual(ROUTES, ["workspaces", "simulators", "plugins", "build"]);
 assert.equal(routeFromHash("#/simulators"), "simulators");
 assert.equal(routeFromHash("#/plugins"), "plugins");
 assert.equal(routeFromHash("#/explore"), "simulators");   // legacy alias
+assert.equal(routeFromHash("#/methods"), "simulators");   // Methods merged in
 assert.equal(routeFromHash(""), "workspaces");            // default
 
 console.log("ok");
