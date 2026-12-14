@@ -155,7 +155,7 @@
       "data": "https://viva-multicell-blueprint.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-multicell-blueprint",
       "avatar": "https://raw.githubusercontent.com/vivarium-collective/viva-multicell-blueprint/main/assets/avatar.png",
-      "updated": "2026-12-14T19:24:34Z",
+      "updated": "2026-12-14T20:09:53Z",
       "tags": [
         "multicellularity",
         "tissue"
@@ -207,8 +207,8 @@
       "slug": "viva-munk-studies",
       "name": "Munk Studies",
       "description": "Bacterial growth, chemotaxis, and surface-attachment studies (viva-munk).",
-      "subdomain": null,
-      "data": "https://vivarium-collective.github.io/viva-munk-studies/workbench",
+      "subdomain": "viva-munk-studies.vivaworkbench.org",
+      "data": "https://viva-munk-studies.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-munk-studies",
       "avatar": "/assets/avatars/viva-munk-studies.svg",
       "updated": "2026-12-14T19:31:47Z",
@@ -240,7 +240,7 @@
       "data": "https://vivarium-collective.github.io/CRM-FBA/workbench",
       "repo": "https://github.com/vivarium-collective/CRM-FBA",
       "avatar": "/assets/avatars/CRM-FBA.svg",
-      "updated": "2026-12-14T19:30:15Z",
+      "updated": "2026-12-14T20:06:58Z",
       "tags": []
     },
     {

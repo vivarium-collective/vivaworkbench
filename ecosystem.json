@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T19:30:43Z",
+  "generated_at": "2026-12-14T20:10:24Z",
   "method_axes": {
     "formalism": {
       "order": [
@@ -2351,8 +2351,8 @@
       "slug": "viva-munk-studies",
       "name": "viva-munk-studies",
       "kind": "workspace",
-      "published": true,
-      "dashboard_url": "https://vivarium-collective.github.io/viva-munk-studies/workbench",
+      "published": false,
+      "dashboard_url": "",
       "source": "https://github.com/vivarium-collective/viva-munk-studies",
       "description": "Studies and investigations for viva-munk (pymunk 2D multi-cell physics); the simulator is the pinned viva-munk package. Onboarding to the vivarium-workbench.",
       "methods": {},
