@@ -155,7 +155,7 @@
       "data": "https://viva-multicell-blueprint.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-multicell-blueprint",
       "avatar": "https://raw.githubusercontent.com/vivarium-collective/viva-multicell-blueprint/main/assets/avatar.png",
-      "updated": "2026-12-14T19:18:38Z",
+      "updated": "2026-12-14T19:24:34Z",
       "tags": [
         "multicellularity",
         "tissue"
@@ -165,8 +165,8 @@
       "slug": "meta-modelers-guide",
       "name": "Meta-Modelers' Guide",
       "description": "Worked model-composition examples behind the Meta-Modeler's Guide, as runnable studies.",
-      "subdomain": null,
-      "data": "https://vivarium-collective.github.io/meta-modelers-guide/workbench",
+      "subdomain": "meta-modelers-guide.vivaworkbench.org",
+      "data": "https://meta-modelers-guide.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/meta-modelers-guide",
       "avatar": "/assets/avatars/meta-modelers-guide.svg",
       "updated": "2026-12-14T19:20:46Z",
