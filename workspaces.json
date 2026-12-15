@@ -8,7 +8,7 @@
       "data": "https://viva-genesis.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-genesis",
       "avatar": "/assets/avatars/viva-genesis.svg",
-      "updated": "2026-12-14T03:25:02Z",
+      "updated": "2026-12-15T04:09:50Z",
       "tags": [
         "origins",
         "cell biology"
@@ -35,7 +35,7 @@
       "data": "https://viva-cpm-studies.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-cpm-studies",
       "avatar": "/assets/avatars/viva-cpm-studies.svg",
-      "updated": "2026-12-14T03:14:45Z",
+      "updated": "2026-12-15T04:10:42Z",
       "tags": [
         "multicellular",
         "spatial"
@@ -63,7 +63,7 @@
       "data": "https://viva-biomodels.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-biomodels",
       "avatar": "/assets/avatars/viva-biomodels.svg",
-      "updated": "2026-12-15T01:50:12Z",
+      "updated": "2026-12-15T04:11:14Z",
       "tags": [
         "methods",
         "metabolism"
@@ -77,7 +77,7 @@
       "data": "https://mosaic-compose.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/mosaic-compose",
       "avatar": "https://raw.githubusercontent.com/vivarium-collective/mosaic-compose/main/mosaic-icon.png",
-      "updated": "2026-12-14T03:20:53Z",
+      "updated": "2026-12-15T04:10:15Z",
       "tags": [
         "methods"
       ]
@@ -90,7 +90,7 @@
       "data": "https://viva-mgen.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-mgen",
       "avatar": "/assets/avatars/viva-mgen.svg",
-      "updated": "2026-12-14T03:21:02Z",
+      "updated": "2026-12-15T04:10:10Z",
       "tags": [
         "cell biology"
       ]
@@ -103,7 +103,7 @@
       "data": "https://viva-island-biogeography.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-island-biogeography",
       "avatar": "/assets/avatars/viva-island-biogeography.svg",
-      "updated": "2026-12-14T03:14:07Z",
+      "updated": "2026-12-15T04:11:05Z",
       "tags": [
         "ecology"
       ]
@@ -116,7 +116,7 @@
       "data": "https://viva-lumenoid.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-lumenoid",
       "avatar": "/assets/avatars/viva-lumenoid.svg",
-      "updated": "2026-12-14T18:14:18Z",
+      "updated": "2026-12-15T04:10:54Z",
       "tags": [
         "multicellular"
       ]
@@ -129,7 +129,7 @@
       "data": "https://viva-smoldyn.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-smoldyn",
       "avatar": "/assets/avatars/viva-smoldyn.svg",
-      "updated": "2026-12-15T02:18:04Z",
+      "updated": "2026-12-15T02:18:30Z",
       "tags": [
         "spatial"
       ]
@@ -155,7 +155,7 @@
       "data": "https://viva-multicell-blueprint.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-multicell-blueprint",
       "avatar": "https://raw.githubusercontent.com/vivarium-collective/viva-multicell-blueprint/main/assets/avatar.png",
-      "updated": "2026-12-15T00:05:16Z",
+      "updated": "2026-12-15T04:09:27Z",
       "tags": [
         "multicellularity",
         "tissue"
@@ -169,7 +169,7 @@
       "data": "https://meta-modelers-guide.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/meta-modelers-guide",
       "avatar": "/assets/avatars/meta-modelers-guide.svg",
-      "updated": "2026-12-14T19:20:46Z",
+      "updated": "2026-12-15T04:10:01Z",
       "tags": [
         "composition",
         "methods"
@@ -183,7 +183,7 @@
       "data": "https://viva-sbml-decomposition.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-sbml-decomposition",
       "avatar": "/assets/avatars/viva-sbml-decomposition.svg",
-      "updated": "2026-12-14T03:15:16Z",
+      "updated": "2026-12-15T04:10:36Z",
       "tags": [
         "SBML",
         "composition"
@@ -197,7 +197,7 @@
       "data": "https://viva-pde-particle.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-pde-particle",
       "avatar": "/assets/avatars/viva-pde-particle.svg",
-      "updated": "2026-12-14T03:18:10Z",
+      "updated": "2026-12-15T04:10:48Z",
       "tags": [
         "spatial",
         "methods"
@@ -225,7 +225,7 @@
       "data": "https://vivarium-tyssue-studies.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/vivarium-tyssue-studies",
       "avatar": "/assets/avatars/vivarium-tyssue-studies.svg",
-      "updated": "2026-12-14T17:57:43Z",
+      "updated": "2026-12-15T04:09:44Z",
       "tags": [
         "tissue mechanics",
         "vertex model",
@@ -260,7 +260,7 @@
       "data": "https://viva-bbe-systems.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-bbe-systems",
       "avatar": "/assets/avatars/viva-bbe-systems.svg",
-      "updated": "2026-12-14T03:16:55Z",
+      "updated": "2026-12-15T04:10:26Z",
       "tags": []
     },
     {
@@ -271,7 +271,7 @@
       "data": "https://viva-biogears-studies.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-biogears-studies",
       "avatar": "/assets/avatars/viva-biogears-studies.svg",
-      "updated": "2026-12-14T03:19:00Z",
+      "updated": "2026-12-15T04:10:20Z",
       "tags": []
     },
     {
@@ -304,7 +304,7 @@
       "data": "https://viva-dynamic-networks.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-dynamic-networks",
       "avatar": "/assets/avatars/viva-dynamic-networks.svg",
-      "updated": "2026-12-14T03:14:07Z",
+      "updated": "2026-12-15T04:11:19Z",
       "tags": []
     },
     {
@@ -326,7 +326,17 @@
       "data": "https://viva-multiscale-nfkb.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-multiscale-nfkb",
       "avatar": "/assets/avatars/viva-multiscale-nfkb.svg",
-      "updated": "2026-12-14T03:14:37Z",
+      "updated": "2026-12-15T04:11:00Z",
+      "tags": []
+    },
+    {
+      "slug": "viva-showcase",
+      "name": "viva-showcase",
+      "description": "Showcase of the viva ecosystem's simulators — one investigation per simulator demonstrating basic functionality.",
+      "subdomain": null,
+      "data": "https://vivarium-collective.github.io/viva-showcase/workbench",
+      "repo": "https://github.com/vivarium-collective/viva-showcase",
+      "updated": "2026-12-09T17:04:11Z",
       "tags": []
     },
     {
@@ -336,7 +346,7 @@
       "subdomain": "viva-tb-multiscale.vivaworkbench.org",
       "data": "https://viva-tb-multiscale.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-tb-multiscale",
-      "updated": "2026-12-14T19:15:39Z",
+      "updated": "2026-12-15T04:10:31Z",
       "tags": []
     }
   ]
