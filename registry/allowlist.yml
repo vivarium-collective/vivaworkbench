@@ -14,4 +14,5 @@
 # GitHub org or login to let their published workspaces onto the directory.
 orgs:
   - vivarium-collective
+  - INFLECT-Praenora        # ARPA-H INFLECT downstream org; publishes viva workspaces (inflect-sim-core)
 users: []

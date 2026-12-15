@@ -244,6 +244,15 @@
       "tags": []
     },
     {
+      "slug": "inflect-sim-core",
+      "name": "inflect-sim-core",
+      "description": "wrap any simulator as a module behind one typed API, compose and orchestrate them into simulations and workflows, and swap engines over shared port contracts.",
+      "subdomain": null,
+      "data": "https://INFLECT-Praenora.github.io/inflect-sim-core/workbench",
+      "repo": "https://github.com/INFLECT-Praenora/inflect-sim-core",
+      "tags": []
+    },
+    {
       "slug": "viva-bbe-systems",
       "name": "Brain-Body-Environment Minimal Models",
       "description": "Minimal brain-body-environment models reproduced as runnable process-bigraph composites",
