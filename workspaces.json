@@ -49,7 +49,7 @@
       "data": "https://spatio-flux.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/spatio-flux-studies",
       "avatar": "/assets/avatars/spatio-flux.svg",
-      "updated": "2026-12-13T23:44:39Z",
+      "updated": "2026-12-15T00:52:43Z",
       "tags": [
         "spatial",
         "metabolism"
@@ -63,7 +63,7 @@
       "data": "https://viva-biomodels.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-biomodels",
       "avatar": "/assets/avatars/viva-biomodels.svg",
-      "updated": "2026-12-14T03:14:02Z",
+      "updated": "2026-12-15T01:50:12Z",
       "tags": [
         "methods",
         "metabolism"
@@ -129,7 +129,7 @@
       "data": "https://viva-smoldyn.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-smoldyn",
       "avatar": "/assets/avatars/viva-smoldyn.svg",
-      "updated": "2026-12-14T19:19:39Z",
+      "updated": "2026-12-15T02:03:54Z",
       "tags": [
         "spatial"
       ]
