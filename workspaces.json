@@ -126,7 +126,7 @@
       "name": "Smoldyn",
       "description": "Particle-based reaction–diffusion simulated with Smoldyn and visualized in Simularium.",
       "subdomain": null,
-      "data": "https://viva-smoldyn.vivaworkbench.org",
+      "data": "https://vivarium-collective.github.io/viva-smoldyn",
       "repo": "https://github.com/vivarium-collective/viva-smoldyn",
       "avatar": "/assets/avatars/viva-smoldyn.svg",
       "updated": "2026-12-15T02:18:30Z",
@@ -250,7 +250,7 @@
       "subdomain": "viva-ecoli-studies.vivaworkbench.org",
       "data": "https://viva-ecoli-studies.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-ecoli-studies",
-      "updated": "2026-12-16T14:27:56Z",
+      "updated": "2026-12-16T17:09:07Z",
       "tags": [
         "e-coli",
         "whole-cell",
