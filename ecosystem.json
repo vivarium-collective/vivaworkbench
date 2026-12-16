@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T04:57:25Z",
+  "generated_at": "2026-12-16T00:28:18Z",
   "method_axes": {
     "formalism": {
       "order": [
@@ -234,13 +234,13 @@
         "investigations": 2
       },
       "reuses": [
-        "viva-amici",
         "viva-biogears",
         "viva-copasi",
         "viva-emitters",
         "viva-impulse",
         "viva-julia-diffeqs",
         "viva-pysces",
+        "viva-rust-core",
         "viva-tellurium",
         "viva-torch"
       ],
@@ -570,7 +570,7 @@
       "methods": {},
       "counts": {
         "processes": 3,
-        "steps": 2,
+        "steps": 4,
         "composites": 0,
         "studies": 0,
         "investigations": 0
@@ -3634,8 +3634,8 @@
         "processes": 0,
         "steps": 0,
         "composites": 0,
-        "studies": 1,
-        "investigations": 1
+        "studies": 5,
+        "investigations": 2
       },
       "reuses": [
         "viva-biomodels",
@@ -3652,9 +3652,14 @@
         }
       ],
       "studies": [
-        "lumen-liftoff"
+        "anisotropic-tension",
+        "jamming-transition",
+        "lumen-liftoff",
+        "gradient-perimeter",
+        "stochastic-tension"
       ],
       "investigations": [
+        "tissue-mechanics",
         "monolayer-liftoff"
       ]
     }
