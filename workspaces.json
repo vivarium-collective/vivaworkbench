@@ -244,6 +244,20 @@
       "tags": []
     },
     {
+      "slug": "viva-ecoli-studies",
+      "name": "E. coli studies",
+      "description": "Public investigations & analyses of the v2ecoli whole-cell E. coli model (simulator in the private vivarium-collective/v2ecoli).",
+      "subdomain": "viva-ecoli-studies.vivaworkbench.org",
+      "data": "https://viva-ecoli-studies.vivaworkbench.org",
+      "repo": "https://github.com/vivarium-collective/viva-ecoli-studies",
+      "updated": "2026-12-16T01:33:04Z",
+      "tags": [
+        "e-coli",
+        "whole-cell",
+        "studies"
+      ]
+    },
+    {
       "slug": "inflect-sim-core",
       "name": "inflect-sim-core",
       "description": "wrap any simulator as a module behind one typed API, compose and orchestrate them into simulations and workflows, and swap engines over shared port contracts.",
@@ -305,16 +319,6 @@
       "repo": "https://github.com/vivarium-collective/viva-dynamic-networks",
       "avatar": "/assets/avatars/viva-dynamic-networks.svg",
       "updated": "2026-12-15T04:11:19Z",
-      "tags": []
-    },
-    {
-      "slug": "viva-ecoli-studies",
-      "name": "viva-ecoli-studies",
-      "description": "Investigations and studies for the v2ecoli whole-cell E. coli model (simulator lives in the private vivarium-collective/v2ecoli).",
-      "subdomain": "viva-ecoli-studies.vivaworkbench.org",
-      "data": "https://viva-ecoli-studies.vivaworkbench.org",
-      "repo": "https://github.com/vivarium-collective/viva-ecoli-studies",
-      "updated": "2026-12-16T01:33:04Z",
       "tags": []
     },
     {
