@@ -63,7 +63,7 @@
       "data": "https://viva-biomodels.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-biomodels",
       "avatar": "/assets/avatars/viva-biomodels.svg",
-      "updated": "2026-12-16T02:21:50Z",
+      "updated": "2026-12-16T17:16:26Z",
       "tags": [
         "methods",
         "metabolism"
@@ -126,7 +126,7 @@
       "name": "Smoldyn",
       "description": "Particle-based reaction–diffusion simulated with Smoldyn and visualized in Simularium.",
       "subdomain": null,
-      "data": "https://vivarium-collective.github.io/viva-smoldyn",
+      "data": "https://viva-smoldyn.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-smoldyn",
       "avatar": "/assets/avatars/viva-smoldyn.svg",
       "updated": "2026-12-15T02:18:30Z",

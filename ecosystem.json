@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T17:09:37Z",
+  "generated_at": "2026-12-16T17:34:41Z",
   "method_axes": {
     "formalism": {
       "order": [
@@ -2196,8 +2196,8 @@
       "slug": "viva-membrane-actin-composite",
       "name": "viva-membrane-actin-composite",
       "kind": "hybrid",
-      "published": true,
-      "dashboard_url": "https://vivarium-collective.github.io/viva-membrane-actin-composite/workbench",
+      "published": false,
+      "dashboard_url": "",
       "source": "https://github.com/vivarium-collective/viva-membrane-actin-composite",
       "description": "Process-bigraph composite: pbg-mem3dg + pbg-readdy as a Brownian ratchet (actin pushing on membrane, closed-loop)",
       "methods": {},
