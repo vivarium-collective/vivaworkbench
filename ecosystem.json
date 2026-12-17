@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T22:05:20Z",
+  "generated_at": "2026-12-17T13:45:28Z",
   "method_axes": {
     "formalism": {
       "order": [
@@ -1306,7 +1306,7 @@
         "processes": 0,
         "steps": 0,
         "composites": 0,
-        "studies": 59,
+        "studies": 50,
         "investigations": 8
       },
       "reuses": [
@@ -1326,11 +1326,9 @@
         "mcs-08-rna-protein-composition",
         "acetate",
         "colonies-05-mother-machine",
-        "vecoli-cmp-05-process-swap",
         "colonies-02-parallel-multigen-perf",
         "s02-packing-method-bakeoff",
         "mcs-06-stochastic-heterogeneity",
-        "pdmp-05-causal-discovery",
         "s06-structure-diffusion-bridge",
         "pdmp-00-characterization",
         "mcs-07-ribosome-allocation-law",
@@ -1339,12 +1337,9 @@
         "metabolism_redux_no_oxygen",
         "perf-01-scheduler-multirate",
         "mcs-03-single-cell-heterogeneity",
-        "showcase-5-next-direction-decide",
         "showcase-4-variant-comparison",
-        "mcs-09-ppgpp-decoupling-control",
         "s04-nucleoid-ribosome-organization",
         "s03-crowding-clash-validation",
-        "vecoli-cmp-06-correct-verify",
         "no_oxygen",
         "metabolism_redux_basal",
         "showcase-2-baseline-figures",
@@ -1352,7 +1347,6 @@
         "mcs-04-capstone-downshift",
         "colonies-03-wcm-rss-leak",
         "showcase-1-parca",
-        "colonies-04-device-phenotype-harness",
         "pdmp-01-metabolism-ode",
         "statistical",
         "basal",
@@ -1372,15 +1366,12 @@
         "colonies-01-hpc-readiness",
         "s05-envelope-surface-budget",
         "colonies-08-wcm-daughter-machine",
-        "showcase-3-variant-decide",
         "vecoli-cmp-03-trigger-instrumentation",
         "mcs-11-etc-heldout-and-downshift",
         "colonies-06-daughter-machine",
-        "vecoli-cmp-02-seed-count",
         "perf-00-runtime-breakdown",
         "showcase-6-equivalence-large",
-        "mcs-10-multiseed-robustness",
-        "vecoli-cmp-04-first-divergence"
+        "mcs-10-multiseed-robustness"
       ],
       "investigations": [
         "multiscale-complexity-showcase",
