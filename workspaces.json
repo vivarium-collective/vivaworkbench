@@ -63,7 +63,7 @@
       "data": "https://viva-biomodels.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-biomodels",
       "avatar": "/assets/avatars/viva-biomodels.svg",
-      "updated": "2026-12-18T03:58:23Z",
+      "updated": "2026-12-18T15:42:36Z",
       "tags": [
         "methods",
         "metabolism"
@@ -225,7 +225,7 @@
       "data": "https://vivarium-tyssue-studies.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/vivarium-tyssue-studies",
       "avatar": "/assets/avatars/vivarium-tyssue-studies.svg",
-      "updated": "2026-12-15T20:27:14Z",
+      "updated": "2026-12-18T15:42:32Z",
       "tags": [
         "tissue mechanics",
         "vertex model",
@@ -250,7 +250,7 @@
       "subdomain": "viva-ecoli-studies.vivaworkbench.org",
       "data": "https://viva-ecoli-studies.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-ecoli-studies",
-      "updated": "2026-12-16T23:48:29Z",
+      "updated": "2026-12-18T15:33:23Z",
       "tags": [
         "e-coli",
         "whole-cell",
