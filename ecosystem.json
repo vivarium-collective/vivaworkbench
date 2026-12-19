@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T15:43:22Z",
+  "generated_at": "2026-12-19T12:46:11Z",
   "method_axes": {
     "formalism": {
       "order": [
@@ -483,9 +483,7 @@
         "studies": 0,
         "investigations": 0
       },
-      "reuses": [
-        "engine-core"
-      ],
+      "reuses": [],
       "simulator_refs": [],
       "studies": [],
       "investigations": []
@@ -750,7 +748,6 @@
         "investigations": 1
       },
       "reuses": [
-        "engine-core",
         "viva-amici",
         "viva-basic-processes",
         "viva-copasi",
@@ -1141,9 +1138,7 @@
         "studies": 0,
         "investigations": 0
       },
-      "reuses": [
-        "engine-core"
-      ],
+      "reuses": [],
       "simulator_refs": [],
       "studies": [],
       "investigations": []
@@ -2798,9 +2793,7 @@
         "studies": 0,
         "investigations": 0
       },
-      "reuses": [
-        "engine-core"
-      ],
+      "reuses": [],
       "simulator_refs": [],
       "studies": [],
       "investigations": []
@@ -2904,9 +2897,7 @@
         "studies": 0,
         "investigations": 0
       },
-      "reuses": [
-        "engine-core"
-      ],
+      "reuses": [],
       "simulator_refs": [],
       "studies": [],
       "investigations": []
@@ -3484,9 +3475,7 @@
         "studies": 0,
         "investigations": 0
       },
-      "reuses": [
-        "engine-core"
-      ],
+      "reuses": [],
       "simulator_refs": [],
       "studies": [],
       "investigations": []
