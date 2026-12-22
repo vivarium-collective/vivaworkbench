@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T12:46:11Z",
+  "generated_at": "2026-12-22T19:38:03Z",
   "method_axes": {
     "formalism": {
       "order": [
@@ -2296,7 +2296,7 @@
         "processes": 0,
         "steps": 0,
         "composites": 0,
-        "studies": 23,
+        "studies": 24,
         "investigations": 3
       },
       "reuses": [
@@ -2320,6 +2320,7 @@
         "paradigm-divergence-mibitof",
         "fateful-tissue",
         "bounded-particles-vertex",
+        "actor-atlas-4-backends",
         "scene-model-mixed-formalism",
         "coupled-particle-catalysis",
         "heterotypic-regions",
