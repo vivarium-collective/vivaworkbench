@@ -90,7 +90,7 @@
       "data": "https://viva-mgen.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-mgen",
       "avatar": "/assets/avatars/viva-mgen.svg",
-      "updated": "2026-12-21T21:31:48Z",
+      "updated": "2026-12-22T01:25:33Z",
       "tags": [
         "cell biology"
       ]
@@ -250,7 +250,7 @@
       "subdomain": "viva-ecoli-studies.vivaworkbench.org",
       "data": "https://viva-ecoli-studies.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-ecoli-studies",
-      "updated": "2026-12-19T02:26:05Z",
+      "updated": "2026-12-22T01:25:12Z",
       "tags": [
         "e-coli",
         "whole-cell",
