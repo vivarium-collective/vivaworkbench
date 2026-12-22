@@ -155,7 +155,7 @@
       "data": "https://viva-multicell-blueprint.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-multicell-blueprint",
       "avatar": "https://raw.githubusercontent.com/vivarium-collective/viva-multicell-blueprint/main/assets/avatar.png",
-      "updated": "2026-12-22T01:31:36Z",
+      "updated": "2026-12-22T05:00:11Z",
       "tags": [
         "multicellularity",
         "tissue"
@@ -250,7 +250,7 @@
       "subdomain": "viva-ecoli-studies.vivaworkbench.org",
       "data": "https://viva-ecoli-studies.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-ecoli-studies",
-      "updated": "2026-12-22T02:36:19Z",
+      "updated": "2026-12-22T06:01:59Z",
       "tags": [
         "e-coli",
         "whole-cell",
