@@ -9,7 +9,7 @@
    = one entry in workspaces.json; no change here.
    Pure functions are exported so they can be tested in node without a DOM. */
 
-export const ROUTES = ["workspaces", "simulators", "plugins", "build"];
+export const ROUTES = ["workspaces", "studies", "simulators", "plugins", "build"];
 
 export function routeFromHash(hash) {
   var m = /^#\/?([a-z]+)/.exec(String(hash || ""));
@@ -98,9 +98,8 @@ export function sortByUpdated(list){
    Both links jump to the Contribute view. Pure + exported for node tests. */
 export function directoryReadonlyNote(){
   return '<p class="ws-ro-note">'
-    + 'These are <strong>read-only snapshots</strong> of the ecosystem’s workspaces. '
-    + 'Each one <a href="#/build">runs on your machine</a> — and you can '
-    + '<a href="#/build">publish your own</a>.'
+    + '<strong>Read-only snapshots</strong> — each <a href="#/build">runs on your machine</a>, '
+    + 'and you can <a href="#/build">publish your own</a>.'
     + '</p>';
 }
 
@@ -135,9 +134,7 @@ function renderWorkspaces(root, state) {
     + directoryReadonlyNote()
     + '<div class="ws-list" id="ws-list" hidden></div>'
     + '<p class="ws-empty" id="ws-empty">Loading…</p>'
-    + '<div class="st-section" id="st-section"></div>'
     + '</section>';
-  renderStudies(root.querySelector("#st-section"), state);
   var listEl = root.querySelector("#ws-list");
   var emptyEl = root.querySelector("#ws-empty");
   var countEl = root.querySelector("#ws-count");
@@ -353,16 +350,27 @@ export function filterStudies(items, query) {
   });
 }
 
+// The Studies view (#/studies tab). Studies & investigations aggregated across the
+// ecosystem's published workspaces. Renders its shell synchronously (so the tab is
+// never blank) and fills the list once the ecosystem data resolves.
+function renderStudiesView(root, state) {
+  root.innerHTML = '<section id="studies"></section>';
+  renderStudies(root.querySelector("#studies"), state);
+}
+
 function renderStudies(host, state) {
+  host.innerHTML = '<div class="ws-head"><h2>Studies &amp; Investigations</h2><span class="ws-count" id="st-count"></span></div>'
+    + '<input class="ws-search st-search" type="search" autocomplete="off" spellcheck="false"'
+    + ' placeholder="Search studies &amp; investigations\u2026" aria-label="Search studies and investigations" disabled>'
+    + '<div class="ws-list" id="st-list" hidden></div>'
+    + '<p class="ws-empty" id="st-empty">Loading…</p>';
+  var listEl = host.querySelector("#st-list"), countEl = host.querySelector("#st-count"),
+      inputEl = host.querySelector(".st-search"), emptyEl = host.querySelector("#st-empty");
   state.then(function (d) {
-    if (!host.isConnected || !d || !d.ecosystem) return;
-    var items = aggregateStudies(d.ecosystem.repos);
-    if (!items.length) return;
-    host.innerHTML = '<div class="ws-head"><h2>Studies &amp; Investigations</h2><span class="ws-count" id="st-count"></span></div>'
-      + '<input class="ws-search st-search" type="search" autocomplete="off" spellcheck="false"'
-      + ' placeholder="Search studies &amp; investigations\u2026" aria-label="Search studies and investigations">'
-      + '<div class="ws-list" id="st-list"></div>';
-    var listEl = host.querySelector("#st-list"), countEl = host.querySelector("#st-count"), inputEl = host.querySelector(".st-search");
+    if (!host.isConnected) return;
+    var items = (d && d.ecosystem) ? aggregateStudies(d.ecosystem.repos) : [];
+    if (!items.length) { emptyEl.textContent = "No studies or investigations published yet."; return; }
+    inputEl.disabled = false; listEl.hidden = false; emptyEl.hidden = true;
     function paint() {
       var shown = filterStudies(items, inputEl.value);
       countEl.textContent = shown.length === items.length ? String(items.length) : shown.length + " of " + items.length;
@@ -652,7 +660,7 @@ export function contributeHtml() {
 
 function renderContribute(root, state) { root.innerHTML = contributeHtml(); }
 
-var VIEWS = { workspaces: renderWorkspaces, simulators: renderSimulators, plugins: renderPluginsView, build: renderContribute };
+var VIEWS = { workspaces: renderWorkspaces, studies: renderStudiesView, simulators: renderSimulators, plugins: renderPluginsView, build: renderContribute };
 
 export function render(route, state) {
   var root = document.getElementById("view");

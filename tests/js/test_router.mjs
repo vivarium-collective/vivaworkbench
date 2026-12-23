@@ -5,6 +5,7 @@ assert.equal(routeFromHash("#/simulators"), "simulators");
 assert.equal(routeFromHash("#/plugins"), "plugins");
 assert.equal(routeFromHash("#/explore"), "simulators");   // legacy alias → renamed tab
 assert.equal(routeFromHash("#/workspaces"), "workspaces");
+assert.equal(routeFromHash("#/studies"), "studies");     // Studies & Investigations has its own tab
 assert.equal(routeFromHash(""), "workspaces");       // default-safe
 assert.equal(routeFromHash("#/nonsense"), "workspaces");
 // loadData tolerates a failed ecosystem.json fetch (first-deploy / offline)
