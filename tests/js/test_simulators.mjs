@@ -57,7 +57,7 @@ assert.deepEqual(byQ.untagged, []);
 assert.deepEqual(simulatorsByMethod(null, axes, ""), { groups: [], untagged: [] });
 
 // --- routes: Methods merged into Simulators; legacy #/explore and #/methods redirect ---
-assert.deepEqual(ROUTES, ["workspaces", "simulators", "plugins", "build"]);
+assert.deepEqual(ROUTES, ["workspaces", "studies", "simulators", "plugins", "build"]);
 assert.equal(routeFromHash("#/simulators"), "simulators");
 assert.equal(routeFromHash("#/plugins"), "plugins");
 assert.equal(routeFromHash("#/explore"), "simulators");   // legacy alias
