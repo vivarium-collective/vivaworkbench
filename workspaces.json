@@ -22,7 +22,7 @@
       "data": "https://viva-human-atlas.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-human-atlas",
       "avatar": "/assets/avatars/viva-human-atlas.svg",
-      "updated": "2026-12-14T03:18:21Z",
+      "updated": "2026-12-23T22:19:27Z",
       "tags": [
         "multicellular"
       ]
@@ -90,7 +90,7 @@
       "data": "https://viva-mgen.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-mgen",
       "avatar": "/assets/avatars/viva-mgen.svg",
-      "updated": "2026-12-23T14:11:17Z",
+      "updated": "2026-12-23T22:20:10Z",
       "tags": [
         "cell biology"
       ]
@@ -116,7 +116,7 @@
       "data": "https://viva-lumenoid.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-lumenoid",
       "avatar": "/assets/avatars/viva-lumenoid.svg",
-      "updated": "2026-12-23T14:11:01Z",
+      "updated": "2026-12-23T22:19:30Z",
       "tags": [
         "multicellular"
       ]
