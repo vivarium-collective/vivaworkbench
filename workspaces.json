@@ -8,7 +8,7 @@
       "data": "https://viva-genesis.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-genesis",
       "avatar": "/assets/avatars/viva-genesis.svg",
-      "updated": "2026-12-23T14:35:05Z",
+      "updated": "2026-12-23T14:48:21Z",
       "tags": [
         "origins",
         "cell biology"
@@ -129,7 +129,7 @@
       "data": "https://viva-smoldyn.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-smoldyn",
       "avatar": "/assets/avatars/viva-smoldyn.svg",
-      "updated": "2026-12-15T02:18:30Z",
+      "updated": "2026-12-23T15:48:01Z",
       "tags": [
         "spatial"
       ]
@@ -155,7 +155,7 @@
       "data": "https://viva-multicell-blueprint.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-multicell-blueprint",
       "avatar": "https://raw.githubusercontent.com/vivarium-collective/viva-multicell-blueprint/main/assets/avatar.png",
-      "updated": "2026-12-23T14:11:24Z",
+      "updated": "2026-12-23T18:15:30Z",
       "tags": [
         "multicellularity",
         "tissue"
@@ -183,7 +183,7 @@
       "data": "https://viva-sbml-decomposition.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-sbml-decomposition",
       "avatar": "/assets/avatars/viva-sbml-decomposition.svg",
-      "updated": "2026-12-23T14:35:17Z",
+      "updated": "2026-12-23T14:48:16Z",
       "tags": [
         "SBML",
         "composition"
@@ -197,7 +197,7 @@
       "data": "https://viva-pde-particle.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-pde-particle",
       "avatar": "/assets/avatars/viva-pde-particle.svg",
-      "updated": "2026-12-23T14:35:11Z",
+      "updated": "2026-12-23T16:12:37Z",
       "tags": [
         "spatial",
         "methods"
