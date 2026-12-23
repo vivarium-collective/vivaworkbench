@@ -63,7 +63,7 @@
       "data": "https://viva-biomodels.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-biomodels",
       "avatar": "/assets/avatars/viva-biomodels.svg",
-      "updated": "2026-12-23T14:10:28Z",
+      "updated": "2026-12-23T22:18:43Z",
       "tags": [
         "methods",
         "metabolism"
@@ -103,7 +103,7 @@
       "data": "https://viva-island-biogeography.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-island-biogeography",
       "avatar": "/assets/avatars/viva-island-biogeography.svg",
-      "updated": "2026-12-23T14:10:54Z",
+      "updated": "2026-12-23T22:18:37Z",
       "tags": [
         "ecology"
       ]
@@ -142,7 +142,7 @@
       "data": "https://viva-tumor-tcell.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-tumor-tcell",
       "avatar": "/assets/avatars/viva-tumor-tcell.svg",
-      "updated": "2026-12-14T03:14:45Z",
+      "updated": "2026-12-23T22:18:46Z",
       "tags": [
         "immune"
       ]
