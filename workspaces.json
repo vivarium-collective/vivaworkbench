@@ -35,7 +35,7 @@
       "data": "https://viva-cpm-studies.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-cpm-studies",
       "avatar": "/assets/avatars/viva-cpm-studies.svg",
-      "updated": "2026-12-23T14:10:38Z",
+      "updated": "2026-12-23T22:18:06Z",
       "tags": [
         "multicellular",
         "spatial"
@@ -77,7 +77,7 @@
       "data": "https://mosaic-compose.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/mosaic-compose",
       "avatar": "https://raw.githubusercontent.com/vivarium-collective/mosaic-compose/main/mosaic-icon.png",
-      "updated": "2026-12-23T14:10:07Z",
+      "updated": "2026-12-23T22:18:11Z",
       "tags": [
         "methods"
       ]
@@ -129,7 +129,7 @@
       "data": "https://viva-smoldyn.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-smoldyn",
       "avatar": "/assets/avatars/viva-smoldyn.svg",
-      "updated": "2026-12-23T15:48:01Z",
+      "updated": "2026-12-23T22:17:56Z",
       "tags": [
         "spatial"
       ]
@@ -155,7 +155,7 @@
       "data": "https://viva-multicell-blueprint.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-multicell-blueprint",
       "avatar": "https://raw.githubusercontent.com/vivarium-collective/viva-multicell-blueprint/main/assets/avatar.png",
-      "updated": "2026-12-23T18:15:30Z",
+      "updated": "2026-12-23T22:06:41Z",
       "tags": [
         "multicellularity",
         "tissue"
@@ -250,7 +250,7 @@
       "subdomain": "viva-ecoli-studies.vivaworkbench.org",
       "data": "https://viva-ecoli-studies.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-ecoli-studies",
-      "updated": "2026-12-23T04:31:19Z",
+      "updated": "2026-12-23T21:29:31Z",
       "tags": [
         "e-coli",
         "whole-cell",
