@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T14:36:39Z",
+  "generated_at": "2026-12-24T19:14:57Z",
   "method_axes": {
     "formalism": {
       "order": [
@@ -184,16 +184,16 @@
       ],
       "simulator_refs": [],
       "studies": [
-        "growth-plateau",
-        "spatial-colony",
         "particle-colony",
-        "pathway-revision"
+        "growth-plateau",
+        "pathway-revision",
+        "spatial-colony"
       ],
       "investigations": [
-        "growth-limitation",
-        "spatial-metabolism",
         "metabolic-feedback",
-        "agent-based-colony"
+        "agent-based-colony",
+        "spatial-metabolism",
+        "growth-limitation"
       ]
     },
     {
@@ -246,18 +246,18 @@
       ],
       "simulator_refs": [],
       "studies": [
-        "01-curated-models",
         "00-contract",
+        "01-curated-models",
         "10-methods-comparison",
-        "03-workflows",
         "06-cosimulation",
-        "01-composition",
-        "02-ensembles",
         "07-evidence",
-        "05-fidelity",
         "00-simulation-core",
         "09-event-architecture",
         "08-reduced-model",
+        "02-ensembles",
+        "03-workflows",
+        "01-composition",
+        "05-fidelity",
         "04-performance"
       ],
       "investigations": [
@@ -296,15 +296,15 @@
       "studies": [
         "mosaic_onecarbon_cycle",
         "mosaic_glv_vaginal",
-        "mosaic_dfba_coculture",
-        "mosaic_biofilm_colony",
         "mosaic_amine_crossfeeding",
+        "mosaic_dfba_coculture",
         "mosaic_estrogen_enterohepatic",
+        "mosaic_biofilm_colony",
         "mosaic_dfba_lactobacillus"
       ],
       "investigations": [
-        "mosaic-foundations",
-        "paper-derived-models"
+        "paper-derived-models",
+        "mosaic-foundations"
       ]
     },
     {
@@ -356,36 +356,36 @@
       ],
       "simulator_refs": [],
       "studies": [
-        "comets_br_particles_dfba",
-        "br_particles_kinetics",
-        "fig-01",
-        "comets_nt_particles_dfba",
-        "biofilm_settling_metabolism",
-        "reference_demo_x2y2",
-        "fig-02",
-        "br_particles_dfba",
-        "spatial_many_dfba",
-        "spatioflux_reference_demo",
-        "spatial_dfba_process",
-        "fig-06",
-        "diffusion_process",
-        "nutrient_starvation_control",
-        "dfba_kinetics_community",
-        "fig-04",
-        "community_dfba",
-        "comets_br_particles_kinetics",
-        "brownian_particles",
-        "ecoli_dfba",
-        "ecoli_core_dfba",
-        "comets_diffusion",
-        "fig-07",
-        "spatial_cross_feeding_bridge",
         "fig-05",
-        "fig-03",
+        "spatioflux_reference_demo",
         "monod_kinetics",
+        "fig-04",
+        "diffusion_process",
+        "comets_br_particles_kinetics",
+        "spatial_dfba_process",
+        "comets_diffusion",
+        "spatial_cross_feeding_bridge",
+        "ecoli_dfba",
+        "fig-01",
         "yeast_dfba",
+        "dfba_kinetics_community",
+        "newtonian_particles",
+        "br_particles_dfba",
+        "brownian_particles",
+        "comets_nt_particles_dfba",
         "fig-08",
-        "newtonian_particles"
+        "comets_br_particles_dfba",
+        "fig-06",
+        "community_dfba",
+        "br_particles_kinetics",
+        "nutrient_starvation_control",
+        "reference_demo_x2y2",
+        "ecoli_core_dfba",
+        "spatial_many_dfba",
+        "fig-03",
+        "biofilm_settling_metabolism",
+        "fig-02",
+        "fig-07"
       ],
       "investigations": [
         "paper-figures",
@@ -418,36 +418,36 @@
         }
       ],
       "studies": [
-        "comets_br_particles_dfba",
-        "br_particles_kinetics",
-        "fig-01",
-        "comets_nt_particles_dfba",
-        "biofilm_settling_metabolism",
-        "reference_demo_x2y2",
-        "fig-02",
-        "br_particles_dfba",
-        "spatial_many_dfba",
-        "spatioflux_reference_demo",
-        "spatial_dfba_process",
-        "fig-06",
-        "diffusion_process",
-        "nutrient_starvation_control",
-        "dfba_kinetics_community",
-        "fig-04",
-        "community_dfba",
-        "comets_br_particles_kinetics",
-        "brownian_particles",
-        "ecoli_dfba",
-        "ecoli_core_dfba",
-        "comets_diffusion",
-        "fig-07",
-        "spatial_cross_feeding_bridge",
         "fig-05",
-        "fig-03",
+        "spatioflux_reference_demo",
         "monod_kinetics",
+        "fig-04",
+        "diffusion_process",
+        "comets_br_particles_kinetics",
+        "spatial_dfba_process",
+        "comets_diffusion",
+        "spatial_cross_feeding_bridge",
+        "ecoli_dfba",
+        "fig-01",
         "yeast_dfba",
+        "dfba_kinetics_community",
+        "newtonian_particles",
+        "br_particles_dfba",
+        "brownian_particles",
+        "comets_nt_particles_dfba",
         "fig-08",
-        "newtonian_particles"
+        "comets_br_particles_dfba",
+        "fig-06",
+        "community_dfba",
+        "br_particles_kinetics",
+        "nutrient_starvation_control",
+        "reference_demo_x2y2",
+        "ecoli_core_dfba",
+        "spatial_many_dfba",
+        "fig-03",
+        "biofilm_settling_metabolism",
+        "fig-02",
+        "fig-07"
       ],
       "investigations": [
         "paper-figures",
@@ -597,28 +597,28 @@
       "reuses": [],
       "simulator_refs": [],
       "studies": [
-        "cat-decision-dynamics",
-        "cat-categorization-map",
-        "cat-catch-and-avoid",
-        "as-forage-and-survival",
-        "as-sustained-switching-wall",
-        "as-switching-dynamics",
-        "as-morphology-comparison",
-        "as-timescale-and-capability",
-        "param-space-equilibria-and-nullclines",
         "param-space-codim2-structure",
         "param-space-codim1-bifurcations",
-        "cpg-limit-cycle",
-        "walk-forward",
+        "param-space-equilibria-and-nullclines",
         "gait-and-velocity",
+        "walk-forward",
+        "cpg-limit-cycle",
+        "cat-catch-and-avoid",
+        "cat-decision-dynamics",
+        "cat-categorization-map",
+        "as-timescale-and-capability",
+        "as-sustained-switching-wall",
+        "as-switching-dynamics",
+        "as-forage-and-survival",
+        "as-morphology-comparison",
         "memory-dynamics",
         "relative-size-discrimination"
       ],
       "investigations": [
-        "active-categorical-perception",
-        "action-switching",
         "ctrnn-parameter-space",
         "legged-locomotion",
+        "active-categorical-perception",
+        "action-switching",
         "relational-categorization"
       ]
     },
@@ -643,11 +643,11 @@
       ],
       "simulator_refs": [],
       "studies": [
+        "chemostat-equivalence",
         "composability",
-        "fig5-rs-ys-competition",
         "spatial-biofilm-growth",
-        "runtime-and-scaling",
-        "chemostat-equivalence"
+        "fig5-rs-ys-competition",
+        "runtime-and-scaling"
       ],
       "investigations": [
         "viva-biofilm-capabilities",
@@ -716,18 +716,18 @@
         }
       ],
       "studies": [
-        "fluid-resuscitation",
         "hemorrhage-severity-sweep",
-        "mcdaniel-2019-sepsis",
-        "patient-cohort",
-        "timestep-hemorrhage",
         "timestep-sepsis",
+        "patient-cohort",
+        "mcdaniel-2019-refresh",
+        "mcdaniel-2019-sepsis",
+        "fluid-resuscitation",
         "mcdaniel-2019-treatment",
-        "mcdaniel-2019-refresh"
+        "timestep-hemorrhage"
       ],
       "investigations": [
-        "mcdaniel-2019",
         "biogears-timestep",
+        "mcdaniel-2019",
         "biogears-hemorrhage"
       ]
     },
@@ -758,8 +758,8 @@
       ],
       "simulator_refs": [],
       "studies": [
-        "repeat-matching",
-        "full-corpus-reproduction"
+        "full-corpus-reproduction",
+        "repeat-matching"
       ],
       "investigations": [
         "corpus-reproduction"
@@ -827,10 +827,10 @@
         }
       ],
       "studies": [
-        "bird-04-reactor-geometry",
-        "bird-01-transport-process",
         "bird-03-coupling-interval",
-        "bird-02-closed-loop-liveness"
+        "bird-02-closed-loop-liveness",
+        "bird-04-reactor-geometry",
+        "bird-01-transport-process"
       ],
       "investigations": [
         "bird-transport"
@@ -934,9 +934,9 @@
         }
       ],
       "studies": [
-        "cbc-02-onlattice-wrapper-extension",
         "cbc-04-cell-sorting-reproduction",
         "cbc-03-random-motion-equivalence",
+        "cbc-02-onlattice-wrapper-extension",
         "cbc-01-cxx-reference-baseline"
       ],
       "investigations": [
@@ -1099,10 +1099,10 @@
         }
       ],
       "studies": [
-        "cell-sorting",
-        "chemotaxis",
+        "growth-division",
         "spheroid-invasion",
-        "growth-division"
+        "cell-sorting",
+        "chemotaxis"
       ],
       "investigations": [
         "cpm-demonstrations"
@@ -1206,45 +1206,45 @@
         }
       ],
       "studies": [
-        "dispersal_separate",
-        "checkerboard",
-        "parameter-provenance",
-        "recruitment-receptor-blocked",
-        "partial_sorting",
-        "maree-fruiting-body-2001",
-        "epithelial-fate",
-        "maree-phototaxis-1999",
-        "dispersal_sloughing",
-        "recruitment-inhibited",
-        "recruitment-adversarial",
-        "epithelial-sheet-baseline",
         "savill-hogeweg-1997",
-        "recruitment-adaptive",
-        "position_reversal",
-        "dispersal_no_separate",
-        "repro-fig7-infection-fraction",
-        "recruitment-receptor-baseline",
-        "immune-response",
-        "repro-fig5-viral-load",
-        "recruitment-baseline",
-        "repro-fig3b",
-        "culmination-signal-gated",
         "vacancy_cavity",
+        "maree-fruiting-body-2001",
+        "maree-phototaxis-1999",
         "s3-protrusion-enclosure",
-        "engulfment",
+        "immune-response",
+        "cell_sorting",
+        "recruitment-receptor-blocked",
+        "virus-field-infection",
+        "recruitment-adversarial",
+        "recruitment-inhibited",
+        "annealing",
+        "recruitment-adaptive",
+        "dispersal_no_separate",
+        "recruitment-receptor-baseline",
+        "global_equilibration",
+        "repro-fig3b",
+        "epithelial-sheet-baseline",
+        "partial_sorting",
+        "culmination-signal-gated",
+        "dispersal_sloughing",
+        "parameter-provenance",
+        "checkerboard",
+        "recruitment-baseline",
         "ifn-resistance",
         "global-coupling",
-        "virus-field-infection",
-        "annealing",
-        "global_equilibration",
-        "cell_sorting"
+        "engulfment",
+        "repro-fig7-infection-fraction",
+        "epithelial-fate",
+        "position_reversal",
+        "dispersal_separate",
+        "repro-fig5-viral-load"
       ],
       "investigations": [
+        "chemotactic-recruitment",
         "endosymbiosis",
-        "influenza-sego2022",
         "dictyostelium",
-        "glazier-graner-1993",
-        "chemotactic-recruitment"
+        "influenza-sego2022",
+        "glazier-graner-1993"
       ]
     },
     {
@@ -1268,21 +1268,21 @@
       ],
       "simulator_refs": [],
       "studies": [
-        "12-coevolving-rewiring-network",
+        "03-small-world-rewiring",
+        "10-sbml-nodes-uncoupled",
+        "14-brusselator-model-agnostic",
         "08-activity-driven-temporal",
+        "12-coevolving-rewiring-network",
+        "06-forest-fire-densification",
+        "09-sbml-nodes-coupled",
+        "13-quorum-sensing-coupling",
         "07-adaptive-coevolution",
         "02-preferential-attachment",
-        "13-quorum-sensing-coupling",
-        "15-sbml-adaptive-coevolution",
-        "14-brusselator-model-agnostic",
-        "05-duplication-divergence",
-        "03-small-world-rewiring",
-        "04-fitness-condensation",
-        "09-sbml-nodes-coupled",
         "11-coevolving-growing-network",
-        "06-forest-fire-densification",
-        "10-sbml-nodes-uncoupled",
-        "01-erdos-renyi-random-growth"
+        "15-sbml-adaptive-coevolution",
+        "01-erdos-renyi-random-growth",
+        "05-duplication-divergence",
+        "04-fitness-condensation"
       ],
       "investigations": [
         "dynamic-networks"
@@ -1317,66 +1317,66 @@
       ],
       "simulator_refs": [],
       "studies": [
-        "mcs-04-capstone-downshift",
-        "showcase-6-equivalence-large",
-        "vecoli-cmp-01-calibration-baseline",
-        "mcs-03-single-cell-heterogeneity",
-        "metabolism_redux_basal",
-        "s01-birth-and-division",
-        "mcs-10-multiseed-robustness",
-        "metabolism_redux_with_aa",
-        "s04-nucleoid-ribosome-organization",
-        "acetate",
-        "mcs-06-stochastic-heterogeneity",
-        "colonies-08-wcm-daughter-machine",
-        "mcs-08-rna-protein-composition",
-        "showcase-1-parca",
-        "metabolism_redux_no_oxygen",
-        "colonies-09-wcm-mother-machine",
-        "s02-packing-method-bakeoff",
-        "perf-00-runtime-breakdown",
-        "vecoli-cmp-03-trigger-instrumentation",
-        "perf-02-simulator-binding",
-        "mcs-01-ppgpp-replication-coupling",
-        "s05-envelope-surface-budget",
-        "mcs-07-ribosome-allocation-law",
-        "s06-structure-diffusion-bridge",
-        "pdmp-01-metabolism-ode",
-        "with_aa",
-        "showcase-2-baseline-figures",
-        "mcs-02-metabolism-energy-balance",
-        "s03-crowding-clash-validation",
-        "metabolism_redux_succinate",
-        "mcs-05-etc-stoichiometry-fix",
-        "colonies-01-hpc-readiness",
-        "no_oxygen",
-        "showcase-4-variant-comparison",
-        "colonies-06-daughter-machine",
-        "succinate",
-        "pdmp-03-inference",
-        "perf-01-scheduler-multirate",
-        "pdmp-04-compilation",
         "statistical",
-        "colonies-05-mother-machine",
-        "perf-03-intra-tick-parallelism",
-        "pdmp-02-jump-processes",
-        "basal",
-        "pdmp-00-characterization",
-        "colonies-02-parallel-multigen-perf",
-        "metabolism_redux_acetate",
-        "colonies-03-wcm-rss-leak",
+        "no_oxygen",
         "mcs-11-etc-heldout-and-downshift",
-        "parca"
+        "metabolism_redux_acetate",
+        "perf-01-scheduler-multirate",
+        "mcs-07-ribosome-allocation-law",
+        "pdmp-01-metabolism-ode",
+        "mcs-08-rna-protein-composition",
+        "s04-nucleoid-ribosome-organization",
+        "metabolism_redux_no_oxygen",
+        "mcs-02-metabolism-energy-balance",
+        "s05-envelope-surface-budget",
+        "mcs-05-etc-stoichiometry-fix",
+        "colonies-03-wcm-rss-leak",
+        "with_aa",
+        "perf-00-runtime-breakdown",
+        "showcase-6-equivalence-large",
+        "pdmp-04-compilation",
+        "showcase-1-parca",
+        "colonies-09-wcm-mother-machine",
+        "basal",
+        "vecoli-cmp-03-trigger-instrumentation",
+        "mcs-04-capstone-downshift",
+        "colonies-05-mother-machine",
+        "vecoli-cmp-01-calibration-baseline",
+        "colonies-06-daughter-machine",
+        "metabolism_redux_basal",
+        "acetate",
+        "perf-03-intra-tick-parallelism",
+        "mcs-10-multiseed-robustness",
+        "s03-crowding-clash-validation",
+        "s01-birth-and-division",
+        "perf-02-simulator-binding",
+        "mcs-03-single-cell-heterogeneity",
+        "colonies-08-wcm-daughter-machine",
+        "parca",
+        "mcs-01-ppgpp-replication-coupling",
+        "succinate",
+        "mcs-06-stochastic-heterogeneity",
+        "showcase-4-variant-comparison",
+        "s02-packing-method-bakeoff",
+        "pdmp-03-inference",
+        "pdmp-00-characterization",
+        "metabolism_redux_with_aa",
+        "metabolism_redux_succinate",
+        "pdmp-02-jump-processes",
+        "showcase-2-baseline-figures",
+        "s06-structure-diffusion-bridge",
+        "colonies-02-parallel-multigen-perf",
+        "colonies-01-hpc-readiness"
       ],
       "investigations": [
-        "whole-cell-model-comparison",
-        "vecoli-v2ecoli-comparison",
-        "v2ecoli-baseline-showcase",
-        "performance",
-        "v2ecoli-pdmp",
         "colonies",
         "multiscale-complexity-showcase",
-        "structural-ecoli"
+        "vecoli-v2ecoli-comparison",
+        "v2ecoli-pdmp",
+        "v2ecoli-baseline-showcase",
+        "structural-ecoli",
+        "performance",
+        "whole-cell-model-comparison"
       ]
     },
     {
@@ -1588,60 +1588,60 @@
       ],
       "simulator_refs": [],
       "studies": [
-        "og-vent-specificity",
-        "og-precursor-pool",
-        "s06-individuality",
-        "og-ecology",
-        "og-operating-window",
-        "s4-compartmental-energetic-coupling",
-        "s3-protrusions-to-enclosure",
-        "s02-ecological-selection",
-        "og-evolvability",
-        "mw-s5-division-sync-and-conflict-suppression",
-        "mw-s3-emergent-capability-vs-additive-benefit",
-        "s13-individuality-conflict",
-        "s07-life-cycle",
-        "s1-metabolic-partnership",
-        "s09-metabolic-scales",
-        "og-self-compartmentation",
-        "study-enclosure-mechanics",
-        "og-carbon-fixation",
-        "og-evolvable-lineages",
-        "s11-developmental-regulation",
-        "mw-s1-wall-rupture-deformability-tradeoff",
-        "s05-differentiation",
-        "mem-m4-growth-division-propensity",
-        "og-vent-environment",
-        "study-vertical-transmission-stability",
-        "s04-morphomechanics",
-        "s2-ecology-to-proximity",
-        "og-autocatalysis-a2",
-        "og-network-rescue",
-        "study-bidirectional-syntrophy",
-        "s14-diversification",
-        "og-nutrient-bottlenecks",
-        "og-vent-interface",
-        "study-contact-to-enclosure-coupling",
-        "og-self-maintaining-individual",
+        "og-reproduction",
         "og-energetics",
-        "s03-transport-limits",
-        "s10-cooperation",
-        "s12-physiological-transport",
-        "og-independence",
-        "s5-symbiont-to-organelle",
-        "og-spatial-concentration",
-        "og-heredity",
-        "study-selection-for-proximity",
+        "og-carbon-fixation",
+        "og-ecology",
+        "og-network-rescue",
+        "s14-diversification",
         "og-network-persistence",
+        "s10-cooperation",
+        "s07-life-cycle",
         "study-spatial-exchange-proximity",
         "s08-architecture",
+        "s2-ecology-to-proximity",
+        "s13-individuality-conflict",
+        "og-self-maintaining-individual",
+        "og-evolvable-lineages",
+        "s06-individuality",
+        "og-precursor-pool",
+        "mw-s3-emergent-capability-vs-additive-benefit",
+        "s12-physiological-transport",
+        "study-contact-to-enclosure-coupling",
+        "og-nutrient-bottlenecks",
+        "og-evolvability",
+        "s03-transport-limits",
+        "og-vent-interface",
+        "mem-m4-growth-division-propensity",
+        "mw-s5-division-sync-and-conflict-suppression",
+        "og-autocatalysis-a2",
+        "study-vertical-transmission-stability",
+        "s4-compartmental-energetic-coupling",
         "s01-formation",
-        "og-reproduction"
+        "study-selection-for-proximity",
+        "mw-s1-wall-rupture-deformability-tradeoff",
+        "s09-metabolic-scales",
+        "s3-protrusions-to-enclosure",
+        "og-vent-specificity",
+        "s5-symbiont-to-organelle",
+        "study-enclosure-mechanics",
+        "s1-metabolic-partnership",
+        "og-vent-environment",
+        "study-bidirectional-syntrophy",
+        "s04-morphomechanics",
+        "s05-differentiation",
+        "s11-developmental-regulation",
+        "og-spatial-concentration",
+        "og-operating-window",
+        "og-heredity",
+        "og-self-compartmentation",
+        "og-independence",
+        "s02-ecological-selection"
       ],
       "investigations": [
-        "multicellularity",
         "origins-of-life-vent",
-        "eukaryogenesis"
+        "eukaryogenesis",
+        "multicellularity"
       ]
     },
     {
@@ -1704,32 +1704,32 @@
       "simulator_refs": [],
       "studies": [
         "model-connectivity",
-        "annotation-organ-matching",
-        "glucose-regulation",
-        "corpus-coverage",
-        "ftu-model-coverage",
-        "hra-reference-organs",
-        "hra-cell-types",
-        "biomodel-hra-map",
-        "hra-3d-crosswalk",
-        "kidney-model-simulation",
-        "spatial-linkage",
-        "hra-atlas-browser",
-        "atlas-pipeline",
-        "ctpop-islet-parameterization",
-        "ftu-glomerulus",
-        "blood-vasculature-network",
-        "annotation-recall-gain",
-        "model-harvest",
         "glucose-biomodel-do",
+        "model-harvest",
+        "hra-anatomical-structures",
+        "hra-cell-types",
+        "blood-vasculature-network",
+        "ftu-glomerulus",
         "model-coverage-3d",
-        "hra-anatomical-structures"
+        "ctpop-islet-parameterization",
+        "annotation-recall-gain",
+        "biomodel-hra-map",
+        "annotation-organ-matching",
+        "hra-atlas-browser",
+        "corpus-coverage",
+        "hra-reference-organs",
+        "kidney-model-simulation",
+        "glucose-regulation",
+        "ftu-model-coverage",
+        "hra-3d-crosswalk",
+        "spatial-linkage",
+        "atlas-pipeline"
       ],
       "investigations": [
         "model-connectivity",
-        "glucose-regulation",
+        "hra-integration",
         "hra-3d",
-        "hra-integration"
+        "glucose-regulation"
       ]
     },
     {
@@ -1751,10 +1751,10 @@
       "reuses": [],
       "simulator_refs": [],
       "studies": [
-        "regime-frontier",
-        "rust-engine-in-workbench",
+        "speedup-landscape",
         "copy-number-frontier",
-        "speedup-landscape"
+        "rust-engine-in-workbench",
+        "regime-frontier"
       ],
       "investigations": [
         "rust-hybrid-regime-map"
@@ -1779,10 +1779,10 @@
       "reuses": [],
       "simulator_refs": [],
       "studies": [
-        "fig2-ga-intervention",
-        "fig6-stochastic-trajectories",
         "fig4-nonresponder-dynamics",
-        "fig3-generalizability"
+        "fig2-ga-intervention",
+        "fig3-generalizability",
+        "fig6-stochastic-trajectories"
       ],
       "investigations": [
         "iirabm"
@@ -1843,14 +1843,14 @@
       "simulator_refs": [],
       "studies": [
         "neutral-vs-equilibrium",
-        "microbial-island-biogeography",
-        "rescue-effect",
-        "distance-immigration",
         "mw-equilibrium-reproduction",
         "species-area-and-isolation",
         "island-food-web",
-        "island-archipelago",
-        "general-dynamic-model"
+        "rescue-effect",
+        "microbial-island-biogeography",
+        "general-dynamic-model",
+        "distance-immigration",
+        "island-archipelago"
       ],
       "investigations": [
         "island-biogeography"
@@ -2018,21 +2018,21 @@
       ],
       "simulator_refs": [],
       "studies": [
-        "bm-v4-junction-bending",
-        "bm-e4-feedback-predictions",
-        "bm-v1-stage1-modulus-remodelling",
-        "bm-e3-closed-3d-lumenoid",
-        "bm-r5-explicit-3d-confinement",
-        "bm-r6-perlecan-growth-perturbations",
+        "bm-e2-actin-adhesion-collagen",
         "bm-r2-collagen-network-rheology",
-        "bm-r4-coupled-2d-epithelium",
-        "bm-e1-actomyosin-cortex",
-        "bm-v2-stress-vs-strainrate",
-        "bm-r3-network-expansion-supply",
-        "bm-v5-porosity-bundling",
+        "bm-v1-stage1-modulus-remodelling",
+        "bm-e4-feedback-predictions",
+        "bm-r5-explicit-3d-confinement",
         "bm-v3-junction-bending-rigidity",
+        "bm-r3-network-expansion-supply",
+        "bm-v2-stress-vs-strainrate",
+        "bm-r6-perlecan-growth-perturbations",
         "bm-r1-published-tissue-baseline",
-        "bm-e2-actin-adhesion-collagen"
+        "bm-e1-actomyosin-cortex",
+        "bm-v4-junction-bending",
+        "bm-r4-coupled-2d-epithelium",
+        "bm-e3-closed-3d-lumenoid",
+        "bm-v5-porosity-bundling"
       ],
       "investigations": [
         "basement-membrane-v1"
@@ -2200,12 +2200,12 @@
       ],
       "simulator_refs": [],
       "studies": [
-        "fixed-boundary",
-        "rigid-movable-boundary",
-        "flexible-mem3dg-boundary",
-        "coupled-ratchet-cycle-fv-reproduction",
         "actin-to-membrane-force-handshake",
-        "membrane-to-actin-displacement-feedback"
+        "flexible-mem3dg-boundary",
+        "fixed-boundary",
+        "membrane-to-actin-displacement-feedback",
+        "coupled-ratchet-cycle-fv-reproduction",
+        "rigid-movable-boundary"
       ],
       "investigations": [
         "membrane-actin-ratchet"
@@ -2233,16 +2233,16 @@
       ],
       "simulator_refs": [],
       "studies": [
-        "fig2-growth",
-        "fig5-energy",
-        "s01-maritan-baseline",
-        "fig4-cell-cycle",
-        "fig6-gene-essentiality",
         "fig7-kinetic-parameters",
-        "s02-reproduction-driven",
+        "fig6-gene-essentiality",
+        "fig5-energy",
+        "fig2-growth",
         "fig3-expression",
+        "fig1-architecture",
         "parca-parameter-fitting",
-        "fig1-architecture"
+        "fig4-cell-cycle",
+        "s01-maritan-baseline",
+        "s02-reproduction-driven"
       ],
       "investigations": [
         "mgen",
@@ -2296,7 +2296,7 @@
         "processes": 0,
         "steps": 0,
         "composites": 0,
-        "studies": 24,
+        "studies": 25,
         "investigations": 3
       },
       "reuses": [
@@ -2310,38 +2310,43 @@
         {
           "repo": "viva-multicell-blueprint-sim",
           "ref": "0.1.0"
+        },
+        {
+          "repo": "viva-multicell-blueprint-sim",
+          "ref": "main"
         }
       ],
       "studies": [
-        "actor-atlas-4-backends",
-        "dose-response-crossparadigm",
-        "heterotypic-regions",
-        "coupled-particle-catalysis",
-        "actor-atlas-1-epithelium",
-        "cross-paradigm-equivalence",
-        "substrate-behavior-at-scale",
-        "scene-model-mixed-formalism",
-        "coupled-fate-oscillator",
         "bounded-particles-munk",
-        "actor-atlas-0-library",
-        "fateful-consensus",
-        "actor-atlas-2-innate",
+        "cross-paradigm-equivalence",
+        "dose-response-crossparadigm",
+        "actor-atlas-1-epithelium",
         "paradigm-divergence-mibitof",
-        "subcellular-layer-grow-divide",
         "fateful-tissue",
-        "bounded-particles-cpm",
-        "tri-coupled-consensus",
         "bounded-particles-vertex",
-        "coupled-triple-cell",
+        "actor-atlas-4-backends",
+        "scene-model-mixed-formalism",
+        "coupled-particle-catalysis",
+        "heterotypic-regions",
+        "fateful-consensus",
+        "particles-in-consensus",
+        "bounded-particles-cpm",
+        "actor-atlas-0-library",
+        "actor-atlas-5-field-actor",
+        "subcellular-layer-grow-divide",
         "mibitof-tricoupled-consensus",
-        "blueprint-pipeline-fidelity",
+        "actor-atlas-2-innate",
         "actor-atlas-3-adaptive",
-        "particles-in-consensus"
+        "substrate-behavior-at-scale",
+        "tri-coupled-consensus",
+        "blueprint-pipeline-fidelity",
+        "coupled-triple-cell",
+        "coupled-fate-oscillator"
       ],
       "investigations": [
-        "composition-atlas",
+        "influenza-crossparadigm",
         "actor-library-atlas",
-        "influenza-crossparadigm"
+        "composition-atlas"
       ]
     },
     {
@@ -2396,10 +2401,10 @@
       ],
       "simulator_refs": [],
       "studies": [
-        "s2-dose",
-        "s0-coupling-calibration",
         "s1-survival-validation",
-        "s3-distance"
+        "s2-dose",
+        "s3-distance",
+        "s0-coupling-calibration"
       ],
       "investigations": [
         "tnf-fate-in-space"
@@ -2468,14 +2473,14 @@
         }
       ],
       "studies": [
+        "daughter-machine",
+        "inclusion-bodies",
         "mother-machine",
+        "glucose-growth",
         "quorum-sensing",
+        "biofilm",
         "chemotaxis",
         "bending-pressure",
-        "glucose-growth",
-        "biofilm",
-        "inclusion-bodies",
-        "daughter-machine",
         "attachment"
       ],
       "investigations": [
@@ -2677,28 +2682,28 @@
       ],
       "simulator_refs": [],
       "studies": [
-        "coupled-sparks-fast-diffusion",
-        "field-modulated-decay",
-        "dumbbell-three-ways",
-        "unstructured-geometry",
         "cosim-boundary-transfer",
-        "sphere-cosim-vs-native",
-        "near-membrane-fields",
-        "performance-scaling",
-        "separable-calcium-sparks",
-        "handoff-units-and-binning",
         "coupling-interval-convergence",
+        "separable-calcium-sparks",
+        "near-membrane-fields",
+        "coupled-sparks-fast-diffusion",
         "sbml-spatial-hybrid",
         "two-way-exchange",
-        "splitting-schemes",
-        "fenicsx-same-problem",
-        "single-channel-fokker-planck",
         "vcell-geometry-cosim",
-        "bimolecular-hybrid"
+        "fenicsx-same-problem",
+        "field-modulated-decay",
+        "handoff-units-and-binning",
+        "performance-scaling",
+        "unstructured-geometry",
+        "bimolecular-hybrid",
+        "splitting-schemes",
+        "single-channel-fokker-planck",
+        "sphere-cosim-vs-native",
+        "dumbbell-three-ways"
       ],
       "investigations": [
-        "cosim-vs-embedded-hybrid",
         "hybrid-generalizability",
+        "cosim-vs-embedded-hybrid",
         "vcell-hybrid-paper-benchmarks"
       ]
     },
@@ -2756,8 +2761,8 @@
       "simulator_refs": [],
       "studies": [
         "genotype-phenotype-baseline",
-        "quantum-classifier-evaluation",
-        "v2ecoli-real-data"
+        "v2ecoli-real-data",
+        "quantum-classifier-evaluation"
       ],
       "investigations": [
         "quantum-multi-omic-classifier"
@@ -3015,32 +3020,32 @@
       ],
       "simulator_refs": [],
       "studies": [
-        "sbml-in-tellurium",
-        "decomposition-synthesis",
-        "biological-modular-seam",
-        "ensemble-and-multirate",
-        "mechanical-split-cost",
-        "sensitivity-uq",
-        "bigger-models-and-abm-limit",
-        "rust-engine-frontier",
-        "scaling-benchmarks",
-        "fully-native-pbg",
-        "cross-engine-coupling",
-        "cross-engine-validation",
-        "bayesian-calibration",
         "recover-stochastic-abm",
+        "recover-enzyme-kinetics",
+        "recoverability-frontier",
         "recover-gene-switch-rational-laws",
-        "recover-enzyme-moiety-aware",
-        "recover-mass-action",
+        "bayesian-calibration",
+        "recover-oscillator",
         "recover-gene-switch",
         "recover-oscillator-data-richness",
-        "recover-oscillator",
-        "recover-enzyme-kinetics",
-        "recoverability-frontier"
+        "recover-mass-action",
+        "recover-enzyme-moiety-aware",
+        "ensemble-and-multirate",
+        "sensitivity-uq",
+        "mechanical-split-cost",
+        "scaling-benchmarks",
+        "bigger-models-and-abm-limit",
+        "cross-engine-coupling",
+        "rust-engine-frontier",
+        "cross-engine-validation",
+        "sbml-in-tellurium",
+        "fully-native-pbg",
+        "biological-modular-seam",
+        "decomposition-synthesis"
       ],
       "investigations": [
-        "sbml-decomposition",
-        "discovery-sbml-recovery"
+        "discovery-sbml-recovery",
+        "sbml-decomposition"
       ]
     },
     {
@@ -3080,24 +3085,32 @@
       ],
       "simulator_refs": [
         {
+          "repo": "viva-caspule",
+          "ref": "0.1.0"
+        },
+        {
+          "repo": "viva-fenics",
+          "ref": "0.3.0"
+        },
+        {
+          "repo": "viva-artistoo",
+          "ref": "0.1.0"
+        },
+        {
           "repo": "viva-readdy",
           "ref": "0.1.0"
         },
         {
-          "repo": "viva-simbio",
-          "ref": "c43ecf0"
+          "repo": "viva-amici",
+          "ref": "63ce10b"
         },
         {
-          "repo": "viva-maboss",
-          "ref": "0.1.3"
+          "repo": "viva-mem3dg",
+          "ref": "0.1.1"
         },
         {
           "repo": "viva-copasi",
           "ref": "0.2.2"
-        },
-        {
-          "repo": "viva-tellurium",
-          "ref": "0.2.4"
         },
         {
           "repo": "viva-tstmd",
@@ -3108,99 +3121,91 @@
           "ref": "0.1.0"
         },
         {
+          "repo": "viva-lammps",
+          "ref": "0.1.1"
+        },
+        {
+          "repo": "viva-tellurium",
+          "ref": "0.2.4"
+        },
+        {
           "repo": "viva-medyan",
           "ref": "0.1.0"
         },
         {
-          "repo": "viva-amici",
-          "ref": "63ce10b"
-        },
-        {
-          "repo": "viva-artistoo",
-          "ref": "0.1.0"
-        },
-        {
-          "repo": "viva-mem3dg",
-          "ref": "0.1.1"
-        },
-        {
-          "repo": "viva-equilibrator",
-          "ref": "0.1.0"
-        },
-        {
-          "repo": "viva-fenics",
-          "ref": "0.3.0"
-        },
-        {
-          "repo": "viva-caspule",
-          "ref": "0.1.0"
+          "repo": "viva-simbio",
+          "ref": "c43ecf0"
         },
         {
           "repo": "viva-grammar",
           "ref": "0.1.0"
         },
         {
-          "repo": "viva-lammps",
-          "ref": "0.1.1"
+          "repo": "viva-equilibrator",
+          "ref": "0.1.0"
         },
         {
           "repo": "viva-reactive-system",
           "ref": "0.1.0"
+        },
+        {
+          "repo": "viva-maboss",
+          "ref": "0.1.3"
         }
       ],
       "studies": [
-        "readdy-demo-with-viz",
+        "bond-network-demo",
+        "bond-network-with-viz",
+        "poisson-validation",
+        "moving-boundary",
+        "mesh-convergence",
+        "transient-diffusion",
+        "reaction-diffusion",
+        "navier-stokes",
+        "complex-geometry",
+        "gg-01-differential-adhesion-sorting",
+        "gg-02-sign-and-temperature-controls",
         "readdy-demo",
-        "lotka-volterra",
-        "toggle-switch",
+        "readdy-demo-with-viz",
+        "exponential-decay",
+        "membrane-patch",
+        "membrane-deflation",
+        "membrane-demo",
         "repressilator-steady-state",
-        "steady-state",
-        "decay-with-viz",
         "tstmd-contraction-reorientation",
         "tstmd-network-connectivity",
         "dfba-textbook-demo",
         "dfba-textbook-with-viz",
+        "lj-nve-demo-with-viz",
+        "lj-nve-demo",
+        "steady-state",
+        "decay-with-viz",
         "network-demo",
         "network-demo-with-viz",
-        "exponential-decay",
-        "gg-02-sign-and-temperature-controls",
-        "gg-01-differential-adhesion-sorting",
-        "membrane-demo",
-        "membrane-patch",
-        "membrane-deflation",
-        "vent-feasibility-gate",
-        "transient-diffusion",
-        "poisson-validation",
-        "moving-boundary",
-        "reaction-diffusion",
-        "mesh-convergence",
-        "complex-geometry",
-        "navier-stokes",
-        "bond-network-demo",
-        "bond-network-with-viz",
+        "lotka-volterra",
         "hypoxia-motility",
-        "lj-nve-demo",
-        "lj-nve-demo-with-viz",
-        "mapk-brs-basics"
+        "vent-feasibility-gate",
+        "mapk-brs-basics",
+        "toggle-switch"
       ],
       "investigations": [
+        "caspule",
+        "fenics",
+        "artistoo",
         "readdy",
-        "simbio",
-        "maboss",
+        "amici",
+        "mem3dg",
         "copasi",
-        "tellurium",
         "tstmd",
         "comets",
-        "medyan",
-        "amici",
-        "artistoo",
-        "mem3dg",
-        "equilibrator",
-        "fenics",
-        "caspule",
-        "grammar",
         "lammps",
-        "reactive-system"
+        "tellurium",
+        "medyan",
+        "simbio",
+        "grammar",
+        "equilibrator",
+        "reactive-system",
+        "maboss"
       ]
     },
     {
@@ -3328,9 +3333,9 @@
       ],
       "simulator_refs": [],
       "studies": [
+        "smoldyn-crowding",
         "smoldyn-enzyme-kinetics",
-        "smoldyn-dimerization",
-        "smoldyn-crowding"
+        "smoldyn-dimerization"
       ],
       "investigations": [
         "smoldyn-simularium"
@@ -3428,21 +3433,21 @@
       "simulator_refs": [],
       "studies": [
         "macro-fixed-count-killing-coupling",
-        "macro-carrying-capacity-containment",
+        "macro-clearance-containment",
         "macro-nfkb-signal-interval",
+        "continuous-polarization-calibration",
+        "load-driven-tnf-reversible-polarization",
+        "macro-carrying-capacity-containment",
+        "macro-rgp-dynamics",
+        "tnf-driven-nfkb-crossover",
         "continuous-polarization-crossover",
         "macro-multiscale-granuloma-outcome",
-        "continuous-polarization-calibration",
-        "tnf-driven-nfkb-crossover",
-        "load-driven-tnf-reversible-polarization",
-        "macro-rgp-dynamics",
-        "macro-clearance-containment",
         "macro-rgp-crossover"
       ],
       "investigations": [
-        "repro-granuloma-hypoxia",
-        "repro-cd4-tcell-platform",
         "repro-mtb-sterilization",
+        "repro-cd4-tcell-platform",
+        "repro-granuloma-hypoxia",
         "repro-macrophage-polarization"
       ]
     },
@@ -3591,11 +3596,11 @@
       ],
       "simulator_refs": [],
       "studies": [
-        "killing-assay-cytotoxicity",
-        "phenotype-conversion",
+        "tumor-microenvironment",
         "efficacy-at-scale",
+        "phenotype-conversion",
         "tcell-exhaustion",
-        "tumor-microenvironment"
+        "killing-assay-cytotoxicity"
       ],
       "investigations": [
         "tumor-tcell-showcase"
@@ -3634,8 +3639,8 @@
       "reuses": [],
       "simulator_refs": [],
       "studies": [
-        "rd-decay-demo",
-        "rd-decay-with-viz"
+        "rd-decay-with-viz",
+        "rd-decay-demo"
       ],
       "investigations": [
         "vcell-finite-volume-reaction-diffusion"
@@ -3733,15 +3738,15 @@
         }
       ],
       "studies": [
-        "stochastic-tension",
-        "gradient-perimeter",
-        "jamming-transition",
         "lumen-liftoff",
-        "anisotropic-tension"
+        "anisotropic-tension",
+        "stochastic-tension",
+        "jamming-transition",
+        "gradient-perimeter"
       ],
       "investigations": [
-        "monolayer-liftoff",
-        "tissue-mechanics"
+        "tissue-mechanics",
+        "monolayer-liftoff"
       ]
     }
   ]
