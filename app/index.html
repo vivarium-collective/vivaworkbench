@@ -2615,7 +2615,16 @@ a.viv-bs-commit:hover { text-decoration: underline; }
       
       <button class="btn-mini" type="button" id="viv-study-back"
               style="display:none" title="Back to all studies"
-              onclick="window.StudyPanel&&StudyPanel.backToList()">&larr; Back</button>
+              onclick="window.StudyPanel&&StudyPanel.backToList()">&larr; To all studies</button>
+      
+      <button class="btn-mini" type="button" id="viv-study-prev"
+              style="display:none" title="Previous study in this investigation"
+              aria-label="Previous study"
+              onclick="window.StudyPanel&&StudyPanel.navStudy(-1)">&larr; Prev</button>
+      <button class="btn-mini" type="button" id="viv-study-next"
+              style="display:none" title="Next study in this investigation"
+              aria-label="Next study"
+              onclick="window.StudyPanel&&StudyPanel.navStudy(1)">Next &rarr;</button>
       <span class="vp-spacer"></span>
       <button class="btn-mini" type="button" id="viv-study-edit"
               style="display:none" title="Turn on edit mode, then click any field to change it"
