@@ -49,7 +49,7 @@
       "data": "https://spatio-flux.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/spatio-flux-studies",
       "avatar": "/assets/avatars/spatio-flux.svg",
-      "updated": "2026-12-25T06:16:00Z",
+      "updated": "2026-12-26T22:04:14Z",
       "tags": [
         "spatial",
         "metabolism"
@@ -103,7 +103,7 @@
       "data": "https://viva-island-biogeography.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-island-biogeography",
       "avatar": "/assets/avatars/viva-island-biogeography.svg",
-      "updated": "2026-12-26T17:36:46Z",
+      "updated": "2026-12-26T21:22:49Z",
       "tags": [
         "ecology"
       ]
@@ -250,7 +250,7 @@
       "subdomain": "viva-ecoli-studies.vivaworkbench.org",
       "data": "https://viva-ecoli-studies.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-ecoli-studies",
-      "updated": "2026-12-25T15:34:28Z",
+      "updated": "2026-12-26T20:35:39Z",
       "tags": [
         "e-coli",
         "whole-cell",
