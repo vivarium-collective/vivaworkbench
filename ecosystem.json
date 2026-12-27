@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T17:50:54Z",
+  "generated_at": "2026-12-27T13:57:56Z",
   "method_axes": {
     "formalism": {
       "order": [
@@ -1830,12 +1830,12 @@
       "published": true,
       "dashboard_url": "https://viva-island-biogeography.vivaworkbench.org",
       "source": "https://github.com/vivarium-collective/viva-island-biogeography",
-      "description": "Process-bigraph port of the island-biogeography Lotka-Volterra metacommunity model",
+      "description": "island biogeography metacommunity model",
       "methods": {},
       "counts": {
-        "processes": 6,
+        "processes": 8,
         "steps": 0,
-        "composites": 7,
+        "composites": 9,
         "studies": 9,
         "investigations": 1
       },
