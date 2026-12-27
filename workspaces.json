@@ -8,7 +8,7 @@
       "data": "https://viva-genesis.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-genesis",
       "avatar": "/assets/avatars/viva-genesis.svg",
-      "updated": "2026-12-23T22:21:10Z",
+      "updated": "2026-12-27T05:40:02Z",
       "tags": [
         "origins",
         "cell biology"
@@ -103,7 +103,7 @@
       "data": "https://viva-island-biogeography.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-island-biogeography",
       "avatar": "/assets/avatars/viva-island-biogeography.svg",
-      "updated": "2026-12-27T01:25:32Z",
+      "updated": "2026-12-27T05:37:51Z",
       "tags": [
         "ecology"
       ]
@@ -116,7 +116,7 @@
       "data": "https://viva-lumenoid.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-lumenoid",
       "avatar": "/assets/avatars/viva-lumenoid.svg",
-      "updated": "2026-12-23T22:19:30Z",
+      "updated": "2026-12-27T05:43:42Z",
       "tags": [
         "multicellular"
       ]
