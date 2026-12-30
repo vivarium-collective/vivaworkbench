@@ -255,6 +255,22 @@
   .hub-nav a:hover { color: var(--fg); }
   .hub-nav a[aria-current="page"] { color: var(--fg); border-bottom-color: var(--ink); }
   .hub-nav a:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; border-radius: 8px; }
+  /* On a phone the 5 tabs are wider than the screen; centering clipped the end
+     tabs off BOTH sides. Make the row a left-aligned, full-bleed horizontal
+     scroller so the first tab starts at the edge and the rest swipe into view —
+     nothing is cut off. */
+  @media (max-width: 520px) {
+    .hub-nav {
+      justify-content: flex-start;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      margin-left: -24px; margin-right: -24px;   /* cancel .wrap's 24px padding → full width */
+      padding-left: 24px; padding-right: 24px;
+      scrollbar-width: none;                      /* Firefox: hide the scrollbar */
+    }
+    .hub-nav::-webkit-scrollbar { display: none; }  /* WebKit: hide the scrollbar */
+    .hub-nav a { flex: 0 0 auto; white-space: nowrap; padding: 10px 12px; }
+  }
   main#view { display: block; }
   main#view > section:first-child { margin-top: 36px; }
 
