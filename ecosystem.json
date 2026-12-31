@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T17:17:47Z",
+  "generated_at": "2026-12-31T17:30:09Z",
   "method_axes": {
     "formalism": {
       "order": [
@@ -1289,9 +1289,9 @@
         "multiscale-complexity-showcase",
         "vecoli-v2ecoli-comparison",
         "v2ecoli-pdmp",
-        "v2ecoli-baseline-showcase",
         "structural-ecoli",
         "performance",
+        "wild-type-baseline",
         "whole-cell-model-comparison"
       ]
     },
