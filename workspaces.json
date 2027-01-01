@@ -246,7 +246,7 @@
     {
       "slug": "viva-ecoli-studies",
       "name": "E. coli studies",
-      "description": "Public investigations & analyses of the v2ecoli whole-cell E. coli model (simulator in the private vivarium-collective/v2ecoli).",
+      "description": "Public investigations & analyses of the viva-ecoli-core whole-cell E. coli model (simulator in vivarium-collective/viva-ecoli-core).",
       "subdomain": "viva-ecoli-studies.vivaworkbench.org",
       "data": "https://viva-ecoli-studies.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-ecoli-studies",
