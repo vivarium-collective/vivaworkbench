@@ -8,7 +8,7 @@
       "data": "https://viva-genesis.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-genesis",
       "avatar": "/assets/avatars/viva-genesis.svg",
-      "updated": "2027-01-01T18:32:31Z",
+      "updated": "2027-01-01T18:39:12Z",
       "tags": [
         "origins",
         "cell biology"
@@ -183,7 +183,7 @@
       "data": "https://viva-sbml-decomposition.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-sbml-decomposition",
       "avatar": "/assets/avatars/viva-sbml-decomposition.svg",
-      "updated": "2027-01-01T18:30:26Z",
+      "updated": "2027-01-01T18:43:28Z",
       "tags": [
         "SBML",
         "composition"
@@ -250,7 +250,7 @@
       "subdomain": "viva-ecoli-studies.vivaworkbench.org",
       "data": "https://viva-ecoli-studies.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-ecoli-studies",
-      "updated": "2027-01-01T18:33:51Z",
+      "updated": "2027-01-01T18:41:38Z",
       "tags": [
         "e-coli",
         "whole-cell",
