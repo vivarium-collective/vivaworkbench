@@ -63,7 +63,7 @@
       "data": "https://viva-biomodels.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-biomodels",
       "avatar": "/assets/avatars/viva-biomodels.svg",
-      "updated": "2026-12-31T14:35:47Z",
+      "updated": "2027-01-01T14:59:40Z",
       "tags": [
         "methods",
         "metabolism"
@@ -250,7 +250,7 @@
       "subdomain": "viva-ecoli-studies.vivaworkbench.org",
       "data": "https://viva-ecoli-studies.vivaworkbench.org",
       "repo": "https://github.com/vivarium-collective/viva-ecoli-studies",
-      "updated": "2027-01-01T01:36:12Z",
+      "updated": "2027-01-01T16:04:45Z",
       "tags": [
         "e-coli",
         "whole-cell",
