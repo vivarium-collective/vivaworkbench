@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T16:05:21Z",
+  "generated_at": "2027-01-02T16:35:13Z",
   "method_axes": {
     "formalism": {
       "order": [
@@ -1217,7 +1217,7 @@
         "processes": 0,
         "steps": 0,
         "composites": 0,
-        "studies": 50,
+        "studies": 53,
         "investigations": 8
       },
       "reuses": [
@@ -1238,6 +1238,7 @@
         "mcs-02-metabolism-energy-balance",
         "pdmp-03-inference",
         "showcase-2-baseline-figures",
+        "m02-cg-patch-md-calibration",
         "metabolism_redux_succinate",
         "s01-birth-and-division",
         "s05-envelope-surface-budget",
@@ -1251,10 +1252,12 @@
         "metabolism_redux_with_aa",
         "colonies-09-wcm-mother-machine",
         "mcs-01-ppgpp-replication-coupling",
+        "m03-im-om-crowding",
         "colonies-08-wcm-daughter-machine",
         "mcs-10-multiseed-robustness",
         "pdmp-04-compilation",
         "metabolism_redux_basal",
+        "m01-bilayer-geometry-lipid-census",
         "metabolism_redux_acetate",
         "perf-01-scheduler-multirate",
         "showcase-6-equivalence-large",
@@ -1289,8 +1292,8 @@
         "performance",
         "whole-cell-model-comparison",
         "structural-ecoli",
+        "detailed-envelope",
         "wild-type-baseline",
-        "vecoli-v2ecoli-comparison",
         "colonies",
         "multiscale-complexity-showcase"
       ]
